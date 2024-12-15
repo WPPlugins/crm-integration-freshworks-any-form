@@ -1,0 +1,82 @@
+.integrazo_fwcrm_form-banner-container {
+    margin: 10px auto;
+    padding: 15px;
+    background-color: #0073aad4;
+    color: #fff;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.integrazo_fwcrm_form-banner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.integrazo_fwcrm_form-banner-text {
+    flex: 1;
+    min-width: 150px;
+}
+
+.integrazo_fwcrm_form-banner-title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.integrazo_fwcrm_form-banner-description {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #f1f1f1;
+}
+
+.integrazo_fwcrm_form-banner-feature-list {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #f1f1f1;
+}
+
+.integrazo_fwcrm_form-banner-buttons-container {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.integrazo_fwcrm_form-banner-button {
+    padding: 8px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+.integrazo_fwcrm_form-banner-trial-button {
+    background-color: #ffba00;
+    color: #333;
+}
+
+.integrazo_fwcrm_form-banner-trial-button:hover {
+    background-color: #ffa500;
+}
+
+.integrazo_fwcrm_form-banner-upgrade-button {
+    background-color: #ffffff;
+    color: #333;
+}
+
+.integrazo_fwcrm_form-banner-upgrade-button:hover {
+    background-color: #f0f0f0;
+}

@@ -1,0 +1,74 @@
+/* -----Plan Comparison */
+.integrazo_fwcrm_form-plan-comparison-table-wrapper {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+.integrazo_fwcrm_form-plan-table-header-container {
+    background-color: #2271b15c;
+    color: #0000009e;
+}
+.integrazo_fwcrm_form-plan-table-cell, .integrazo_fwcrm_form-plan-table-header-cell {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #dddddd;
+    font-size: 16px;
+}
+.integrazo_fwcrm_form-plan-table-header-cell {
+    font-size: 16px;
+    font-weight: bold;
+}
+.integrazo_fwcrm_form-plan-row-alternate {
+    background-color: #f7f7f7;
+}
+.integrazo_fwcrm_form-plan-feature-description {
+    text-align: left;
+    font-weight: normal;
+    padding-left: 10px;
+    font-size: 16px;
+    font-style: italic;
+}
+.integrazo_fwcrm_form-plan-feature-checkmark, .integrazo_fwcrm_form-plan-feature-crossmark {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+.integrazo_fwcrm_form-go-premium-button {
+    background-color: #0073aad4;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+.integrazo_fwcrm_form-go-premium-button:hover {
+    background-color: #0074aaab;
+}
+
+/* ----Trial--- */
+.integrazo_fwcrm_form-train-container, .integrazo_fwcrm_form-premium-container {
+    text-align: center;
+    /* padding: 20px; */
+    /* border: 1px solid #cccccce0;
+    background-color: #b5b5b512; */
+}
+.integrazo_fwcrm_form-train-container h2,
+.integrazo_fwcrm_form-train-container p,
+.integrazo_fwcrm_form-train-container form {
+    display: inline;
+    margin-right: 10px;
+}
+.integrazo_fwcrm_form-train-button {
+    padding: 10px 20px;
+    background-color: #0073aad4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+.integrazo_fwcrm_form-go-premium-button:hover {
+    background-color: #0074aaab;
+}

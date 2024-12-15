@@ -1,0 +1,323 @@
+/* Popup Background */
+.integrazo_fwcrm_form-setup-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    z-index: 9999;
+    transition: visibility 0s, opacity 0.3s ease;
+}
+/* Show Popup */
+.integrazo_fwcrm_form-setup-popup-overlay.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Popup Content */
+.integrazo_fwcrm_form-setup-popup-content {
+
+    background: #fff;
+    width: 50%;       /* Add this line to set the width */
+    height: 80vh;      /* You already have this line for height */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    position: relative;
+    overflow: overlay;
+    scrollbar-width: none; 
+   
+}
+/* Close Button */
+.integrazo_fwcrm_form-setup-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.integrazo_fwcrm_form-setup-close:hover {
+    color: #333;
+}
+/* Popup Title */
+.integrazo_fwcrm_form-setup-popup-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+.integrazo_fwcrm_form-setup-table {
+    border-collapse: collapse;
+    width: 100%;
+    /* margin-top: 15px; */
+    
+  }
+
+  .integrazo_fwcrm_form-setup-row {
+    /* border-bottom: 1px solid #ddd; */
+  }
+
+  .integrazo_fwcrm_form-setup-title {
+    font-weight: bold;
+    padding: 12px;
+    text-align: left;
+    max-width: 50px;
+  }
+
+  .integrazo_fwcrm_form-setup-input {
+    float: left;
+    /* margin-left: 42px; */
+    padding: 8px;
+    margin-right: 10px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-width: 200px !important;
+    min-width: 200px !important;
+    /* border-left: 3px solid #ff000094  !important; */
+  }
+  .integrazo_fwcrm_form-setup-select label {
+    margin-right: 20px;
+  }
+  .integrazo_fwcrm_form-setup-radio
+  {
+    padding: 8px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+.integrazo_fwcrm_form-setup-loading-text {
+
+  padding: 15px;
+ 
+
+
+}
+
+.integrazo_fwcrm_form-setup-loading-text p {
+
+  font-family: 'Arial', sans-serif; /* Clean and readable font */
+  font-size: 16px; /* Moderate font size */
+  line-height: 1.6; /* Improves readability */
+  color: #333333; /* Dark gray text for a softer look */
+  text-align: justify; /* Justifies the text for a neat alignment */
+  margin: 10px 0; /* Adds spacing between paragraphs */
+  padding: 10px; /* Adds padding inside the paragraph */
+  background-color: #f9f9f9; /* Light gray background for subtle emphasis */
+
+  border-radius: 5px; /* Smoothens corners */
+  display: inline;
+}
+
+/* Optional fade-in animation */
+@keyframes fadein {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+
+  .integrazo_fwcrm_form-setup-th, .integrazo_fwcrm_form-setup-td {
+    /* border: 1px solid #ddd; */
+    padding: 12px;
+    /* text-align: left; */
+   
+  }
+  .integrazo_fwcrm_form-setup-td 
+  {
+    font-size: 14px;
+  }
+  .integrazo_fwcrm_form-setup-th {
+    /* background-color: #f2f2f2; */
+    /* font-size: 16px; */
+  }
+  #integrazo_fwcrm_form-setup-updateActionName-area
+  {
+    display: none;
+  }
+  .integrazo_fwcrm_form-fm-setup-select {
+    border: 1px solid #2622225e !important;
+    color: #321919bf !important;
+    width: 100% !important;
+  }
+  .integrazo_fwcrm_form-setup-fm-custom-input
+  {
+    width: 100%;
+    margin-top: 5px;
+    /* border-color: inherit !important; */
+    border-radius: 4px;
+    border: 1px solid #2622225e !important;
+    color: #321919bf !important;
+    width: 100% !important;
+  }
+ /* Toggle switch wrapper */
+ .integrazo_fwcrm_form-setup-toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+/* Hide the default checkbox */
+.integrazo_fwcrm_form-setup-toggle-input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.integrazo_fwcrm_form-setup-toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: background-color 0.4s;
+  border-radius: 20px;
+}
+
+.integrazo_fwcrm_form-setup-toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: transform 0.4s;
+  border-radius: 50%;
+}
+
+/* Checked state */
+.integrazo_fwcrm_form-setup-toggle-input:checked + .integrazo_fwcrm_form-setup-toggle-slider {
+  background-color: #2196F3;
+}
+
+.integrazo_fwcrm_form-setup-toggle-input:checked + .integrazo_fwcrm_form-setup-toggle-slider:before {
+  transform: translateX(20px);
+}
+/* -----Scroll bar none-- */
+.integrazo_fwcrm_form-setup-popup-content::-webkit-scrollbar {
+  display: none; /* Hide scrollbar in WebKit browsers (Chrome, Safari) */
+}
+
+/* Container styling */
+.integrazo_fwcrm_form-setup-action-container {
+ 
+  /* padding: 9px; */
+  background-color: #f2f2f238;
+  border: 1px solid #e0e0e0;
+  font-family: Arial, sans-serif;
+  margin-top: 30px;
+  text-align: left;
+  padding-bottom: 17px;
+  height: auto;
+    overflow: hidden;
+}
+
+/* Heading styling */
+.integrazo_fwcrm_form-setup-action-heading {
+  font-weight: bold;
+  font-size: 13px;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  display: inline;
+}
+
+/* Label styling */
+.integrazo_fwcrm_form-setup-action-label {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #4a4a4a;
+  margin-bottom: 12px;
+  /* padding: 8px; */
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin-left: 7px;
+}
+
+/* Radio button spacing */
+.integrazo_fwcrm_form-setup-action-label input[type="radio"] {
+  margin-right: 10px;
+}
+
+/* Hover effect for labels */
+.integrazo_fwcrm_form-setup-action-label:hover {
+  background-color: #eaf0f7;
+  color: #2c3e50;
+  font-weight: 500;
+}
+/* Style for Help Icon */
+   /* Style for Help Icon */
+   .integrazo_fwcrm_form-setup-action-help-icon {
+    font-size: 0.875rem;
+    color: #0073e6;
+    background-color: #f1f1f1;
+    border-radius: 50%;
+    width: 1.2rem;
+    height: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: 0.5rem;
+    font-weight: bold;
+}
+
+
+.integrazo_fwcrm_form-setup-menu
+{
+  background-color: #f2f2f238;
+  border: 1px solid #e0e0e0;
+  padding: 9px;
+}
+/* ---------Note00000000 */
+#integrazo_fwcrm_form-setup-note-area {
+  /* margin-bottom: 20px; */
+  margin-top: 30px;
+  background-color: #f2f2f238;
+  border: 1px solid #e0e0e0;
+  padding: 12px;
+}
+
+.integrazo_fwcrm_form-setup-note-row {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between question and options */
+  margin-bottom: 10px;
+  padding: 9px;
+}
+
+.integrazo_fwcrm_form-setup-note-heading {
+  font-weight: bold;
+  margin: 0;
+}
+
+.integrazo_fwcrm_form-setup-note-label {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+#integrazo_fwcrm_form-setup-note {
+  display: none;
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+

@@ -1,0 +1,52 @@
+/* Memory container full width and padding adjustments */
+.plugcrux-memory-container {
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    /* margin-left: auto; */
+    margin-right: auto;
+    border: 1px solid #0000002b;
+}
+
+
+/* Memory container title */
+.plugcrux-memory-container h2 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* Memory info section */
+.plugcrux-memory-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Text for memory amounts and percentage */
+.plugcrux-memory-text {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    /* margin-bottom: 8px; */
+    font-size: 14px; /* Reduced font size */
+    /* font-weight: bold; */
+}
+
+/* Memory bar styling */
+.plugcrux-memory-bar {
+    width: 100%;
+    height: 4px; /* Height constraint within 20px */
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Used memory bar */
+.plugcrux-memory-used {
+    height: 100%;
+    background-color: #2271b1;
+    border-radius: 10px;
+}
+

@@ -1,0 +1,59 @@
+.integrazo_fwcrm_form-settings-heading
+{
+    display: inline;
+    margin-right: 30px !important;
+    cursor: pointer;
+    padding: 7px !important;
+    font-size: 15px !important;
+    /* background-color: #80808003; */
+    /* box-shadow: 0px 0px 1px 0px; */
+}
+.integrazo_fwcrm_form-settings-heading:hover {
+    color: #2271b1; /* Highlight color (blue for emphasis) */
+   
+}
+
+.integrazo_fwcrm_form-settings-heading-active
+{
+    border-bottom: 3px solid #2271b1;
+}
+.integrazo_fwcrm_form-license-key {
+    position: relative;
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #ccc;
+    max-width: 600px;
+    margin: 20px 0;
+}
+.integrazo_fwcrm_form-license-key h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.integrazo_fwcrm_form-license-key p {
+    margin-bottom: 10px;
+}
+.integrazo_fwcrm_form-license-key input.regular-text {
+    margin-right: 10px;
+    width: 300px;
+}
+.integrazo_fwcrm_form-license-expire-text
+{
+    position: absolute;
+    bottom: 10px; /* Adjust distance from the bottom */
+    right: 10px; /* Adjust distance from the right */
+    font-size: 14px;
+    color: #333;
+}
+.integrazo_fwcrm_form-license-header
+{
+    font-size: 20px;
+    font-weight: bold;
+}
+.integrazo_fwcrm_form-license-highlighted-value {
+    font-weight: bold;
+    color: #d9534f; /* Example: Bootstrap danger color, you can choose any color */
+    background-color: #f9f2f4; /* Light background for better contrast */
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  
