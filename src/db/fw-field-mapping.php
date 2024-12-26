@@ -256,6 +256,7 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             $result = $wpdb->get_results(
                 $wpdb->prepare(
+                    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared	
                     "SELECT * FROM {$table_name} WHERE form_id = %s AND form_group_id = %d",
                     sanitize_text_field($form_id),
                     intval($form_group_id)
@@ -335,6 +336,7 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
             $table_name = esc_sql($this->table_name);
 
             // Get all rows from the table
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching	
             $rows = $wpdb->get_results("SELECT integration_id,integration_status, field_mapping FROM {$table_name}");
             $non_premium_count = 0;
             if (!empty($rows)) {
@@ -368,6 +370,7 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
 
                         // If premium fields are present or non-premium count exceeds 2
                         if ($has_premium || $has_custom_fields || $non_premium_count > 2) {
+                            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching	
                             $wpdb->update(
                                 $table_name,
                                 ['integration_status' => 0], // Data to update

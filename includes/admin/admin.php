@@ -110,7 +110,6 @@ function integrazo_fwcrm_form_generate_page_content()
     <div class="wrap">
         <div class="integrazo_fwcrm_form-plugin-header">
             <div class="integrazo_fwcrm_form-logo-container">
-                <img src="<?php echo esc_url(INTEGRAZO_FWCRM_FORM_PLUGIN_URL . 'assets/img/logo.png'); ?>" alt="Freshworks Logo" class="integrazo_fwcrm_form-plugin-logo">
             </div>
             <p><span class="integrazo_fwcrm_form-main-message">Freshworks CRM Integration</span></p>
         </div>

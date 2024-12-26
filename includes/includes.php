@@ -13,5 +13,4 @@ include_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'src/forms/forms.php';
 include_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'src/product/action.php';
 include_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'includes/extend/extend.php';
 include_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'includes/admin/admin.php';
-include_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'includes/function/notice.php';
 include_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'includes/function/session-notice.php';

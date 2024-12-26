@@ -379,8 +379,7 @@ function integrazo_fwcrm_send_error_log_details_email_by_log_id($log_id)
 
             // Set email headers
             $headers = array(
-                'Content-Type: text/html; charset=UTF-8',
-                'From: Integrazo Plugin <no-reply@yourdomain.com>',
+                'Content-Type: text/html; charset=UTF-8'
             );
 
             // Send the email

@@ -72,3 +72,24 @@
 .integrazo_fwcrm_form-go-premium-button:hover {
     background-color: #0074aaab;
 }
+
+.integrazo_fwcrm_form-plan-feature-tick {
+    background-image: url('../img/tick.png'); /* Path relative to your CSS file */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 20px; /* Set the desired width */
+    height: 20px; /* Set the desired height */
+    display: inline-block; /* Ensures proper sizing */
+    margin: 0 auto; /* Center the image inside the div if needed */
+}
+.integrazo_fwcrm_form-plan-feature-close {
+    background-image: url('../img/close.png'); /* Path relative to your CSS file */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 20px; /* Set the desired width */
+    height: 20px; /* Set the desired height */
+    display: inline-block; /* Ensures proper sizing */
+    margin: 0 auto; /* Center the image inside the div if needed */
+}

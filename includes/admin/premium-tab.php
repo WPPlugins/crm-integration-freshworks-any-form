@@ -60,10 +60,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
 
@@ -87,10 +87,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/close.png'); ?>" alt="Crossmark" class="integrazo_fwcrm_form-plan-feature-crossmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-close"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
 
@@ -104,10 +104,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/close.png'); ?>" alt="Crossmark" class="integrazo_fwcrm_form-plan-feature-crossmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-close"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
 
@@ -122,10 +122,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/close.png'); ?>" alt="Crossmark" class="integrazo_fwcrm_form-plan-feature-crossmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-close"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
                 <tr>
@@ -138,10 +138,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
 
@@ -161,10 +161,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
 
@@ -182,10 +182,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
 
@@ -199,10 +199,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/close.png'); ?>" alt="Crossmark" class="integrazo_fwcrm_form-plan-feature-crossmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-close"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
                 <tr>
@@ -215,10 +215,10 @@
                         </div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-crossmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                     <td class="integrazo_fwcrm_form-plan-table-cell">
-                        <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../../assets/img/tick.png'); ?>" alt="Checkmark" class="integrazo_fwcrm_form-plan-feature-checkmark" />
+                        <div class="integrazo_fwcrm_form-plan-feature-tick"></div>
                     </td>
                 </tr>
                 <tr class="integrazo_fwcrm_form-plan-row-alternate">
@@ -240,7 +240,7 @@
 
         <br>
         <div style="text-align: center;">
-            <a href="https://integrazo.com/products/freshworks-crm-integration-with-any-form" target="_blank">
+            <a href="https://integrazo.com/products/freshworks-crm-integration-with-any-form?utm_source=plugin&utm_medium=go_premium_button&utm_campaign=freshworks_integration" target="_blank">
                 <button class="integrazo_fwcrm_form-go-premium-button">Upgrade to Premium</button>
             </a>
         </div>

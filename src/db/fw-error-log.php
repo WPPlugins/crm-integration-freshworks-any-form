@@ -31,10 +31,10 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
         public function create_table()
         {
             global $wpdb;
-        
+
             $charset_collate = $wpdb->get_charset_collate();
             $field_mapping_table = $wpdb->get_blog_prefix() . "integrazo_fwcrm_form_field_mapping";
-        
+
             $sql = "CREATE TABLE IF NOT EXISTS {$this->table_name} (
                 id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
                 integration_id BIGINT UNSIGNED NOT NULL, -- Foreign key referencing field_mapping table
@@ -48,11 +48,11 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Auto-updating timestamp for last update
                 FOREIGN KEY (integration_id) REFERENCES $field_mapping_table(integration_id) ON DELETE CASCADE
             ) $charset_collate;";
-        
+
             require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
             dbDelta($sql);
         }
-        
+
         // Function to drop the table
         public function drop_table()
         {
@@ -180,6 +180,7 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
         // Delete all error logs
         public function delete_all_error_logs()
         {
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             return $this->wpdb->query("DELETE FROM {$this->table_name}") !== false;
         }
 

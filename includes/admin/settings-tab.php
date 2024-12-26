@@ -126,14 +126,13 @@ $menu_param = isset($_GET['menu']) ? sanitize_text_field(wp_unslash($_GET['menu'
             } else {
                 $license_expiry_time = base64_decode($license_expiry_time, true);
                 if ($license_expiry_time !== false) {
-                   
-                        $license_expiry_time = gmdate('d-M-Y', $license_expiry_time / 1000); // Convert milliseconds to date time in dd-MMM-yyyy HH:mm am/pm format
-                   
+
+                    $license_expiry_time = gmdate('d-M-Y', $license_expiry_time / 1000); // Convert milliseconds to date time in dd-MMM-yyyy HH:mm am/pm format
+
                 }
             }
         }
-    }
-    else {
+    } else {
         $license_expiry_time = get_option('integrazo_fwcrm_form_session_key', null);
         if ($license_expiry_time !== null) {
             $current_time = round(microtime(true) * 1000);
@@ -143,7 +142,7 @@ $menu_param = isset($_GET['menu']) ? sanitize_text_field(wp_unslash($_GET['menu'
             }
         }
     }
-    
+
     ?>
 
     <div id="integrazo_fwcrm_form-license-section" style="display: <?php echo ($menu_param === 'license') ? 'block' : 'none'; ?>;">
@@ -162,7 +161,7 @@ $menu_param = isset($_GET['menu']) ? sanitize_text_field(wp_unslash($_GET['menu'
             <?php else : ?>
                 <p>
                     <?php esc_html_e("Unlock more features by ", 'crm-integration-freshworks-any-form'); ?>
-                    <a href="<?php echo esc_url("https://integrazo.com/products/freshworks-crm-integration-with-any-form"); ?>" target="_blank">
+                    <a href="<?php echo esc_url("https://integrazo.com/products/freshworks-crm-integration-with-any-form?utm_source=plugin&utm_medium=license_page_link&utm_campaign=freshworks_integration"); ?>" target="_blank">
                         <?php esc_html_e('Upgrade to Premium', 'crm-integration-freshworks-any-form'); ?>
                     </a>
                 </p>

@@ -13,5 +13,4 @@ require_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'src/forms/form-fields.php';
 require_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'src/forms/form-group-ids.php';
 require_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'src/forms/form-name.php';
 require_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'src/forms/id-mapping.php';
-require_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'includes/function/util.php';
 require_once INTEGRAZO_FWCRM_FORM_PLUGIN_DIR . 'src/product/fw-crm.php';

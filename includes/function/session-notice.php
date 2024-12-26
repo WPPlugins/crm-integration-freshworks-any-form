@@ -17,7 +17,7 @@ function integrazo_license_expiry_notice()
     }
 
     $current_time = round(microtime(true) * 1000); // Current time in milliseconds
-    $purchase_url = esc_url('https://integrazo.com/products/freshworks-crm-integration-with-any-form'); // Replace with your store link
+    $purchase_url = esc_url('https://integrazo.com/products/freshworks-crm-integration-with-any-form?utm_source=plugin&utm_medium=license_renewal&utm_campaign=freshworks_integration'); // Replace with your store link
 
     $days_to_expiry = ceil(($license_expiry_time - $current_time) / (1000 * 60 * 60 * 24)); // Days until expiry
 

@@ -326,7 +326,7 @@ if (!class_exists('integrazo_fwcrm_form_FormFields')) {
                 WHERE m.meta_key = '_elementor_data' AND p.post_status = 'publish'
                 LIMIT 30
             ";
-
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
             $results = $wpdb->get_results($query, ARRAY_A);
 
             foreach ($results as $result) {

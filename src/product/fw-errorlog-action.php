@@ -4,7 +4,8 @@ function integrazo_fwcrm_form_errorlog_delete_action()
 {
     $integrazo_fwcrm_form_errorLogDBInstance = new integrazo_fwcrm_form_ErrorLog();
     // Check if the delete log ID parameter is provided
-    if (isset($_GET['de_log_id'])) {
+    if (isset($_GET['de_log_id']) && isset($_GET['page']) && $_GET['page'] === 'crm-integration-freshworks-any-form') {
+
         $log_id = intval($_GET['de_log_id']);
         $nonce  = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '';
 
@@ -30,7 +31,7 @@ function integrazo_fwcrm_form_errorlog_delete_all_action()
 {
     $integrazo_fwcrm_form_errorLogDBInstance = new integrazo_fwcrm_form_ErrorLog();
     // Check if the "Delete All" button action is triggered.
-    if (isset($_POST['bulk_delete_all']) && $_POST['bulk_delete_all'] === 'delete_all') {
+    if (isset($_POST['bulk_delete_all']) && $_POST['bulk_delete_all'] === 'delete_all' && isset($_GET['page']) && $_GET['page'] === 'crm-integration-freshworks-any-form') {
         // Verify the nonce.
         if (
             !isset($_POST['integrazo_fwcrm_form_error_log_form_action_nonce']) ||
@@ -110,7 +111,7 @@ function integrazo_fwcrm_form_process_resync($log_id)
 // Hook for single resync
 function integrazo_fwcrm_form_errorlog_resync_action()
 {
-    if (isset($_GET['log_id'], $_GET['_wpnonce'], $_GET['action']) && $_GET['action'] === 'resync') {
+    if (isset($_GET['log_id'], $_GET['_wpnonce'], $_GET['action'], $_GET['page']) && $_GET['action'] === 'resync' && $_GET['page'] === 'crm-integration-freshworks-any-form') {
         $log_id = intval($_GET['log_id']);
         $nonce = sanitize_text_field(wp_unslash($_GET['_wpnonce']));
 

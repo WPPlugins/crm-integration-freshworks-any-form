@@ -109,7 +109,7 @@ if (!class_exists('integrazo_fwcrm_form_FormNames')) {
         INNER JOIN {$wpdb->posts} p ON m.post_id = p.ID
         WHERE m.meta_key = '_elementor_data' AND p.post_status = 'publish'
     ";
-
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
             $results = $wpdb->get_results($query, ARRAY_A);
 
             if ($results) {

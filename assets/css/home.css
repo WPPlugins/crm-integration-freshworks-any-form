@@ -97,12 +97,11 @@
 }
 
 .integrazo_fwcrm_form-logo-container {
-    /* background-color: #ffffff;  */
-    /* padding: 5px; */
-    border-radius: 4px; /* Optional rounded corners for the logo background */
-    margin-right: 15px;
-    display: flex;
-    align-items: center;
+    background-image: url(../img/logo.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 35px;
+    height: 19px;
 }
 
 .integrazo_fwcrm_form-plugin-logo {

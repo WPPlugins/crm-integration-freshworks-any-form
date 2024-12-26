@@ -66,6 +66,7 @@ if (!class_exists('integrazo_fwcrm_form_Account_Table')) {
             $api_key = sanitize_textarea_field($api_key); // For potentially long keys
 
             // Insert data into the table
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
             $inserted = $wpdb->insert(
                 $this->table_name,
                 [
@@ -96,6 +97,7 @@ if (!class_exists('integrazo_fwcrm_form_Account_Table')) {
             $api_key = sanitize_textarea_field($api_key); // Handle potentially long keys
 
             // Perform the database update
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
             $updated = $wpdb->update(
                 $this->table_name,
                 [
@@ -182,7 +184,7 @@ if (!class_exists('integrazo_fwcrm_form_Account_Table')) {
 
 
             // Fetch all account data from the database
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
             $data = $wpdb->get_results("SELECT * FROM " . esc_sql($this->table_name), ARRAY_A);
 
             if (is_wp_error($data) || empty($data)) {
@@ -246,6 +248,3 @@ if (!class_exists('integrazo_fwcrm_form_Account_Table')) {
 
     $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
 }
-
-
-

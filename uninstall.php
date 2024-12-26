@@ -4,11 +4,13 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
     exit;
 }
 
-// Function to delete plugin options
-function delete_integrazo_options($site_id = null)
+/**
+ * Delete plugin options.
+ *
+ * @param int|null $site_id Optional. Site ID for multisite, defaults to null.
+ */
+function integrazo_fwcrm_form_delete_options($site_id = null)
 {
-    global $wpdb;
-
     $options = [
         'integrazo_fwcrm_form_delete_data_on_uninstall',
         'integrazo_fwcrm_form_error_notification',
@@ -16,71 +18,85 @@ function delete_integrazo_options($site_id = null)
         'integrazo_fwcrm_form_error_notification_subject'
     ];
 
-    if ($site_id !== null) {
-        switch_to_blog($site_id); // Switch to the specific site
+    // Switch to the specific site if a site ID is provided (multisite support)
+    if ($site_id !== null && is_multisite()) {
+        switch_to_blog($site_id);
     }
 
     foreach ($options as $option) {
         delete_option($option); // Delete each option
     }
 
-    if ($site_id !== null) {
-        restore_current_blog(); // Restore to the original site
+    // Restore the current site if a site ID was provided
+    if ($site_id !== null && is_multisite()) {
+        restore_current_blog();
     }
 }
 
-// Function to delete plugin tables
-function delete_integrazo_tables($site_id = null)
+/**
+ * Delete plugin tables.
+ *
+ * @param int|null $site_id Optional. Site ID for multisite, defaults to null.
+ */
+function integrazo_fwcrm_form_delete_tables($site_id = null)
 {
     global $wpdb;
 
-    // List of plugin-related tables
     $table_list = [
         'integrazo_fwcrm_form_error_log',
         'integrazo_fwcrm_form_field_mapping',
         'integrazo_fwcrm_form_account_details',
     ];
 
-    if ($site_id !== null) {
-        switch_to_blog($site_id); // Switch to the specific site
+    // Switch to the specific site if a site ID is provided (multisite support)
+    if ($site_id !== null && is_multisite()) {
+        switch_to_blog($site_id);
     }
 
-    // Disable foreign key checks
-    $wpdb->query("SET FOREIGN_KEY_CHECKS = 0");
     foreach ($table_list as $table) {
-        $full_table_name = $wpdb->get_blog_prefix() . $table;
-        error_log("Dropping table: $full_table_name");
-        $result = $wpdb->query("DROP TABLE IF EXISTS `$full_table_name`");
-        if ($result === false) {
-            error_log("Error dropping table $full_table_name: " . $wpdb->last_error);
-        }
-    }
-    // Re-enable foreign key checks
-    $wpdb->query("SET FOREIGN_KEY_CHECKS = 1");
+        $full_table_name = $wpdb->prefix . $table;
 
-    if ($site_id !== null) {
-        restore_current_blog(); // Restore to the original site
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
+        $wpdb->query("DROP TABLE IF EXISTS `{$full_table_name}`");
+    }
+
+    // Restore the current site if a site ID was provided
+    if ($site_id !== null && is_multisite()) {
+        restore_current_blog();
     }
 }
 
-// Main uninstallation process
-if (is_multisite()) {
-    // Handle network-wide uninstall
-    $sites = get_sites(['fields' => 'ids']);
-    foreach ($sites as $site_id) {
-        switch_to_blog($site_id); // Switch to the specific site
+/**
+ * Main uninstallation process.
+ */
+function integrazo_fwcrm_form_run_uninstall()
+{
+    if (is_multisite()) {
+        // Handle network-wide uninstall
+        $sites = get_sites(['fields' => 'ids']);
+        foreach ($sites as $site_id) {
+            // Switch to each site
+            switch_to_blog($site_id);
+
+            // Check if data deletion is enabled
+            $delete_status = get_option('integrazo_fwcrm_form_delete_data_on_uninstall', '');
+            if ($delete_status === 'yes') {
+                integrazo_fwcrm_form_delete_options($site_id);
+                integrazo_fwcrm_form_delete_tables($site_id);
+            }
+
+            // Restore the original site context
+            restore_current_blog();
+        }
+    } else {
+        // Handle single-site uninstall
         $delete_status = get_option('integrazo_fwcrm_form_delete_data_on_uninstall', '');
         if ($delete_status === 'yes') {
-            delete_integrazo_options(); // Delete options for the site
-            delete_integrazo_tables(); // Delete tables for the site
+            integrazo_fwcrm_form_delete_options();
+            integrazo_fwcrm_form_delete_tables();
         }
-        restore_current_blog(); // Restore the original site context after processing
-    }
-} else {
-    $delete_status = get_option('integrazo_fwcrm_form_delete_data_on_uninstall', '');
-    if ($delete_status === 'yes') {
-        delete_integrazo_options(); // Delete options for the current site
-        delete_integrazo_tables(); // Delete tables for the current site
     }
 }
 
+// Execute the uninstallation process
+integrazo_fwcrm_form_run_uninstall();
