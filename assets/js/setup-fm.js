@@ -152,7 +152,6 @@ function integrazo_fwcrm_form_handleModuleChange() {
         },
         success: function (response) {
             enableFields();
-            console.log( response);
             if (response.success) {
                 jQuery(".integrazo_fwcrm_form-setup-loading-text").hide();
                 jQuery("#integrazo_fwcrm_form-setup-fieldMapping-area").show();
@@ -685,7 +684,6 @@ function setExistingMapping()
             field.integrazo_fwcrm_form_group,
             field.integrazo_fwcrm_form_session
         ]);
-        console.log(fwFields);
     // Filter fwFields to include only system mandatory fields
         const mandatoryfwFields = crm_fields
        

@@ -4,7 +4,7 @@
  * Plugin Name: Freshworks CRM Integration with Any Form
  * Plugin URI: https://integrazo.com/products/freshworks-crm-integration-with-any-form
  * Description: Connect your WordPress forms to Freshworks CRM to automate contact and lead syncing, ensuring smooth data integration.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Integrazo
  * Author URI: https://integrazo.com/
  * License: GPL2

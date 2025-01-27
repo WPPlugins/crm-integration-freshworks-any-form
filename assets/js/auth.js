@@ -21,7 +21,6 @@ jQuery(document).ready(function($) {
                 _ajax_nonce: nonce // Pass the nonce to the server for verification
             },
             success: function(response) {
-                console.log(response);
                 if (response.success) {
                     // Show success message
                     $('#plugcrux-auth-success-message').text(response.data.message).show();

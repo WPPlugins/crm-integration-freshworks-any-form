@@ -4,7 +4,7 @@ Tags: freshworks crm integration, freshsales integration, wordpress freshworks c
 Requires at least: 5.0  
 Tested up to: 6.7  
 Requires PHP: 7.2  
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -97,6 +97,10 @@ Failed submissions are logged in the **Error Logs** section. You can resync or d
 = 1.0.1 =  
 * Enhanced security measures to align with WordPress guidelines.  
 * Improved multisite handling for seamless integration.
+
+= 1.0.2 =
+* Code Parameter Handling
+* Removed Error Log
 
 == Support ==
 Need help or have a feature request?  

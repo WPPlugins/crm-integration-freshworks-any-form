@@ -10,7 +10,6 @@ function showErrorDetails(errorLogID) {
             security: integrazo_fwcrm_form_error_log.error_log_nonce  // Send nonce for security
         },
         success: function(response) {
-            console.log(response);
 
             if (response.success) {
                 const details = response.data.details;
@@ -53,7 +52,6 @@ function showErrorDetails(errorLogID) {
                 content += `<h4>Response</h4>
                             <table class="integrazo_fwcrm_form-error-table">`;
                 const apiResponse = details.api_response?.data?.[0];
-                console.log(apiResponse);
                 if (apiResponse) {
                     content += `<tr>
                     <th>Status</th>
