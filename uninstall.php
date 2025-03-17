@@ -15,7 +15,10 @@ function integrazo_fwcrm_form_delete_options($site_id = null)
         'integrazo_fwcrm_form_delete_data_on_uninstall',
         'integrazo_fwcrm_form_error_notification',
         'integrazo_fwcrm_form_error_notification_email',
-        'integrazo_fwcrm_form_error_notification_subject'
+        'integrazo_fwcrm_form_error_notification_subject',
+        'integrazo_fwcrm_form_review_enabled',
+        'integrazo_fwcrm_form_review_dismissed',
+        'integrazo_fwcrm_form_review_remind_me_later'
     ];
 
     // Switch to the specific site if a site ID is provided (multisite support)

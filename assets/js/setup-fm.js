@@ -158,6 +158,7 @@ function integrazo_fwcrm_form_handleModuleChange() {
                 
                // Assuming response.data contains the JSON with field details
                 const crm_fields = response.data.crm_fields.fields;
+                console.log(crm_fields);
                 fwFields = crm_fields
                     .map(field => [
                         field.name,
@@ -165,7 +166,8 @@ function integrazo_fwcrm_form_handleModuleChange() {
                         field.type,
                         field.system_mandatory,
                         field.integrazo_fwcrm_form_group,
-                        field.integrazo_fwcrm_form_session
+                        field.integrazo_fwcrm_form_session,
+                        field.choices
                     ]);
                   
                 // Filter fwFields to include only system mandatory fields
@@ -421,7 +423,6 @@ function updatefwOptions() {
     });
 
     // Disable selected fw fields in each dropdown
-    // Disable selected fw fields in each dropdown
 jQuery(".fw-select").each(function () {
     let currentDropdown = jQuery(this); // Reference to the current dropdown
 
@@ -457,8 +458,6 @@ jQuery(".fw-select").each(function () {
         }
     });
 });
-
-
 }
 
 
@@ -469,7 +468,6 @@ jQuery(document).on("click", ".add-row", addRow);
 // Function to dynamically handle showing input field for custom values
 jQuery(document).on("change", ".cf7-select", function() {
     let selectedValue = jQuery(this).val();
-    
     // Check if the selected value is "custom" (replace 'custom' with the actual custom value)
     if (selectedValue === "integrazo_fwcrm_form_custom_value") {
         // Add a text input right after the select element
@@ -682,7 +680,8 @@ function setExistingMapping()
             field.type,
             field.system_mandatory,
             field.integrazo_fwcrm_form_group,
-            field.integrazo_fwcrm_form_session
+            field.integrazo_fwcrm_form_session,
+            field.choices
         ]);
     // Filter fwFields to include only system mandatory fields
         const mandatoryfwFields = crm_fields
@@ -795,7 +794,7 @@ function setExistingMapping()
 
                     // Retrieve specific details from the last row
                     fwFieldElement.val(crmFields);
-
+                    fwFieldElement.val(crmFields).trigger("change");
                     if (fieldType === 'custom field') {
                         // Set the CF7 select element's value to "custom value"
                         cf7FieldElement.val("integrazo_fwcrm_form_custom_value");

@@ -110,7 +110,10 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
             if ($result === false) {
                 return new WP_Error('db_insert_error', __('Failed to create mapping.', 'crm-integration-freshworks-any-form'), $wpdb->last_error);
             }
-
+            // Check if the option exists before adding it
+            if (get_option('integrazo_fwcrm_form_review_enabled') === false) {
+                add_option('integrazo_fwcrm_form_review_enabled', 'yes');
+            }
             return $wpdb->insert_id;
         }
 

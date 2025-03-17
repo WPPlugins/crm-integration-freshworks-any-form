@@ -1,30 +1,38 @@
-=== Integration for Freshworks CRM with AnyForm ===
-Contributors: plugcrux, padmadev  
-Tags: freshworks crm integration, freshsales integration, wordpress forms integration, contact form 7 integration, gravity forms integration, wpforms integration, elementor form integration, formidable forms integration, freshworks crm contact sync, freshworks crm lead capture, freshworks crm automation, freshworks crm wordpress, freshsales wordpress, freshworks crm form sync, freshsales form sync, wordpress to freshworks integration, freshworks crm data sync, wordpress freshworks connector, freshworks crm api integration, freshsales api integration  
+=== Integration for Freshsales – Contact Form 7, WPForms, Elementor, Gravity Forms & More ===
+Contributors: plugcrux, padmadev, integrazo 
+Tags: freshsales crm integration, freshworks crm integration, freshsales integration, contact form 7 freshsales, gravity forms freshsales
 Requires at least: 5.2
 Tested up to: 6.7
 Requires PHP: 7.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later  
-License URI: https://www.gnu.org/licenses/gpl-2.0.html  
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-One plugin for integrating Contact Form 7, WPForms, Elementor, Gravity Forms, and Formidable with Freshworks.
+One plugin for integrating Contact Form 7, WPForms, Elementor Forms, Gravity Forms, and Formidable Forms with Freshsales CRM by Freshworks.
 
-== Description ==   
+== Description ==  
+This plugin allows you to connect popular WordPress forms with Freshsales CRM without any coding. It supports Contact Form 7, WPForms, Elementor Forms, Gravity Forms, and Formidable Forms, making data transfer simple.
 
-== Easily Integrate Your Forms with Freshworks CRM ==
-This plugin helps you connect Freshworks CRM with popular WordPress forms like Contact Form 7, WPForms, Elementor Forms, Gravity Forms, and Formidable Forms. It automatically sends form submissions to Freshworks CRM modules like Leads, Contacts, Accounts, saving time and reducing manual work. No coding needed, just set up and start syncing data instantly. Improve your workflow and manage leads easily with this seamless Freshworks CRM integration for WordPress.
+Form submissions are automatically sent to Freshsales CRM modules like Contacts and Accounts. Once set up, the process runs without manual effort.  
 
-At Freshworks CRM Integration, we focus on easy and smooth WordPress form connectivity. This plugin helps you automate form data syncing without any limits.
+The plugin ensures accurate data syncing and allows you to use default field mappings or customize them as needed.  
 
-We care about speed and accuracy. Our plugin is lightweight and optimized for fast performance, so your data reaches Freshworks CRM without delays.
+With support for multiple form plugins, this integration helps you manage form data and improve your workflow. This Freshworks CRM integration for WordPress makes lead management easier.  
 
-You can use ready-made mappings or customize field mappings as needed. The simple and user-friendly interface makes setup quick and hassle-free.
+### Key Features:
+- **Contact Form 7 to Freshsales Integration** – Automate Contact Form 7 lead syncing.
+- **WPForms to Freshsales Integration** – Automate WPForms lead syncing.
+- **Gravity Forms to Freshsales Integration** – Automate Gravity Forms lead syncing.
+- **Elementor Forms to Freshsales Integration** – Automate Elementor Forms lead syncing.
+- **Formidable Forms to Freshsales Integration** – Automate Formidable Forms lead syncing.
+- Real-time Sync – Instantly send data from all supported WordPress forms.
+- Custom Field Mapping – Easily match WordPress form fields for structured data handling.
+- Error Logging & Resync – Track failed submissions and retry them automatically.
+- Multi-Account Management – Connect and manage multiple accounts within one plugin.
 
-> <strong>Upgrade to the Premium Version</strong>
-> The premium version of Freshworks CRM Integration gives you more control, flexibility, and powerful automation. Take your WordPress forms to the next level with advanced field mapping, real-time error logging, resync options, multi-account support.  
->  
-> [Upgrade to the Premium Version Now!](https://integrazo.com/products/freshworks-crm-integration-with-any-form?utm_source=readme&utm_medium=purchase_link&utm_campaign=freshworks_crm_integration)  
+This plugin is an all-in-one solution for integrating Contact Form 7, WPForms, Gravity Forms, Elementor Forms, and Formidable Forms, ensuring seamless lead capture and customer management.
+
+Get started today and automate your WordPress form data syncing!
 
 No need to install different plugins for each form builder—this plugin seamlessly integrates Freshworks CRM with all major WordPress form builders in a single solution. Connect and automate lead capture, customer data syncing, and form submissions with:  
 
@@ -39,102 +47,91 @@ Need support for additional forms? Let us know! Submit a request via the [Featur
 
 == Account Authentication ==  
 
-Follow these simple steps to connect your account:  
+Follow these steps to connect your Freshworks CRM account:  
 
-1. Go to the Accounts Page – Navigate to the plugin settings and open the Accounts section.  
-2. Add a New Account – Click the "Add Account" button.  
-3. Authenticate with Freshworks
+1. **Go to the Accounts Page** – Open the plugin settings and navigate to the Accounts section.  
+2. **Add a New Account** – Click the "Add Account" button.  
+3. **Authenticate with Freshworks CRM** – Log in and grant the necessary permissions.  
 
-== Manage Multiple Freshworks Accounts in One Place ==  
+== Manage Multiple Accounts in One Place ==  
 
-- Add and manage multiple Freshworks CRM from a single dashboard.  
-- Easily switch between accounts to control different business processes.  
-- Assign different forms to specific Freshworks accounts, ensuring data is stored in the right CRM.  
+- Add and manage multiple Freshworks CRM accounts from a single dashboard.  
+- Easily switch between accounts to handle different business processes.  
+- Assign specific forms to different Freshworks CRM accounts to ensure data is sent to the correct system.  
 
-This seamless Freshworks authentication process saves time, improves security, and makes CRM management effortless for businesses using Contact Form 7, WPForms, Elementor Forms, Gravity Forms, and Formidable Forms.  
+== Setup ==  
 
-== Easy Setup & Seamless Integration ==  
+After authenticating your account, proceed to the Setup Page to configure your form integrations. Follow these steps to connect your WordPress forms with Freshsales CRM:  
 
-Once your Freshworks CRM is authenticated, proceed to the Setup Page to configure your form integrations effortlessly. Follow these steps to map your WordPress forms with Freshworks CRM:  
-
-1. Go to the Setup Page – Navigate to the Setup section in the plugin settings.  
-2. Add a New Integration – Click the "Add Integration" button.  
-3. Select Your Form Plugin – Choose from Contact Form 7, WPForms, Elementor Forms, Gravity Forms, or Formidable Forms.  
-4. Choose Your Freshworks Account – Select the Freshworks CRM account you want to integrate with.  
-5. Assign a CRM Module – Pick a module (Leads, Contacts, Accounts) where form data should be stored.  
-6. Map Fields – Match form fields to Freshworks CRM fields using an intuitive drag-and-drop interface.  
-7. Save & Activate Integration – Once field mapping is done, save your settings to enable automatic data syncing.  
-
-== Advanced Customization & Data Control ==  
-
-- Use Custom Field Mapping – Map standard or custom fields to ensure data is accurately synced.  
-- Apply Filters & Conditions – Set rules to decide when and how form submissions should be sent to Freshworks CRM.  
-- Enable Error Logging & Resync – Keep track of failed entries and retry sending them with one click.  
-- Multi-Account Flexibility – Assign different forms to different Freshworks accounts for organized data management.  
-
-This Freshworks CRM integration plugin makes lead capture, customer management, and sales automation seamless—eliminating manual work and boosting efficiency.  
+1. **Go to the Setup Page** – Open the plugin settings and navigate to the Setup section.  
+2. **Add a New Integration** – Click the "Add Integration" button.  
+3. **Select Your Form Plugin** – Choose from Contact Form 7, WPForms, Elementor Forms, Gravity Forms, or Formidable Forms.  
+4. **Choose Your CRM Account** – Select the Freshworks CRM account you want to integrate with.  
+5. **Assign a CRM Module** – Choose where form data should be stored (Contacts, Accounts, etc.).  
+6. **Map Fields** – Match form fields to CRM fields using an intuitive drag-and-drop interface.  
+7. **Save & Activate Integration** – Once field mapping is complete, save your settings to enable automatic data syncing.  
 
 == Error Log & Resync Failed Submissions ==  
 
-Easily monitor and manage Freshworks CRM integration errors with the built-in Error Log Page. This feature ensures that no data is lost due to failed submissions, allowing you to identify issues and retry sending records with a single click.  
+Monitor and manage integration errors easily with the built-in Error Log Page. This feature helps ensure no data is lost due to failed submissions, allowing you to identify issues and retry sending records with a single click.  
 
-### How to Use the Error Log Page  
+1. **Navigate to the Error Log Page** – Open the plugin settings and go to the Error Log section.  
+2. **View Failed Submissions** – Check a detailed list of form entries that failed to sync with CRM.  
+3. **Identify Errors** – Review error messages and reasons for failure (e.g., invalid credentials, missing required fields, API timeout).  
+4. **Resync Failed Entries** – Click the "Resync" button to retry sending failed records.  
+5. **Delete Error Logs** – Remove old or resolved error entries to keep your logs organized.  
 
-1. Navigate to the Error Log Page – Access it from the plugin settings menu.  
-2. View Failed Submissions – See a detailed list of form entries that failed to sync with Freshworks CRM.  
-3. Identify Errors – Check error messages and reasons for failure (e.g., invalid credentials, missing required fields, API timeout).  
-4. Resync Failed Entries – Click the "Resync" button to retry sending the failed records.  
-5. Delete Error Logs – Clean up logs by removing old or resolved error entries.  
+== Settings ==  
 
-### Key Features of Error Logging & Resync  
+The Settings Page allows you to customize and manage how your CRM integration works. From data retention options to email notifications, this section helps you configure your preferences.  
 
-- Real-Time Error Tracking – Instantly detect and troubleshoot failed CRM submissions.  
-- One-Click Resync Option – Fix integration issues without manually re-entering data.  
-- Detailed Error Messages – Get specific error reasons to resolve integration problems quickly.  
-- Email Notifications for Failed Entries – Stay informed about errors and take action immediately.  
-- Supports Multi-Account Resync – Retry failed records across multiple Freshworks CRM accounts.  
-
-### Why This Matters?  
-
-- Prevents data loss and ensures all leads are properly recorded in Freshworks CRM.  
-- Saves time by eliminating the need for manual data re-entry.  
-- Improves reliability of your CRM automation process.  
-
-With this Error Log & Resync feature, you get full control over your Freshworks CRM integration, ensuring that every form submission is successfully processed.  
-
-== Configure Plugin Settings for Better Control ==  
-
-The Settings Page allows you to customize and manage how your Freshworks CRM integration functions. From data retention options to email notifications, this section gives you complete control over your integration preferences.  
-
-### How to Use the Settings Page  
-
-1. Navigate to the Settings Page – Go to the plugin menu and open the Settings tab.  
-2. Manage Data Handling – Choose whether to store form submission data in WordPress before sending it to Freshworks CRM.  
-3. Enable or Disable Auto Data Deletion – Automatically remove stored data when uninstalling the plugin to keep your site clean.  
-4. Configure Email Notifications – Get alerts when form submissions fail to sync with Freshworks CRM.   
+1. **Navigate to the Settings Page** – Open the plugin menu and go to the Settings tab.  
+2. **Manage Data Handling** – Choose whether to store form submission data in WordPress before sending it to CRM.  
+3. **Enable or Disable Auto Data Deletion** – Automatically remove stored data when uninstalling the plugin to keep your site optimized.  
+4. **Configure Email Notifications** – Get alerts when form submissions fail to sync with Freshworks CRM.  
 
 ### Key Features of the Settings Page  
 
-- Auto Data Cleanup – Remove plugin-related data when uninstalling to maintain a clutter-free WordPress site.  
-- Custom Error Notifications – Receive instant email alerts for failed form submissions.   
+- **Auto Data Cleanup** – Automatically delete plugin-related data when uninstalling to keep your WordPress site clean.  
+- **Custom Error Notifications** – Receive email alerts for failed form submissions to CRM.  
 
-With these customizable settings, you can fine-tune how your Freshworks CRM integration works, ensuring optimal performance and reliability.  
+With these customizable settings, you can fine-tune how your CRM integration works, ensuring optimal performance and reliability.  
 
-== Benefits of Using This Plugin == 
-- Manage multiple Freshworks accounts with a simple and intuitive UI.  
-- View all details in a popup, eliminating confusion with next and previous pages.  
+== Benefits of Using This Plugin ==  
+- Manage multiple CRM accounts with a simple and intuitive UI.  
+- View all details in a popup, avoiding the need to navigate between pages.  
 - Support for custom fields, geolocation fields, and UTM fields.  
-- Multiple options for adding CRM records: add, update, skip, etc.  
-- Filter records using criteria like "contains," "starts with," or "ends with."  
-- Resync option for records that failed to post to CRM.  
-- Email notifications for any record that fails to post to CRM.   
+- Multiple options for handling CRM records: add, update.
+- Resync records that failed to sync with CRM.  
+- Get email notifications for any record that fails to post to CRM.  
 
-== Installation ==
-1. Go to Plugins -> Add New in your WordPress admin area.  
-2. Search for 'Integrazo'.  
-3. Find the plugin and click 'Install Now', then click 'Activate'.  
-4. Navigate to the newly added 'Plugin' menu.  
-5. Click 'Add Account' to add your account. 
+== Installation ==  
+Installing and setting up the plugin is simple. Follow these steps to get started:  
+
+#### **Automatic Installation (Recommended)**  
+
+1. Log in to your WordPress admin panel.  
+2. Go to **Plugins > Add New**.  
+3. In the search bar, type **Integrazo** and locate this plugin.  
+4. Click **Install Now**, then activate the plugin.  
+5. Go to the plugin settings and follow the guided setup to configure integration with your preferred form plugin.  
+
+#### **Manual Installation**  
+
+1. Download the plugin ZIP file from the WordPress Plugin Directory.  
+2. Log in to your WordPress dashboard and go to **Plugins > Add New**.  
+3. Click **Upload Plugin** and select the downloaded ZIP file.  
+4. Click **Install Now**, then activate the plugin.  
+5. Go to the plugin settings to complete the setup.  
+
+#### **Setup & Configuration**  
+
+1. Navigate to the **Accounts Page** in the plugin settings.  
+2. Click **Add Account** and enter your details.  
+3. Authenticate your account with CRM by following the on-screen instructions.  
+4. Go to the **Setup Page** and select your form plugin (**Contact Form 7, WPForms, Elementor Forms, Gravity Forms, or Formidable Forms**).  
+5. Choose an account and CRM module (e.g., Contacts or Accounts), then map fields accordingly.  
+6. Save and activate the integration to enable **automatic data syncing** with CRM.  
 
 == Screenshots ==
 1. Accounts Page: Add and manage Freshworks CRM accounts.  
@@ -144,104 +141,100 @@ With these customizable settings, you can fine-tune how your Freshworks CRM inte
 5. Error Logs Page: Track and resolve integration errors.  
 6. Settings Page: Configure plugin preferences like email notifications and data cleanup.  
 
-== Frequently Asked Questions ==
-= Which WordPress forms does this plugin support? =
-This plugin seamlessly integrates with multiple WordPress form builders to automate lead capture and sync submissions to Freshworks CRM. The supported forms include:
+== Frequently Asked Questions ==  
 
-* [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) - Most popular WordPress form plugin
-* [Gravity Forms](https://www.gravityforms.com/) - Advanced form builder with conditional logic
-* [WPForms](https://wordpress.org/plugins/wpforms-lite/) - Drag-and-drop form builder for WordPress
-* [Elementor Forms](https://wordpress.org/plugins/elementor/) - Elementor form integration
-* [Formidable Forms](https://wordpress.org/plugins/formidable/) - Feature-rich form plugin
+= Which WordPress forms does this plugin support? =  
+This plugin integrates with multiple WordPress form builders to sync submissions with Freshsales CRM. The supported forms include:  
 
-Need support for additional forms? Submit a request via our [Feature Request](https://integrazo.com/pages/request-feature?utm_source=readme&utm_medium=feature_link&utm_campaign=freshworks_crm_integration) page or contact us through the [Support Form](https://integrazo.com/pages/contact?utm_source=readme&utm_medium=support_link&utm_campaign=freshworks_crm_integration).
+* [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) - Most widely used WordPress form plugin  
+* [Gravity Forms](https://www.gravityforms.com/) - Advanced form builder with automation support  
+* [WPForms](https://wordpress.org/plugins/wpforms-lite/) - User-friendly drag-and-drop form builder  
+* [Elementor Forms](https://wordpress.org/plugins/elementor/) - Integration with Elementor's built-in form widget  
+* [Formidable Forms](https://wordpress.org/plugins/formidable/) - Flexible form builder with advanced customization  
 
-= How to connect Contact Form 7 with Freshworks CRM? =
-To set up Contact Form 7 integration with Freshworks CRM, follow these steps:
+Need support for additional forms? Submit a request via our [Feature Request](https://integrazo.com/pages/request-feature?utm_source=readme&utm_medium=feature_link&utm_campaign=freshsales_integration) page or contact us through the [Support Form](https://integrazo.com/pages/contact?utm_source=readme&utm_medium=support_link&utm_campaign=freshsales_integration).  
 
-* Open the plugin settings and go to the Setup tab
-* Select Contact Form 7 as your form type
-* Choose a Freshworks CRM module (Leads, Contacts, etc.)
-* Map your form fields to Freshworks CRM fields
-* Click Save Integration to enable automatic syncing
+= How to integrate Contact Form 7 with Freshsales CRM? =  
+To set up **Contact Form 7 to Freshsales CRM** integration, follow these steps:  
 
-Now, all Contact Form 7 form submissions will be automatically sent to Freshworks CRM.
+* Open the plugin settings and go to the Setup tab  
+* Select **Contact Form 7** as your form type  
+* Choose a Freshsales CRM module (Contacts, Accounts.)  
+* Map your **Contact Form 7** fields to Freshsales CRM fields  
+* Click **Save Integration** to enable automatic syncing  
 
-= How to integrate WPForms with Freshworks CRM? =
-To enable WPForms integration with Freshworks CRM, follow these steps:
+Now, all submissions from **Contact Form 7** will be automatically sent to Freshsales CRM.  
 
-* Open the plugin and go to Setup
-* Select WPForms as your form type
-* Choose the Freshworks CRM module (Leads, Contacts, or Tickets)
-* Map your WPForms fields to the Freshworks CRM fields
-* Save the settings to activate real-time WPForms submission sync
+= How to integrate WPForms with Freshworks CRM? =  
+To enable **WPForms to Freshworks CRM** integration, follow these steps:  
 
-= Can I sync Elementor Forms with Freshworks CRM? =
-Yes, Elementor Forms integration with Freshworks CRM is supported. To configure:
+* Open the plugin and go to Setup  
+* Select **WPForms** as your form type  
+* Choose a Freshworks CRM module (Contacts, Accounts, etc.)  
+* Map your **WPForms** fields to the Freshworks CRM fields  
+* Save the settings to activate real-time WPForms submission sync  
 
-* Open the plugin settings and go to Setup
-* Select Elementor Forms as your form type
-* Map Elementor Forms fields to Freshworks CRM fields
-* Click Save to activate Elementor form submission sync
+Now, all WPForms submissions will be automatically synced with Freshworks CRM.  
 
-All Elementor Forms submissions will now be automatically sent to Freshworks CRM.
+= How to integrate Elementor Forms with Freshsales? =  
+Yes, **Elementor Forms to Freshsales** integration is supported. To configure:  
 
-= How does Gravity Forms integrate with Freshworks CRM? =
-To enable Gravity Forms integration with Freshworks CRM, follow these steps:
+* Open the plugin settings and go to Setup  
+* Select **Elementor Forms** as your form type  
+* Map **Elementor Forms** fields to Freshsales fields  
+* Click **Save** to activate Elementor form submission sync  
 
-* Navigate to the Setup tab in the plugin
-* Select Gravity Forms as your form type
-* Choose a Freshworks CRM module
-* Map Gravity Forms fields to Freshworks CRM
-* Click Save Integration to activate Gravity Forms automation with Freshworks CRM
+All Elementor Forms submissions will now be automatically sent to Freshsales.  
 
-= What happens if a form submission fails to reach ZFreshworksoho CRM? =
-If a submission fails, it will be logged in the Error Logs section. You can:
+= How to integrate Gravity Forms with Freshsales CRM? =  
+To enable **Gravity Forms to Freshsales CRM** integration, follow these steps:  
 
-* View the Freshworks CRM error message
-* Identify the Freshworks API issue causing the failure
-* Use the resync option to retry sending failed records
+* Navigate to the Setup tab in the plugin  
+* Select **Gravity Forms** as your form type  
+* Choose a Freshsales CRM module  
+* Map **Gravity Forms** fields to Freshsales CRM fields  
+* Click **Save Integration** to activate Gravity Forms automation  
 
-= Does this plugin support advanced field mapping for Freshworks CRM? =
-Yes, this plugin includes advanced field mapping with custom field support for Freshworks CRM. You can:
+Now, all Gravity Forms submissions will be automatically sent to Freshsales CRM.  
 
-* Map WordPress form fields to Freshworks CRM custom fields
-* Apply dynamic field mapping rules for Freshworks CRM integration
-* Ensure structured data transfer with accurate field matching
+= How to integrate Formidable Forms with Freshworks CRM? =  
+To enable **Formidable Forms to Freshworks CRM** integration, follow these steps:  
 
-= Can I send file attachments from WordPress forms to Freshworks CRM? =
-Yes, file uploads from WordPress forms to Freshworks CRM is supported in the premium version. You can:
+* Open the plugin settings and go to Setup  
+* Select **Formidable Forms** as your form type  
+* Choose a Freshworks CRM module  
+* Map **Formidable Forms** fields to Freshworks CRM fields  
+* Click **Save Integration** to activate Formidable Forms submission sync  
 
-* Send file attachments from Contact Form 7, WPForms, Gravity Forms, Elementor Forms, and Formidable Forms
-* Attach files directly to Freshworks CRM records
+Now, all Formidable Forms submissions will be automatically sent to Freshworks CRM.  
 
-= Is real-time sync available for Freshworks CRM? =
-Yes, the plugin enables real-time syncing between WordPress forms and Freshworks CRM to ensure instant lead capturing.
+= What happens if a form submission fails to sync? =  
+If a submission fails, it will be logged in the **Error Log** section. You can:  
 
-= Does this plugin support conditional logic for form submissions? =
-Yes, this plugin includes conditional logic for Freshworks CRM form automation. You can:
+* View the error message and details  
+* Identify the API issue causing the failure  
+* Use the **Resync** option to retry sending failed records  
 
-* Set rules to control when form submissions are sent to Freshworks CRM
-* Apply filters and conditions for lead segmentation
+= Does this plugin support advanced field mapping? =  
+Yes, this plugin includes advanced field mapping features. You can:  
 
-= How do I troubleshoot Freshworks CRM integration issues? =
-If you face issues with Freshworks CRM integration connection, follow these steps:
+* Map **Contact Form 7**, **WPForms**, **Elementor Forms**, **Gravity Forms**, and **Formidable Forms** fields to custom fields in Freshsales CRM  
+* Ensure structured data transfer with accurate field matching  
 
-* Check your Freshworks API credentials and re-authenticate if needed
-* Verify that form fields are mapped correctly in the integration settings
-* Review the error logs to find failure reasons
-* Ensure your Freshworks API rate limits are not exceeded
-* Contact our [Support Team](https://integrazo.com/pages/contact?utm_source=readme&utm_medium=support_link&utm_campaign=freshworks_crm_integration) for assistance
+= Is real-time sync available? =  
+Yes, this plugin supports real-time sync, ensuring that form submissions are instantly sent to Freshsales CRM for efficient lead management.  
 
-= Is a Freshworks CRM account required to use this plugin? =
-Yes, an active Freshworks CRM account is required to sync WordPress forms with Freshworks.
+= How do I troubleshoot integration issues? =  
+If you face issues with integration, follow these steps:  
 
-= How secure is the data transfer between WordPress and Freshworks? =
-This plugin follows strong security protocols to protect Freshworks CRM data, including:
+* Check your API credentials and re-authenticate if needed  
+* Verify that form fields are mapped correctly in the integration settings  
+* Review the **Error Log** page to find failure reasons  
+* Ensure your API rate limits are not exceeded  
+* Contact our [Support Team](https://integrazo.com/pages/contact?utm_source=readme&utm_medium=support_link&utm_campaign=freshsales_integration) for assistance  
 
-* OAuth 2.0 authentication for secure API access
-* Encrypted API requests to prevent data breaches
-* GDPR compliance for WordPress form security and privacy 
+= Do I need an account to use this plugin? =  
+Yes, an active **Freshsales CRM** account is required to sync WordPress forms.  
 
 == Changelog ==
 = 1.0.0 =  
@@ -261,6 +254,11 @@ This plugin follows strong security protocols to protect Freshworks CRM data, in
 * Improved security for plugin page URL validation in the account section.  
 * Added more frequently asked questions (FAQ).  
 * Updated and refined the detailed documentation.
+
+= 1.0.4 =  
+* Added a copy-paste option for predefined field values (e.g., select, radio, and multi-select fields).  
+* Added a review section.  
+* Added detailed documentation.  
 
 == Support ==
 Need help or have a feature request?  

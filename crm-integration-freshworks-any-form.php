@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Plugin Name: Integration for Freshworks CRM with AnyForm
+ * Plugin Name: Integration for Freshsales CRM with AnyForm
  * Plugin URI: https://integrazo.com/products/freshworks-crm-integration-with-any-form
  * Description: Automatically send leads from popular WordPress forms to Freshworks CRM and grow your business.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: Integrazo
  * Author URI: https://integrazo.com/
  * License: GPL2

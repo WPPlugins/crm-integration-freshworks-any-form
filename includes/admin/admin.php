@@ -37,8 +37,8 @@ function integrazo_fwcrm_form_enqueue_scripts($hook)
 
     // Define assets for CSS and JS with cache-busting versioning.
     $assets = [
-        'css' => ['home', 'auth', 'setup-fm', 'premium', 'settings', 'help', 'banner', 'error-log'],
-        'js' => ['home', 'common', 'setup-fm', 'help', 'error-log']
+        'css' => ['home', 'auth', 'setup-fm', 'premium', 'settings', 'help', 'banner', 'error-log', 'options'],
+        'js' => ['home', 'common', 'setup-fm', 'help', 'error-log', 'review', 'options']
     ];
 
     foreach ($assets as $type => $files) {
