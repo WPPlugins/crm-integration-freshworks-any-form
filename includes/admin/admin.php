@@ -12,7 +12,7 @@ function integrazo_fwcrm_form_register_menu_page()
 {
     add_menu_page(
         __('Freshworks CRM Integration', 'crm-integration-freshworks-any-form'),  // Page title
-        __('Freshworks CRM', 'crm-integration-freshworks-any-form'),  // Menu title
+        __('Freshsales', 'crm-integration-freshworks-any-form'),  // Menu title
         'manage_options',                               // Capability required to access this menu
         'crm-integration-freshworks-any-form',                                // Menu slug
         'integrazo_fwcrm_form_generate_page_content',         // Function to display page content
