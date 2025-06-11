@@ -158,7 +158,6 @@ function integrazo_fwcrm_form_handleModuleChange() {
                 
                // Assuming response.data contains the JSON with field details
                 const crm_fields = response.data.crm_fields.fields;
-                console.log(crm_fields);
                 fwFields = crm_fields
                     .map(field => [
                         field.name,

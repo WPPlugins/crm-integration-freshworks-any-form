@@ -270,7 +270,7 @@ if (!class_exists('integrazo_fwcrm_form_FormGroupID')) {
          *
          * @return array Array of forms with their IDs, names, and fields.
          */
-        public function getElementorForms()
+        /* public function getElementorForms()
         {
             global $wpdb;
 
@@ -320,6 +320,31 @@ if (!class_exists('integrazo_fwcrm_form_FormGroupID')) {
                             }
                         }
                     }
+                }
+
+                return $form_list;
+            } catch (Throwable $e) {
+                return $form_list;
+            }
+        }*/
+        public function getElementorForms()
+        {
+            $form_list = [];
+
+            if (! class_exists('\ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository')) {
+                return $form_list; // Return empty if class not found
+            }
+
+            try {
+                $formsnaps = \ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository::instance()->all();
+
+                foreach ($formsnaps as $form) {
+                    $page_title = get_the_title($form->post_id);
+
+                    $form_list[] = [
+                        'id'   => $form->id,
+                        'name' => $form->name . ' - ' . $page_title,
+                    ];
                 }
 
                 return $form_list;

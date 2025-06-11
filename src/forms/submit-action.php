@@ -26,9 +26,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
             add_action('frm_after_create_entry', [$this, 'process_formidable_submission'], 10, 2);
 
             // Add Everest Forms submission hook
-            // add_action('everest_forms_process_complete', [$this, 'process_everestforms_submission'], 10, 4);
 
-            // Hook for Elementor Pro form submissions
             add_action('elementor_pro/forms/new_record', [$this, 'process_elementor_form_submission'], 10, 2);
         }
         private function create_error_response($error_code, $api_response = null)
@@ -438,9 +436,11 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
         {
             $integrazo_fwcrm_form_fieldMappingDBInstance = new integrazo_fwcrm_form_FieldMapping();
             try {
+                $form_details = $handler->get_current_form();
+                $form_id = $form_details['id'];
                 // Retrieve form ID and group ID
-                $form_settings = $record->get('form_settings'); // Get form settings
-                $form_id = $form_settings['id'] ?? 'unknown_form_id'; // Retrieve the correct form ID
+                // $form_settings = $record->get('form_settings'); // Get form settings
+                // $form_id = $form_settings['id'] ?? 'unknown_form_id'; // Retrieve the correct form ID
                 $form_group_id = 7; // Set form group ID for Elementor Forms
 
                 // Retrieve field mapping details

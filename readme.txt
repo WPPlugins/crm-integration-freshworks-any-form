@@ -4,7 +4,7 @@ Tags: freshsales crm integration, freshworks crm integration, freshsales integra
 Requires at least: 5.2
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later  
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -430,6 +430,9 @@ We are planning to add integration support for the following products and servic
 [CaptainForm](https://www.captainform.com/) – Planned for future integration
 
 == Changelog ==
+
+= 1.0.7 =  
+**Fixed:** Elementor Forms field-loading issue
 
 = 1.0.6 =  
 **Added:** Improved validation and sanitization  

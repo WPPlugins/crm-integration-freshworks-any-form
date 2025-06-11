@@ -98,7 +98,7 @@ if (!class_exists('integrazo_fwcrm_form_FormNames')) {
         /**
          * Retrieves the name of an Elementor Form by form ID.
          */
-        public function getElementorFormName($form_id)
+        /* public function getElementorFormName($form_id)
         {
             global $wpdb;
 
@@ -134,8 +134,34 @@ if (!class_exists('integrazo_fwcrm_form_FormNames')) {
             }
 
             return __('Unknown Form', 'crm-integration-freshworks-any-form');
-        }
+        }*/
 
+        public function getElementorFormName($form_id)
+        {
+            // Return empty string by default
+            $form_name = '';
+
+            // ✅ Check if Elementor Pro class exists
+            if (! class_exists('\ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository')) {
+                return $form_name;
+            }
+
+            try {
+                $formsnaps = \ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository::instance()->all();
+
+                foreach ($formsnaps as $form) {
+                    if ($form->id === $form_id) {
+                        $page_title = get_the_title($form->post_id);
+                        $form_name = $form->name . ' - ' . $page_title;
+                        break; // Found → exit loop
+                    }
+                }
+
+                return $form_name;
+            } catch (Throwable $e) {
+                return $form_name; // return empty string if error
+            }
+        }
 
 
 

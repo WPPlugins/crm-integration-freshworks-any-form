@@ -312,7 +312,7 @@ if (!class_exists('integrazo_fwcrm_form_FormFields')) {
          * @param string $form_id The ID of the Elementor Form.
          * @return array Array of form fields, each containing the field ID, label, and type.
          */
-        public function getElementorFormFields($form_id)
+        /*  public function getElementorFormFieldsNew($form_id)
         {
             global $wpdb;
 
@@ -372,10 +372,42 @@ if (!class_exists('integrazo_fwcrm_form_FormFields')) {
                     }
                 }
             }
-
             return $form_fields;
-        }
+        }*/
 
+        public function getElementorFormFields($form_id)
+        {
+            $form_fields = [];
+
+            // ✅ Check if Elementor Pro class exists
+            if (! class_exists('\ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository')) {
+                return $form_fields;
+            }
+
+            try {
+                $formsnaps = \ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository::instance()->all();
+
+                foreach ($formsnaps as $form) {
+                    if ($form->id === $form_id) {
+                        // ✅ Found matching form ID → now get fields
+                        if (!empty($form->fields) && is_array($form->fields)) {
+                            foreach ($form->fields as $field) {
+                                $form_fields[] = [
+                                    'key'    => $field['id'] ?? '',
+                                    'label'  => $field['label'] ?? '',
+                                    'type'   => $field['type'] ?? 'text',
+                                    'source' => 'form'
+                                ];
+                            }
+                        }
+                        break; // ✅ Form found → no need to check others
+                    }
+                }
+                return $form_fields;
+            } catch (Throwable $e) {
+                return $form_fields;
+            }
+        }
 
 
 

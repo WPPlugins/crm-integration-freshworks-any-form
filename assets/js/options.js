@@ -2,7 +2,6 @@ jQuery(document).on("change", ".fw-select", function () {
 
     var selectedValue = jQuery(this).val().trim(); // Get selected value
     var numberList = '<div class="number-list">';
-    console.log(selectedValue);
     var optionStatus=false;
      // Remove existing info-icon and popup-message if they exist
      jQuery(this).nextAll(".info-icon, .popup-message").remove();
