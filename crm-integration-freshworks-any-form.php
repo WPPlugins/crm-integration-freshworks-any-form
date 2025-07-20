@@ -4,7 +4,7 @@
  * Plugin Name: Integration for Freshsales (Freshworks CRM)
  * Plugin URI: https://integrazo.com/products/freshworks-crm-integration-with-any-form
  * Description: Automatically send contact form submissions from popular WordPress forms to Freshsales (Freshworks CRM) and grow your business.
- * Version: 1.0.7
+ * Version: 1.0.8
  * Author: Integrazo
  * Author URI: https://integrazo.com/
  * License: GPL2
