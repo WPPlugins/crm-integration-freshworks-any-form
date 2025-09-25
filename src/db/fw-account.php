@@ -192,12 +192,8 @@ if (!class_exists('integrazo_fwcrm_form_Account_Table')) {
                 return [];
             }
 
-            // Store the fetched data in cache for future requests without a group
-
             return $data;
         }
-
-
 
         // Function to get account data by account_id
         public function get_single_account_data($account_id)

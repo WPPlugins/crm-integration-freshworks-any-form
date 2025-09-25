@@ -434,49 +434,98 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
          */
         public function process_elementor_form_submission($record, $handler)
         {
-            $integrazo_fwcrm_form_fieldMappingDBInstance = new integrazo_fwcrm_form_FieldMapping();
+            $integrazo_fwcrm_form_Field_MappingDBInstance = new integrazo_fwcrm_form_FieldMapping();
+
             try {
-                $form_details = $handler->get_current_form();
-                $form_id = $form_details['id'];
-                // Retrieve form ID and group ID
-                // $form_settings = $record->get('form_settings'); // Get form settings
-                // $form_id = $form_settings['id'] ?? 'unknown_form_id'; // Retrieve the correct form ID
-                $form_group_id = 7; // Set form group ID for Elementor Forms
-
-                // Retrieve field mapping details
-                $session = integrazo_fwcrm_form_is_valid_key();
-                if (!$session) {
-                    $integrazo_fwcrm_form_fieldMappingDBInstance->block_field_mapping();
+                // --- Build combined form ID: {postId}_{widgetId}
+                $form_widget_id = (string) $record->get_form_settings('id');
+                $form_post_id   = (int) $record->get_form_settings('form_post_id');
+                if ($form_post_id <= 0 || $form_widget_id === '') {
+                    return;
                 }
-                $field_mapping_list = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
+                $form_id       = $form_post_id . '_' . $form_widget_id;
+                $form_group_id = 7; // Elementor Forms group
+                // --- License/session check
+                $session = integrazo_fwcrm_form_is_valid_key();
+                if (! $session) {
+                    // If session invalid, block and stop further processing
+                    $integrazo_fwcrm_form_Field_MappingDBInstance->block_field_mapping();
+                }
 
-                // Prepare form data for CRM
-                $raw_fields = $record->get('fields');
+                // --- Get mapping rows for this form
+                $field_mapping_list = $integrazo_fwcrm_form_Field_MappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
+                if (empty($field_mapping_list)) {
+                    return; // nothing to do
+                }
+
+                // --- Read form fields and submitted values
                 $form_data = [];
 
-                if (!empty($raw_fields)) {
-                    foreach ($raw_fields as $field_key => $field_data) {
-                        $form_data[$field_key] = $field_data['value'] ?? ''; // Ensure value is retrieved safely
+                // Definitions from form settings (builder-time)
+                $form_fields = $record->get_form_settings('form_fields');
+                $form_fields = is_array($form_fields) ? $form_fields : [];
+
+                // Build map: custom_id => _id (to normalize submitted keys)
+                $custom_id_map = [];
+                foreach ($form_fields as $field_def) {
+                    if (is_array($field_def) && isset($field_def['custom_id'], $field_def['_id'])) {
+                        $custom_id_map[(string) $field_def['custom_id']] = (string) $field_def['_id'];
                     }
                 }
 
-                // Process each field mapping
-                if (!empty($field_mapping_list)) {
-                    foreach ($field_mapping_list as $field_mapping_details) {
-                        if ((int)$field_mapping_details->integration_status === 1) {
-                            // Map data and process submission
-                            $crm_data = $this->map_form_data_to_crm($form_data, $field_mapping_details, 'elementor_forms');
+                // Submitted runtime values
+                $raw_fields = $record->get('fields'); // ElementorPro\Forms\Record stores submitted fields here
+                $raw_fields = is_array($raw_fields) ? $raw_fields : [];
+                foreach ($raw_fields as $id => $field) {
+                    if (! is_array($field)) {
+                        continue;
+                    }
 
-                            // Submit data to CRM and handle response
-                            $response = $this->process_form_submission($form_data, $crm_data, $field_mapping_details);
+                    $value = $field['value'] ?? '';
+                    $type  = $field['type']  ?? '';
 
-                            // Log errors if the submission fails
-                            $this->check_and_add_error_log($response, $form_data, $crm_data, $field_mapping_details);
+                    // Normalize key to builder _id if we have custom_id
+                    $field_key = isset($custom_id_map[$id]) ? $custom_id_map[$id] : (string) $id;
+
+                    if ($type === 'upload') {
+                        // Elementor may give array or CSV; normalize to array of paths
+                        if (is_array($value)) {
+                            $paths = array_map('strval', $value);
+                        } else {
+                            $paths = array_map('trim', explode(',', (string) $value));
+                            $paths = array_filter($paths, static function ($p) {
+                                return $p !== '';
+                            });
+                        }
+                        $form_data[$field_key] = array_values($paths);
+                    } else {
+                        // Scalar value as string
+                        if (is_array($value)) {
+                            // For checkbox/multi-select, implode safely
+                            $form_data[$field_key] = implode(', ', array_map('strval', $value));
+                        } else {
+                            $form_data[$field_key] = (string) $value;
                         }
                     }
                 }
+
+                // --- Process each active mapping
+                foreach ($field_mapping_list as $field_mapping_details) {
+                    if ((int) $field_mapping_details->integration_status !== 1) {
+                        continue;
+                    }
+
+                    // Build CRM payload and send
+                    $crm_data = $this->map_form_data_to_crm($form_data, $field_mapping_details, 'elementor_forms');
+
+                    $response = $this->process_form_submission($form_data, $crm_data, $field_mapping_details);
+
+                    // Log errors if any
+                    $this->check_and_add_error_log($response, $form_data, $crm_data, $field_mapping_details);
+                }
             } catch (Throwable $e) {
-                // Log the error for debugging purposes
+                // Optional debug:
+                return;
             }
         }
 

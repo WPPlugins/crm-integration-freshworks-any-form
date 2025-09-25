@@ -375,41 +375,102 @@ if (!class_exists('integrazo_fwcrm_form_FormFields')) {
             return $form_fields;
         }*/
 
-        public function getElementorFormFields($form_id)
+        public function getElementorFormFields($combined_id)
         {
-            $form_fields = [];
+            $empty = [];
 
-            // ✅ Check if Elementor Pro class exists
-            if (! class_exists('\ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository')) {
-                return $form_fields;
+            // Require Elementor Core + Pro
+            if (! did_action('elementor/loaded') || ! defined('ELEMENTOR_PRO_VERSION')) {
+                return $empty;
             }
 
             try {
-                $formsnaps = \ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository::instance()->all();
+                // Expect "{post_id}_{form_widget_id}" (widget id may contain underscores → limit=2)
+                $parts = explode('_', (string) $combined_id, 2);
+                if (count($parts) < 2) return $empty;
 
-                foreach ($formsnaps as $form) {
-                    if ($form->id === $form_id) {
-                        // ✅ Found matching form ID → now get fields
-                        if (!empty($form->fields) && is_array($form->fields)) {
-                            foreach ($form->fields as $field) {
-                                $form_fields[] = [
-                                    'key'    => $field['id'] ?? '',
-                                    'label'  => $field['label'] ?? '',
-                                    'type'   => $field['type'] ?? 'text',
-                                    'source' => 'form'
-                                ];
+                $post_id        = (int) $parts[0];
+                $form_widget_id = trim((string) $parts[1]);
+                if ($post_id <= 0 || $form_widget_id === '') return $empty;
+
+                // Prefer _elementor_data; fallback to post_content
+                $raw = get_post_meta($post_id, '_elementor_data', true);
+                if (! is_string($raw) || $raw === '') {
+                    $raw = (string) get_post_field('post_content', $post_id);
+                    if ($raw === '') return $empty;
+                }
+
+                // Tolerant decode (no pre-unslash)
+                $data = $this->decode_elementor_json($raw);
+                if (! is_array($data)) return $empty;
+
+                // Walk the structure to find the exact form widget
+                $fields_out   = [];
+                $iterator = new RecursiveIteratorIterator(
+                    new RecursiveArrayIterator($data),
+                    RecursiveIteratorIterator::SELF_FIRST
+                );
+
+                foreach ($iterator as $node) {
+                    if (
+                        is_array($node)
+                        && ($node['elType'] ?? null) === 'widget'
+                        && ($node['widgetType'] ?? null) === 'form'
+                        && ($node['id'] ?? null) === $form_widget_id
+                    ) {
+                        $form_fields = $node['settings']['form_fields'] ?? [];
+                        if (! is_array($form_fields)) break;
+
+                        foreach ($form_fields as $field) {
+                            if (! is_array($field)) continue;
+
+                            $type = (string) ($field['field_type'] ?? 'text');
+
+                            // Skip internal/non-mappable types
+                            if (in_array($type, ['step', 'html', 'recaptcha', 'recaptcha_v3', 'honeypot'], true)) {
+                                continue;
                             }
+
+                            $key = isset($field['_id']) ? (string) $field['_id'] : '';
+                            if ($key === '') continue;
+
+                            $label = (string) ($field['field_label'] ?? '');
+                            if ($label === '') $label = ucfirst($type);
+
+                            $fields_out[] = [
+                                'key'    => $key,
+                                'type'   => $type,
+                                'label'  => $label,
+                                'source' => 'form',
+                            ];
                         }
-                        break; // ✅ Form found → no need to check others
+                        break; // matched widget found; stop scanning
                     }
                 }
-                return $form_fields;
+
+                return $fields_out;
             } catch (Throwable $e) {
-                return $form_fields;
+                return $empty; // fail safe
             }
         }
+        private function decode_elementor_json($raw)
+        {
+            $data = json_decode($raw, true);
+            if (is_array($data)) return $data;
 
+            if (function_exists('wp_unslash')) {
+                $data = json_decode(wp_unslash($raw), true);
+                if (is_array($data)) return $data;
+            }
 
+            if (function_exists('mb_convert_encoding')) {
+                $fixed = mb_convert_encoding($raw, 'UTF-8', 'UTF-8');
+                $data  = json_decode($fixed, true);
+                if (is_array($data)) return $data;
+            }
+
+            return null;
+        }
 
         /**
          * Maps Contact Form 7 field types to HTML input types.

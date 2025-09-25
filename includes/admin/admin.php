@@ -35,7 +35,7 @@ function integrazo_fwcrm_form_enqueue_scripts($hook)
     // Enqueue jQuery as a dependency.
     wp_enqueue_script('jquery');
 
-    // Define assets for CSS and JS with cache-busting versioning.
+    // Define assets for CSS and JS with busting versioning.
     $assets = [
         'css' => ['home', 'auth', 'setup-fm', 'premium', 'settings', 'help', 'banner', 'error-log', 'options'],
         'js' => ['home', 'common', 'setup-fm', 'help', 'error-log', 'review', 'options']

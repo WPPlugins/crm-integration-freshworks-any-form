@@ -136,35 +136,90 @@ if (!class_exists('integrazo_fwcrm_form_FormNames')) {
             return __('Unknown Form', 'crm-integration-freshworks-any-form');
         }*/
 
-        public function getElementorFormName($form_id)
+        public function getElementorFormName($combined_id)
         {
-            // Return empty string by default
-            $form_name = '';
+            $empty = '';
 
-            // ✅ Check if Elementor Pro class exists
-            if (! class_exists('\ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository')) {
-                return $form_name;
+            // Elementor core + Pro required
+            if (! did_action('elementor/loaded') || ! defined('ELEMENTOR_PRO_VERSION')) {
+                return $empty;
             }
 
             try {
-                $formsnaps = \ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository::instance()->all();
+                // Expect "{post_id}_{form_widget_id}" (widget id may contain underscores → limit=2)
+                $parts = explode('_', (string) $combined_id, 2);
+                if (count($parts) < 2) return $empty;
 
-                foreach ($formsnaps as $form) {
-                    if ($form->id === $form_id) {
-                        $page_title = get_the_title($form->post_id);
-                        $form_name = $form->name . ' - ' . $page_title;
-                        break; // Found → exit loop
+                $post_id        = (int) $parts[0];
+                $form_widget_id = trim((string) $parts[1]);
+                if ($post_id <= 0 || $form_widget_id === '') return $empty;
+
+                // Prefer _elementor_data; fallback to post_content
+                $raw = get_post_meta($post_id, '_elementor_data', true);
+                if (! is_string($raw) || $raw === '') {
+                    $raw = (string) get_post_field('post_content', $post_id);
+                    if ($raw === '') return $empty;
+                }
+
+                // Tolerant decode (no pre-unslash)
+                $data = $this->decode_elementor_json($raw);
+                if (! is_array($data)) return $empty;
+
+                // Traverse to find the exact form widget
+                $iterator = new RecursiveIteratorIterator(
+                    new RecursiveArrayIterator($data),
+                    RecursiveIteratorIterator::SELF_FIRST
+                );
+
+                foreach ($iterator as $node) {
+                    if (
+                        is_array($node)
+                        && ($node['elType'] ?? null) === 'widget'
+                        && ($node['widgetType'] ?? null) === 'form'
+                        && ($node['id'] ?? null) === $form_widget_id
+                    ) {
+                        $name = (string) ($node['settings']['form_name'] ?? '');
+                        $name = trim($name);
+                        if ($name === '') $name = 'Untitled Form';
+
+                        // Cap extreme lengths safely (multibyte-aware)
+                        if (function_exists('mb_strlen') && mb_strlen($name) > 120) {
+                            $name = mb_substr($name, 0, 117) . '...';
+                        }
+
+                        return $name;
                     }
                 }
 
-                return $form_name;
+                return $empty;
             } catch (Throwable $e) {
-                return $form_name; // return empty string if error
+                return $empty;
             }
         }
+        /**
+         * Tolerant decoder for Elementor JSON: as-is → unslash → encoding normalize.
+         */
+        private function decode_elementor_json($raw)
+        {
+            // 1) Try as-is
+            $data = json_decode($raw, true);
+            if (is_array($data)) return $data;
 
+            // 2) Try unslash (if meta stored with added slashes)
+            if (function_exists('wp_unslash')) {
+                $data = json_decode(wp_unslash($raw), true);
+                if (is_array($data)) return $data;
+            }
 
+            // 3) Normalize encoding (rare but safe)
+            if (function_exists('mb_convert_encoding')) {
+                $fixed = mb_convert_encoding($raw, 'UTF-8', 'UTF-8');
+                $data  = json_decode($fixed, true);
+                if (is_array($data)) return $data;
+            }
 
+            return null;
+        }
         /**
          * Retrieves the form name based on the form type ID and form ID.
          */

@@ -13,14 +13,10 @@ if (!class_exists('integrazo_fwcrm_form_Accounts')) {
 
     class integrazo_fwcrm_form_Accounts extends WP_List_Table
     {
-        protected $cache_key;
 
         public function __construct()
         {
             global $blog_id;
-
-            // Dynamically set cache key for multisite compatibility
-            $this->cache_key = "integrazo_fwcrm_form_all_account_data_{$blog_id}";
 
             // Initialize parent class with the required arguments
             parent::__construct([
@@ -165,24 +161,16 @@ if (!class_exists('integrazo_fwcrm_form_Accounts')) {
             );
         }
 
-
-        public function clear_cache()
-        {
-            wp_cache_delete($this->cache_key);
-        }
-
         public function delete_account($account_id)
         {
             $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
             $integrazo_fwcrm_form_accountDBInstance->delete_account($account_id);
-            $this->clear_cache();
         }
 
         public function edit_account($account_id, $data)
         {
             $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
             $integrazo_fwcrm_form_accountDBInstance->edit_account($account_id, $data);
-            $this->clear_cache();
         }
 
         public function extra_tablenav($which)

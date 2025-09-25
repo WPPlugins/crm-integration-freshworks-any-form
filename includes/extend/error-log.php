@@ -12,8 +12,6 @@ if (!class_exists('WP_List_Table')) {
 if (!class_exists('integrazo_fwcrm_form_ErrorLog_Extend')) {
     class integrazo_fwcrm_form_ErrorLog_Extend extends WP_List_Table
     {
-        protected $cache_key = 'integrazo_fwcrm_form_all_error_log_data';
-
         public function __construct()
         {
             parent::__construct([
@@ -252,8 +250,8 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog_Extend')) {
                 echo '<div class="notice notice-success is-dismissible">
                 <p>' . esc_html('Selected logs deleted successfully') . '</p>
               </div>';
-        
-                  return;
+
+                return;
                 //
             } elseif ('resync' === $action) {
                 $session = integrazo_fwcrm_form_is_valid_key();
@@ -261,7 +259,7 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog_Extend')) {
                     echo '<div class="notice notice-error is-dismissible">
                     <p>' . esc_html('Upgrade to the premium version to use the bulk resync option. This feature is not available in the free version.') . '</p>
                   </div>';
-                  return;
+                    return;
                 }
 
                 // Handle resync action
@@ -269,37 +267,31 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog_Extend')) {
                 // Redirect to the current page after the action
                 $message = get_transient('integrazo_fwcrm_form_error_log_success');
 
-    // If there is a message, display it as an admin notice.
-    if ($message) {
-        echo '<div class="notice notice-success is-dismissible">
+                // If there is a message, display it as an admin notice.
+                if ($message) {
+                    echo '<div class="notice notice-success is-dismissible">
                 <p>' . esc_html($message) . '</p>
               </div>';
 
-        // Delete the transient after displaying the message.
-        delete_transient('integrazo_fwcrm_form_error_log_success');
-    }
-    // Retrieve the transient.
-    $message = get_transient('integrazo_fwcrm_form_error_log_fail');
+                    // Delete the transient after displaying the message.
+                    delete_transient('integrazo_fwcrm_form_error_log_success');
+                }
+                // Retrieve the transient.
+                $message = get_transient('integrazo_fwcrm_form_error_log_fail');
 
-    // If there is a message, display it as an admin notice.
-    if ($message) {
-        echo '<div class="notice notice-error is-dismissible">
+                // If there is a message, display it as an admin notice.
+                if ($message) {
+                    echo '<div class="notice notice-error is-dismissible">
                   <p>' . esc_html($message) . '</p>
                 </div>';
 
-        // Delete the transient after displaying the message.
-        delete_transient('integrazo_fwcrm_form_error_log_fail');
-    }
-    return;
+                    // Delete the transient after displaying the message.
+                    delete_transient('integrazo_fwcrm_form_error_log_fail');
+                }
+                return;
             }
 
             return;
-        }
-
-
-        public function clear_cache()
-        {
-            wp_cache_delete($this->cache_key);
         }
 
         public function extra_tablenav($which)

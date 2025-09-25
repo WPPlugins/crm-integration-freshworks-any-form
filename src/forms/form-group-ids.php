@@ -327,30 +327,107 @@ if (!class_exists('integrazo_fwcrm_form_FormGroupID')) {
                 return $form_list;
             }
         }*/
+        /** =========================
+         *  ELEMENTOR FORMS LISTING (clean)
+         *  ========================= */
         public function getElementorForms()
         {
             $form_list = [];
 
-            if (! class_exists('\ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository')) {
-                return $form_list; // Return empty if class not found
+            // Require Elementor Core + Pro
+            if (! did_action('elementor/loaded') || ! defined('ELEMENTOR_PRO_VERSION')) {
+                return $form_list;
             }
 
             try {
-                $formsnaps = \ElementorPro\Modules\Forms\Submissions\Database\Repositories\Form_Snapshot_Repository::instance()->all();
+                $args = [
+                    'post_type'      => ['page', 'post', 'elementor_library'],
+                    'posts_per_page' => -1,
+                    'post_status'    => 'any',
+                    'fields'         => 'ids',
+                    // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+                    'meta_query'     => [
+                        [
+                            'key'     => '_elementor_data',
+                            'compare' => 'EXISTS',
+                        ],
+                    ],
+                ];
 
-                foreach ($formsnaps as $form) {
-                    $page_title = get_the_title($form->post_id);
+                $posts = get_posts($args);
+                if (empty($posts) || is_wp_error($posts)) {
+                    return $form_list;
+                }
 
-                    $form_list[] = [
-                        'id'   => $form->id,
-                        'name' => $form->name . ' - ' . $page_title,
-                    ];
+                foreach ($posts as $post_id) {
+                    $raw = get_post_meta($post_id, '_elementor_data', true);
+                    if ($raw === '' || $raw === null) {
+                        continue;
+                    }
+
+                    // Tolerant decode (no pre-unslash)
+                    $data = $this->decode_elementor_json($raw);
+                    if (! is_array($data)) {
+                        continue;
+                    }
+
+                    // Find Elementor Form widgets
+                    $iterator = new RecursiveIteratorIterator(
+                        new RecursiveArrayIterator($data),
+                        RecursiveIteratorIterator::SELF_FIRST
+                    );
+
+                    foreach ($iterator as $node) {
+                        if (
+                            is_array($node)
+                            && ($node['elType'] ?? null) === 'widget'
+                            && ($node['widgetType'] ?? null) === 'form'
+                            && ! empty($node['id'])
+                        ) {
+                            $form_name = ! empty($node['settings']['form_name'])
+                                ? (string) $node['settings']['form_name']
+                                : 'Untitled Form';
+
+                            $form_id   = (string) $node['id']; // Elementor widget id
+                            $title     = get_the_title($post_id);
+
+                            $form_list[] = [
+                                'id'   => $post_id . '_' . $form_id,  // combined id for lookup
+                                'name' => sprintf('%s (Page: %s)', $form_name, $title),
+                            ];
+                        }
+                    }
                 }
 
                 return $form_list;
             } catch (Throwable $e) {
                 return $form_list;
             }
+        }
+
+        /** =========================
+         *  Tolerant JSON decoder (no side-effects)
+         *  ========================= */
+        private function decode_elementor_json($raw)
+        {
+            // 1) Try as-is
+            $data = json_decode($raw, true);
+            if (is_array($data)) return $data;
+
+            // 2) Try unslash
+            if (function_exists('wp_unslash')) {
+                $data = json_decode(wp_unslash($raw), true);
+                if (is_array($data)) return $data;
+            }
+
+            // 3) Normalize encoding (rare)
+            if (function_exists('mb_convert_encoding')) {
+                $fixed = mb_convert_encoding($raw, 'UTF-8', 'UTF-8');
+                $data  = json_decode($fixed, true);
+                if (is_array($data)) return $data;
+            }
+
+            return null;
         }
     }
     $integrazo_fwcrm_form_formGroupIDInstance = new integrazo_fwcrm_form_FormGroupID();
