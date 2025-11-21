@@ -519,7 +519,6 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                     $crm_data = $this->map_form_data_to_crm($form_data, $field_mapping_details, 'elementor_forms');
 
                     $response = $this->process_form_submission($form_data, $crm_data, $field_mapping_details);
-
                     // Log errors if any
                     $this->check_and_add_error_log($response, $form_data, $crm_data, $field_mapping_details);
                 }

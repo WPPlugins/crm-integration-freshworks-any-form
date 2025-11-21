@@ -80,6 +80,7 @@ function integrazo_fwcrm_form_handle_request()
                     break;
 
                 case 'save_mapping':
+
                     // Create or update mapping based on integration ID
                     if (is_null($integration_id)) {
                         // Message 1: Integration saved successfully
@@ -121,7 +122,6 @@ function integrazo_fwcrm_form_handle_request()
 
 // Register the AJAX action for logged-in users
 add_action('wp_ajax_integrazo_fwcrm_form_handle_request', 'integrazo_fwcrm_form_handle_request');
-
 
 // Hook into admin_init for specific URL handling
 add_action('admin_init', function () {
