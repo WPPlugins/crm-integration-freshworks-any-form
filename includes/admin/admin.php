@@ -37,7 +37,7 @@ function integrazo_fwcrm_form_enqueue_scripts($hook)
 
     // Define assets for CSS and JS with busting versioning.
     $assets = [
-        'css' => ['home', 'auth', 'setup-fm', 'premium', 'settings', 'help', 'banner', 'error-log', 'options'],
+        'css' => ['home', 'auth', 'setup-fm', 'premium', 'settings', 'help', 'banner', 'error-log', 'options','other-plugins'],
         'js' => ['home', 'common', 'setup-fm', 'help', 'error-log', 'review', 'options']
     ];
 
@@ -92,7 +92,7 @@ function integrazo_fwcrm_form_generate_page_content()
     $tab_links = [
         'accounts' => __('Accounts', 'crm-integration-freshworks-any-form'),
         'setup'    => __('Setup', 'crm-integration-freshworks-any-form'),
-        'errorlog' => __('Error Log', 'crm-integration-freshworks-any-form'),
+        'errorlog' => __('Logs', 'crm-integration-freshworks-any-form'),
         'settings' => __('Settings', 'crm-integration-freshworks-any-form'),
     ];
 

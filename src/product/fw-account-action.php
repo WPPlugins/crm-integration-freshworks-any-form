@@ -47,20 +47,40 @@ function integrazo_fwcrm_form_handle_account_authenticate()
     if (!empty($response['fields'])) {
         $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
 
+        // if ($account_id) {
+        //     $result = $integrazo_fwcrm_form_accountDBInstance->update_account($account_id, $account_name, $instance_url, $api_key);
+        //     $message = $result ? __('Account updated successfully!', 'crm-integration-freshworks-any-form') : __('Failed to save account details. Please try again.', 'crm-integration-freshworks-any-form');
+        // } else {
+        //     $result = $integrazo_fwcrm_form_accountDBInstance->insert_account($account_name, $instance_url, $api_key);
+        //     $message = $result ? __('Account added successfully!', 'crm-integration-freshworks-any-form') : __('Failed to save account details. Please try again.', 'crm-integration-freshworks-any-form');
+        // }
         if ($account_id) {
-            $result = $integrazo_fwcrm_form_accountDBInstance->update_account($account_id, $account_name, $instance_url, $api_key);
-            $message = $result ? __('Account updated successfully!', 'crm-integration-freshworks-any-form') : __('Failed to save account details. Please try again.', 'crm-integration-freshworks-any-form');
+            set_transient('integrazo_fwcrm_form_account_message', "Account updated successfully.", 300);
+            $integrazo_fwcrm_form_accountDBInstance->update_account($account_id, $account_name, $instance_url, $api_key);
         } else {
-            $result = $integrazo_fwcrm_form_accountDBInstance->insert_account($account_name, $instance_url, $api_key);
-            $message = $result ? __('Account added successfully!', 'crm-integration-freshworks-any-form') : __('Failed to save account details. Please try again.', 'crm-integration-freshworks-any-form');
-        }
 
-        if ($result) {
-            set_transient('integrazo_fwcrm_form_account_message', $message, 300);
+            $current_count = $integrazo_fwcrm_form_accountDBInstance->get_total_accounts();
+
+            // Insert new account
+            $account_id = $integrazo_fwcrm_form_accountDBInstance->insert_account($account_name, $instance_url, $api_key);
+
+            // If this is the first account (count was 0 before insert)
+            if ( $current_count == 0 ) {
+                set_transient(
+                    'integrazo_fwcrm_form_account_message',
+                    "Account added successfully. Next, go to the Setup tab and start your integration.",
+                    300
+                );
+            } else {
+                set_transient('integrazo_fwcrm_form_account_message', "Account added successfully.", 300);
+            }
+        }
+        // if ($result) {
+        //     set_transient('integrazo_fwcrm_form_account_message', $message, 300);
             delete_transient('integrazo_fwcrm_form_auth_data');
             wp_safe_redirect($redirect_url);
             exit;
-        }
+       // }
     } else {
         if (isset($response['error']) && !empty($response['error'])) {
             $auth_data['message'] = esc_html($response['error']);

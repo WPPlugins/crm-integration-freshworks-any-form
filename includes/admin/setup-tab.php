@@ -9,9 +9,9 @@
         <span class="integrazo_fwcrm_form-help-icon">?</span>
         <div class="integrazo_fwcrm_form-help-tooltip">
             <p>
-                <?php esc_html_e('Effortlessly connect and manage integrations with Freshworks CRM here.', 'crm-integration-freshworks-any-form'); ?>
+                <?php esc_html_e('Connect and manage integrations with Freshworks CRM from this page.', 'crm-integration-freshworks-any-form'); ?>
             </p>
-        </div>
+        </div> 
     </div>
     <?php
     $message = get_transient('integrazo_fwcrm_form_setup_message');
@@ -33,7 +33,9 @@
     // Include banner file if exists
     $banner_file = plugin_dir_path(__FILE__) . "banner.php";
     if (file_exists($banner_file)) {
-        include $banner_file;
+        if (!$session) {
+            include $banner_file;
+        }
     }
     ?>
 </div>

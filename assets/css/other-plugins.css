@@ -1,0 +1,122 @@
+.integrazo_fwcrm_form-op-wrapper{
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 28px;
+  background: #f9fafc;
+  border: 1px solid #e3e7ef;
+  border-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #222;
+}
+
+.integrazo_fwcrm_form-op-header{
+  text-align: center;
+  margin-bottom: 20px;
+}
+.integrazo_fwcrm_form-op-title{
+  font-size: 20px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+.integrazo_fwcrm_form-op-subtitle{
+  font-size: 14px;
+  color: #444;
+  max-width: 80%;
+  margin: auto;
+  display: block;
+}
+
+/* GRID */
+.integrazo_fwcrm_form-op-grid{
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.integrazo_fwcrm_form-op-card{
+  flex: 1;
+  min-width: 300px;
+  background: #fff;
+  border: 1px solid #d8dce3;
+  border-radius: 10px;
+  padding: 18px;
+  transition: 0.25s;
+}
+.integrazo_fwcrm_form-op-card:hover{
+  border-color: #bcc6d4;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+.integrazo_fwcrm_form-op-card-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.integrazo_fwcrm_form-op-card-title{
+  font-size: 15px;
+  font-weight: 600;
+}
+.integrazo_fwcrm_form-op-badge{
+  background: #e7ebff;
+  color: #2a3cff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* LISTS */
+.integrazo_fwcrm_form-op-list{
+  list-style-type: disc;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.integrazo_fwcrm_form-op-list li{ margin-bottom: 6px; }
+
+/* PLUGIN TAGS */
+.integrazo_fwcrm_form-op-tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.integrazo_fwcrm_form-op-tags span{
+  background: #f3f4f6;
+  border: 1px solid #d8dce3;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* CTA BUTTON */
+.integrazo_fwcrm_form-op-actions{
+  text-align: center;
+  margin-top: 26px;
+}
+
+.integrazo_fwcrm_form-op-btn-primary{
+  background: #2a3cff;
+  color: #fff !important;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none !important;
+  display: inline-block;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+/* Remove hover so WP does not override */
+.integrazo_fwcrm_form-op-btn-primary:hover{
+  background: #2a3cff !important;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+/* Footer */
+.integrazo_fwcrm_form-op-footer{
+  text-align: center;
+  font-size: 13px;
+  margin-top: 20px;
+}

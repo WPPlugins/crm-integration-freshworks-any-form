@@ -9,7 +9,13 @@
             <span><b>Upgrade to Premium for More Power!</b></span>
             <p>The free version offers basic features to get started, but upgrading to premium unlocks advanced tools and unlimited access.</p>
         </div>
-
+  
+        <div style="text-align: center;">
+            <a href="https://integrazo.com/products/freshworks-crm-integration-with-any-form?utm_source=plugin&utm_medium=go_premium_button&utm_campaign=freshworks_integration" target="_blank">
+                <button class="integrazo_fwcrm_form-go-premium-button">Upgrade to Premium</button>
+            </a>
+        </div>
+         <br>
         <table class="integrazo_fwcrm_form-plan-comparison-table-wrapper">
             <thead class="integrazo_fwcrm_form-plan-table-header-container">
                 <tr>
@@ -235,15 +241,5 @@
                 </tr>
             </tbody>
         </table>
-
-
-
-        <br>
-        <div style="text-align: center;">
-            <a href="https://integrazo.com/products/freshworks-crm-integration-with-any-form?utm_source=plugin&utm_medium=go_premium_button&utm_campaign=freshworks_integration" target="_blank">
-                <button class="integrazo_fwcrm_form-go-premium-button">Upgrade to Premium</button>
-            </a>
-        </div>
-
     </div>
 </div>

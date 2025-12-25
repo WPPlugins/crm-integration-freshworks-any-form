@@ -25,6 +25,7 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog_Extend')) {
         {
             $columns = [
                 'cb'              => '<input type="checkbox" />', // Checkbox column for bulk actions
+                'status_icon'             => '',
                 'sno'             => __('S.No', 'crm-integration-freshworks-any-form'),
                 'integration_name' => __('Integration Name', 'crm-integration-freshworks-any-form'),
                 'error_type'      => __('Error Type', 'crm-integration-freshworks-any-form'),
@@ -140,7 +141,10 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog_Extend')) {
                 esc_attr($item->id)
             );
         }
-
+         protected function column_status_icon($item)
+        {
+            return '<div class="integrazo_fwcrm_form-log-close"></div>';
+        }
         protected function column_sno($item)
         {
             $per_page = $this->get_pagination_arg('per_page');

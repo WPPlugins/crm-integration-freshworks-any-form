@@ -8,9 +8,25 @@
     <div class="integrazo_fwcrm_form-help-icon-wrapper">
         <span class="integrazo_fwcrm_form-help-icon">?</span>
         <div class="integrazo_fwcrm_form-help-tooltip">
-            <p>Effortlessly connect and manage your Freshworks CRM accounts here.</p>
+            <p>Connect and manage your Freshworks CRM accounts from this page.</p>
         </div>
     </div>
+
+<?php if ( $integrazo_fwcrm_form_accountDBInstance->get_total_accounts() == 0 ) : ?>
+
+<div class="notice notice-error">
+    <p>
+        <?php 
+        echo wp_kses(
+            __('Start by clicking <b>Add Account</b>. After connecting your Freshworks account, continue to the Setup tab to create integrations.', 'crm-integration-freshworks-any-form'),
+            array( 'b' => array() )
+        );
+        ?>
+    </p>
+</div>
+
+<?php endif; ?>
+
     <?php
     $message = get_transient('integrazo_fwcrm_form_account_message');
     // If there is a message, display it as an admin notice.
@@ -34,7 +50,9 @@
     $accounts_table->prepare_items(); // Prepare account table items
     $accounts_table->display();       // Display account table
 
-    include "banner.php";
+    if (!$session) {
+        include "other-plugins.php";
+    }
 
     ?>
     </form>

@@ -4,7 +4,7 @@ Tags: freshsales crm integration, freshworks crm, contact form 7, wpforms, eleme
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,13 @@ The plugin uses:
 You should ensure your site is configured to use HTTPS for best security.
 
 == Changelog ==
+
+= 1.0.12 =
+* Changed: Replaced transient-based account authentication storage with WordPress options for improved reliability.
+* Improved: Account authentication flow stability during Zoho OAuth redirects.
+* Improved: Better handling of authentication errors and session recovery.
+* Improved: Data sanitization and validation in the Accounts and Setup pages.
+* Fixed: Edge cases where account data could be lost during browser refresh or delayed redirects.
 
 = 1.0.11 =
 * Checked: Plugin tested and confirmed compatible with WordPress 6.9
