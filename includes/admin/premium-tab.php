@@ -15,7 +15,10 @@
                 <button class="integrazo_fwcrm_form-go-premium-button">Upgrade to Premium</button>
             </a>
         </div>
-         <br>
+         <div class="integrazo_fwcrm_form-banner-offer">
+      Use coupon code <code>NEWYEAR2026</code> to get <b>10% OFF</b>
+    </div>
+         <br><br>
         <table class="integrazo_fwcrm_form-plan-comparison-table-wrapper">
             <thead class="integrazo_fwcrm_form-plan-table-header-container">
                 <tr>

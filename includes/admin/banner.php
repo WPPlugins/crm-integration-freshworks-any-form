@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
   <div class="integrazo_fwcrm_form-banner-head">
     <span class="integrazo_fwcrm_form-banner-title">Upgrade to Premium</span>
     <div class="integrazo_fwcrm_form-banner-offer">
-      Use coupon code <code>NEWYEAR2026</code> to get <b>61% OFF</b> — Save <b>$30</b> instantly!
+      Use coupon code <code>NEWYEAR2026</code> to get <b>10% OFF</b>
     </div>
   </div>
 
@@ -19,7 +19,6 @@ if (!defined('ABSPATH')) {
     <!-- Free -->
     <div class="integrazo_fwcrm_form-banner-plan">
       <span class="integrazo_fwcrm_form-banner-plan-title">Free Version</span>
-      <div class="integrazo_fwcrm_form-banner-price">$0</div>
 
       <ul class="integrazo_fwcrm_form-banner-features">
         <li>Connect limited integrations</li>
@@ -34,14 +33,6 @@ if (!defined('ABSPATH')) {
     <!-- Premium -->
     <div class="integrazo_fwcrm_form-banner-plan" style="border: 2px solid #2a3cff;">
       <span class="integrazo_fwcrm_form-banner-plan-title">Premium Version</span>
-
-      <div class="integrazo_fwcrm_form-banner-price">
-        <del>$49</del> $19
-      </div>
-
-      <span style="font-size: 13px; color: #0a8f0a; font-weight: 600;">
-        🎉 You save <b>$30</b> right now (61% OFF)
-      </span>
 
       <ul class="integrazo_fwcrm_form-banner-features" style="margin-top: 10px;">
         <li>Connect unlimited integrations</li>
@@ -59,10 +50,10 @@ if (!defined('ABSPATH')) {
     <a href="https://integrazo.com/products/freshworks-crm-integration-with-any-form"
        target="_blank"
        class="integrazo_fwcrm_form-banner-btn">
-       Purchase Now & Save $30
+       Purchase Now & Get 10% OFF
     </a>
     <div style="margin-top: 8px; font-size: 13px; color: #666;">
-      Limited time offer — Grab your 61% discount today!
+      Limited time offer — Grab your 10% discount today!
     </div>
   </div>
 
