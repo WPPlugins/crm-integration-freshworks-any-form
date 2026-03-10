@@ -1,10 +1,10 @@
 === Integration for Freshsales - Contact Form 7, WPForms, Elementor, Gravity Forms and More ===
 Contributors: plugcrux, padmadev, integrazo
-Tags: freshsales crm integration, freshworks crm, contact form 7, wpforms, elementor forms
+Tags: freshsales, freshworks, contact form 7, wpforms, elementor forms
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,10 +134,10 @@ Manual installation
 
 == Screenshots ==
 
-1. Connect Account  
-2. Map Fields  
-3. Detailed Logs  
-4. Settings Page   
+1. Connect your Freshsales CRM account
+2. Map form fields to Freshsales CRM fields
+3. Detailed log view with request and response data
+4. Plugin settings page  
 
 == Frequently Asked Questions ==
 
@@ -195,6 +195,11 @@ The plugin uses:
 You should ensure your site is configured to use HTTPS for best security.
 
 == Changelog ==
+
+= 1.0.14 =
+* Fixed: Settings link in Plugins page now uses admin_url() for improved compatibility.
+* Improved: Code hardening with stricter output escaping in admin views.
+* Checked: Tested and confirmed compatible with WordPress 6.9.1.
 
 = 1.0.13 =
 * Improved: Readme content clarity and wording for better understanding of supported forms and Freshsales CRM integrations.
