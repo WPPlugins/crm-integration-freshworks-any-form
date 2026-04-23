@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 // Helper function to check if we are on the desired plugin page.
 function integrazo_fwcrm_form_is_plugin_page()

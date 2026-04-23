@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 $integration_name = "Integration #" . ($integrazo_fwcrm_form_fieldMappingDBInstance->getFieldMappingTotalCount() + 1);
 

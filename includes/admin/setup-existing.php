@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 // Sanitize and validate the setup ID from the GET request
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended

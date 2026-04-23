@@ -4,7 +4,7 @@ Tags: freshsales, freshworks, contact form 7, wpforms, elementor forms
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,11 @@ The plugin uses:
 You should ensure your site is configured to use HTTPS for best security.
 
 == Changelog ==
+
+= 1.0.15 =
+* Security: Added ABSPATH check to prevent direct file access across missing files.
+* Fixed: License expiry notice now displays correctly for all expired licenses,
+  regardless of how long ago the license expired.
 
 = 1.0.14 =
 * Fixed: Settings link in Plugins page now uses admin_url() for improved compatibility.

@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 function integrazo_fwcrm_form_errorlog_delete_action()
 {

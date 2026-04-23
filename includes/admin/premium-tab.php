@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 // Content for the 'Settings' tab
 ?>
 <div id="integrazo_fwcrm_form-content-premium" class="integrazo_fwcrm_form-tab-content" style="display:none;text-align: center;">

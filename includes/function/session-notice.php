@@ -1,5 +1,9 @@
 <?php
 
+if (! defined('ABSPATH')) {
+    exit;
+}
+
 
 function integrazo_license_expiry_notice()
 {
@@ -51,7 +55,7 @@ function integrazo_license_expiry_notice()
         echo '<div class="notice notice-error">
         <p>' . wp_kses_post($message) . '</p>
       </div>';
-    } elseif ($days_to_expiry <= 0 && $days_to_expiry >= -7) {
+    } elseif ($days_to_expiry <= 0) {
         // Expired Warning: License expired
         $formatted_expiry_date = esc_html(date_i18n(get_option('date_format'), $license_expiry_time / 1000));
         $renew_link = '<a href="' . esc_url($purchase_url) . '" target="_blank" style="text-decoration: underline; font-weight: bold;">' . esc_html__('Renew Your License', 'crm-integration-freshworks-any-form') . '</a>';

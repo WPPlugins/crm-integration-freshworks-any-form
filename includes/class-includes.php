@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 // Define the plugin directory constant if not already defined
 if (!defined('INTEGRAZO_FWCRM_FORM_PLUGIN_DIR')) {

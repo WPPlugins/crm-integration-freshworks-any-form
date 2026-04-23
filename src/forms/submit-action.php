@@ -1,4 +1,5 @@
 <?php
+
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
     exit; // Prevent direct access to the file.
@@ -43,7 +44,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
         }
 
         // Main processing function for form submissions
-        public function process_form_submission($data,  $crm_data, $field_mapping_details)
+        public function process_form_submission($data, $crm_data, $field_mapping_details)
         {
             try {
                 // Retrieve account details and access token
@@ -454,6 +455,10 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
 
                 // --- Get mapping rows for this form
                 $field_mapping_list = $integrazo_fwcrm_form_Field_MappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
+                // Global Widget fallback
+                if (empty($field_mapping_list)) {
+                    $field_mapping_list = $integrazo_fwcrm_form_Field_MappingDBInstance->get_mapping_by_post_id_prefix($form_post_id, $form_group_id);
+                }
                 if (empty($field_mapping_list)) {
                     return; // nothing to do
                 }

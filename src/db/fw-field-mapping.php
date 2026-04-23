@@ -1,4 +1,5 @@
 <?php
+
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
     exit; // Prevent direct access to the file.
@@ -259,7 +260,7 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             $result = $wpdb->get_results(
                 $wpdb->prepare(
-                    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared	
+                    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                     "SELECT * FROM {$table_name} WHERE form_id = %s AND form_group_id = %d",
                     sanitize_text_field($form_id),
                     intval($form_group_id)
@@ -274,7 +275,28 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
 
             return $result;
         }
+        public function get_mapping_by_post_id_prefix($form_post_id, $form_group_id)
+        {
+            global $wpdb;
+            $table_name = esc_sql($this->table_name);
 
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $result = $wpdb->get_results(
+                $wpdb->prepare(
+                    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                    "SELECT * FROM {$table_name} WHERE form_id LIKE %s AND form_group_id = %d",
+                    $wpdb->esc_like($form_post_id) . '_%',
+                    intval($form_group_id)
+                ),
+                OBJECT
+            );
+            // Check if the result exists and decode the JSON field
+            if ($result && isset($result->field_mapping)) {
+                $result->field_mapping = json_decode($result->field_mapping, true);
+            }
+
+            return $result;
+        }
         // Retrieve total count of mappings
         public function getFieldMappingTotalCount()
         {
@@ -339,7 +361,7 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
             $table_name = esc_sql($this->table_name);
 
             // Get all rows from the table
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching	
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
             $rows = $wpdb->get_results("SELECT integration_id,integration_status, field_mapping FROM {$table_name}");
             $non_premium_count = 0;
             if (!empty($rows)) {
@@ -373,7 +395,7 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
 
                         // If premium fields are present or non-premium count exceeds 2
                         if ($has_premium || $has_custom_fields || $non_premium_count > 2) {
-                            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching	
+                            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
                             $wpdb->update(
                                 $table_name,
                                 ['integration_status' => 0], // Data to update
