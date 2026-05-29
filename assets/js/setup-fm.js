@@ -1,4 +1,16 @@
 
+function integrazoEscapeHtml(str) {
+    if (str === null || str === undefined) {
+        return '';
+    }
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 jQuery(document).ready(function($) {
     
     $(document).on("click", ".remove-row", function() {
@@ -198,16 +210,16 @@ function integrazo_fwcrm_form_handleModuleChange() {
                                     ${allFormFields
                                         .filter(cf7Field => cf7Field[3] !== 'custom') // Non-custom fields
                                         .map(cf7Field => `
-                                            <option value="${cf7Field[0]}" style="color: blue;">
-                                                ${cf7Field[1]} 
+                                            <option value="${integrazoEscapeHtml(cf7Field[0])}" style="color: blue;">
+                                                ${integrazoEscapeHtml(cf7Field[1])}
                                             </option>`).join('')}
                                 </optgroup>
                                 <optgroup label="System Fields">
                                     ${allFormFields
                                         .filter(cf7Field => cf7Field[3] === 'custom') // Custom fields
                                         .map(cf7Field => `
-                                            <option value="${cf7Field[0]}" style="color: blue;">
-                                                ${cf7Field[1]}
+                                            <option value="${integrazoEscapeHtml(cf7Field[0])}" style="color: blue;">
+                                                ${integrazoEscapeHtml(cf7Field[1])}
                                             </option>`).join('')}
                                 </optgroup>
                             </select>
@@ -215,8 +227,8 @@ function integrazo_fwcrm_form_handleModuleChange() {
                             </td>
                             <td class='integrazo_fwcrm_form-setup-td' data-ref='mandatory'>
                                 <select class="integrazo_fwcrm_form-fm-setup-select fw-select" style="border-left: 3px solid #ff000094  !important;" disabled>
-                                  <option value="${fwField[0]}" data-type="${fwField[2]}" style="color: blue;">
-                                    ${fwField[1]} (${fwField[2]})
+                                  <option value="${integrazoEscapeHtml(fwField[0])}" data-type="${integrazoEscapeHtml(fwField[2])}" style="color: blue;">
+                                    ${integrazoEscapeHtml(fwField[1])} (${integrazoEscapeHtml(fwField[2])})
                                 </option>
                                 </select>
                             </td>
@@ -262,14 +274,14 @@ function addRow(event) {
     // Group the CF7 options into System Fields and Form Fields
     let systemFields = allFormFields
         .filter(cf7Field => cf7Field[3] === 'custom')
-        .map(cf7Field => `<option value="${cf7Field[0]}" style="color: blue;">
-            ${cf7Field[1]} 
+        .map(cf7Field => `<option value="${integrazoEscapeHtml(cf7Field[0])}" style="color: blue;">
+            ${integrazoEscapeHtml(cf7Field[1])}
         </option>`).join('');
 
     let formFields = allFormFields
         .filter(cf7Field => cf7Field[3] !== 'custom')
-        .map(cf7Field => `<option value="${cf7Field[0]}" style="color: blue;">
-            ${cf7Field[1]} 
+        .map(cf7Field => `<option value="${integrazoEscapeHtml(cf7Field[0])}" style="color: blue;">
+            ${integrazoEscapeHtml(cf7Field[1])}
         </option>`).join('');
 
     var cf7Options = `
@@ -294,8 +306,8 @@ function addRow(event) {
     for (let group in groupedfwFields) {
         if (groupedfwFields[group].length > 0) { // Check if the group is not empty
             let options = groupedfwFields[group]
-                .map(field => `<option value="${field[0]}" data-type="${field[2]}" style="color: blue;">
-                    ${field[1]} (${field[2]})
+                .map(field => `<option value="${integrazoEscapeHtml(field[0])}" data-type="${integrazoEscapeHtml(field[2])}" style="color: blue;">
+                    ${integrazoEscapeHtml(field[1])} (${integrazoEscapeHtml(field[2])})
                 </option>`).join('');
             fwOptions += `<optgroup label="${group}">${options}</optgroup>`;
         }
@@ -334,14 +346,14 @@ function addRowWithoutEvent() {
     // Group the CF7 options into System Fields and Form Fields
     let systemFields = allFormFields
         .filter(cf7Field => cf7Field[3] === 'custom')
-        .map(cf7Field => `<option value="${cf7Field[0]}" style="color: blue;">
-            ${cf7Field[1]} 
+        .map(cf7Field => `<option value="${integrazoEscapeHtml(cf7Field[0])}" style="color: blue;">
+            ${integrazoEscapeHtml(cf7Field[1])}
         </option>`).join('');
 
     let formFields = allFormFields
         .filter(cf7Field => cf7Field[3] !== 'custom')
-        .map(cf7Field => `<option value="${cf7Field[0]}" style="color: blue;">
-            ${cf7Field[1]} 
+        .map(cf7Field => `<option value="${integrazoEscapeHtml(cf7Field[0])}" style="color: blue;">
+            ${integrazoEscapeHtml(cf7Field[1])}
         </option>`).join('');
 
     var cf7Options = `
@@ -366,8 +378,8 @@ function addRowWithoutEvent() {
     for (let group in groupedfwFields) {
         if (groupedfwFields[group].length > 0) { // Check if the group is not empty
             let options = groupedfwFields[group]
-                .map(field => `<option value="${field[0]}" data-type="${field[2]}" style="color: blue;">
-                    ${field[1]} (${field[2]})
+                .map(field => `<option value="${integrazoEscapeHtml(field[0])}" data-type="${integrazoEscapeHtml(field[2])}" style="color: blue;">
+                    ${integrazoEscapeHtml(field[1])} (${integrazoEscapeHtml(field[2])})
                 </option>`).join('');
             fwOptions += `<optgroup label="${group}">${options}</optgroup>`;
         }
@@ -710,24 +722,24 @@ function setExistingMapping()
                                     ${allFormFields
                                         .filter(cf7Field => cf7Field[3] !== 'custom') // Non-custom fields
                                         .map(cf7Field => `
-                                            <option value="${cf7Field[0]}" style="color: blue;">
-                                                ${cf7Field[1]}
+                                            <option value="${integrazoEscapeHtml(cf7Field[0])}" style="color: blue;">
+                                                ${integrazoEscapeHtml(cf7Field[1])}
                                             </option>`).join('')}
                                 </optgroup>
                                 <optgroup label="System Fields">
                                     ${allFormFields
                                         .filter(cf7Field => cf7Field[3] === 'custom') // Custom fields
                                         .map(cf7Field => `
-                                            <option value="${cf7Field[0]}" style="color: blue;">
-                                                ${cf7Field[1]}  
+                                            <option value="${integrazoEscapeHtml(cf7Field[0])}" style="color: blue;">
+                                                ${integrazoEscapeHtml(cf7Field[1])}
                                             </option>`).join('')}
                                 </optgroup>
                             </select>
                     </td>
                     <td class='integrazo_fwcrm_form-setup-td' data-ref='mandatory'>
                         <select class="integrazo_fwcrm_form-fm-setup-select fw-select" style="border-left: 3px solid #ff000094  !important;" disabled>
-                          <option value="${fwField[0]}" data-type="${fwField[2]}" style="color: blue;">
-                            ${fwField[1]} (${fwField[2]})
+                          <option value="${integrazoEscapeHtml(fwField[0])}" data-type="${integrazoEscapeHtml(fwField[2])}" style="color: blue;">
+                            ${integrazoEscapeHtml(fwField[1])} (${integrazoEscapeHtml(fwField[2])})
                         </option>
                         </select>
                     </td>

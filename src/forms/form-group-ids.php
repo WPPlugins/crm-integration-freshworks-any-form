@@ -133,6 +133,10 @@ if (!class_exists('integrazo_fwcrm_form_FormGroupID')) {
                 // Fetch all WPForms using WPForms API
                 $forms = wpforms()->form->get();
 
+                if (!is_array($forms)) {
+                    return $wpForms;
+                }
+
                 foreach ($forms as $form) {
                     $wpForms[] = [
                         'id' => $form->ID,

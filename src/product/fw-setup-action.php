@@ -9,6 +9,11 @@ if (!defined('ABSPATH')) {
  */
 function integrazo_fwcrm_form_handle_request()
 {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( [ 'error' => esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) ] );
+        return;
+    }
+
     // Verify nonce for security
     if (!isset($_POST['security']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['security'])), 'field_mapping_nonce')) {
         wp_send_json_error(['error' => 'Security check failed: Invalid or expired nonce. Please refresh the page and try again.']);
@@ -25,7 +30,7 @@ function integrazo_fwcrm_form_handle_request()
         $account_id = isset($_POST['account_id']) ? sanitize_text_field(wp_unslash($_POST['account_id'])) : null;
 
         $module_api_name = isset($_POST['module_api_name']) ? sanitize_text_field(wp_unslash($_POST['module_api_name'])) : null;
-        $field_mapping = isset($_POST['field_mapping']) ? sanitize_text_field(wp_unslash($_POST['field_mapping'])) : null;
+        $field_mapping = isset($_POST['field_mapping']) ? sanitize_textarea_field(wp_unslash($_POST['field_mapping'])) : null;
         if ($field_mapping === '') {
             $field_mapping = null;
         }
@@ -131,6 +136,10 @@ add_action('admin_init', function () {
         $_GET['page'] === 'crm-integration-freshworks-any-form' && // Ensure the plugin's page parameter is correct
         $_GET['action'] === 'delete' // Ensure the action parameter is 'delete'
     ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+        }
+
         // Verify the nonce
         if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'delete_setup_nonce')) {
             wp_die(
@@ -164,6 +173,11 @@ add_action('wp_ajax_integrazo_fwcrm_form_integration_status', 'integrazo_fwcrm_f
  */
 function integrazo_fwcrm_form_update_integration_status()
 {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( [ 'message' => esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) ] );
+        return;
+    }
+
     // Verify nonce for security
     if (!isset($_POST['security']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['security'])), 'field_mapping_nonce')) {
         wp_send_json_error(['message' => esc_html__('Security check failed', 'crm-integration-freshworks-any-form')]);

@@ -1,10 +1,10 @@
-=== Integration for Freshsales - Contact Form 7, WPForms, Elementor, Gravity Forms and More ===
+=== Integration for Freshsales – Contact Form 7, WPForms, Elementor, Gravity Forms and More ===
 Contributors: plugcrux, padmadev, integrazo
 Tags: freshsales, freshworks, contact form 7, wpforms, elementor forms
-Requires at least: 6.0
-Tested up to: 6.9
-Requires PHP: 7.4
-Stable tag: 1.0.15
+Requires at least: 5.0
+Tested up to: 7.0
+Requires PHP: 7.0
+Stable tag: 1.0.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,7 +80,8 @@ Global settings can be managed from the Settings page:
 == Privacy and Data Handling ==
 
 - Form submission data is sent from your WordPress site to Freshsales CRM via their API.
-- The plugin does not send data to any third-party service other than the configured Freshsales CRM instance.
+- If you use the premium license feature, the plugin sends your site URL, WordPress version, PHP version, and plugin version to a license verification server (plugcrux.zohoapis.in) when activating, revoking, or verifying a premium license key. No form submission data is sent to this server.
+- No other data is sent to third-party services.
 
 == Free and Paid Features ==
 
@@ -194,7 +195,23 @@ The plugin uses:
 
 You should ensure your site is configured to use HTTPS for best security.
 
+= Is this plugin an alternative to Uncanny Automator or Bit Integrations for Freshsales CRM? =
+
+Yes. If you are looking for a dedicated Freshsales CRM integration for WordPress forms — as an alternative to general automation plugins like Uncanny Automator, Bit Integrations, Zapier, Zoho Flow, WP Fusion, or Bit Flows — this plugin is built specifically for Freshsales CRM. It connects Contact Form 7, WPForms, Elementor Forms, Gravity Forms, and Formidable Forms directly to Freshsales without needing a third-party automation service.
+
+= Can I use this instead of Zapier or Zoho Flow to send WordPress form data to Freshsales CRM? =
+
+Yes. Instead of using Zapier, Zoho Flow, or Make (Integromat) to connect your WordPress forms to Freshsales CRM, this plugin handles the integration directly on your WordPress site — no external automation service or monthly subscription needed.
+
 == Changelog ==
+
+= 1.0.16 =
+* Security: Hardened admin AJAX endpoints with proper capability checks.
+* Security: Added input validation for admin tab navigation.
+* Security: Improved data sanitization and output escaping across admin views.
+* Fixed: Error log time filter now works correctly.
+* Fixed: Integration field mapping data no longer gets corrupted on save.
+* Checked: Tested and confirmed compatible with WordPress 7.0.
 
 = 1.0.15 =
 * Security: Added ABSPATH check to prevent direct file access across missing files.

@@ -9,6 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function integrazo_fwcrm_form_settings()
 {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+    }
+
     // Verify nonce for security
     if (
         !isset($_POST['integrazo_fwcrm_form_settings_data_action_nonce']) ||
@@ -104,7 +108,7 @@ function integrazo_fwcrm_form_process_request_key($key)
         // Check for errors
         if (is_wp_error($response)) {
             set_transient('integrazo_fwcrm_form_license_fail', "A network error occurred. Please check your connection and try again.", 300);
-            wp_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
+            wp_safe_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
             exit;
         }
 
@@ -134,7 +138,7 @@ function integrazo_fwcrm_form_process_request_key($key)
         set_transient('integrazo_fwcrm_form_license_fail', "Something went wrong. Please try again later.", 300);
     } finally {
         // Redirect to the settings page
-        wp_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
+        wp_safe_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
         exit;
     }
 }
@@ -196,7 +200,7 @@ function integrazo_fwcrm_form_revoke_request_key($key)
         // Check for errors
         if (is_wp_error($response)) {
             set_transient('integrazo_fwcrm_form_license_fail', "A network error occurred. Please check your connection and try again.", 300);
-            wp_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
+            wp_safe_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
             exit;
         }
 
@@ -226,7 +230,7 @@ function integrazo_fwcrm_form_revoke_request_key($key)
         set_transient('integrazo_fwcrm_form_license_fail', "Something went wrong. Please try again later.", 300);
     } finally {
         // Redirect to the settings page
-        wp_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
+        wp_safe_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
         exit;
     }
 }
@@ -316,7 +320,7 @@ function integrazo_fwcrm_form_is_valid_key()
             $current_time = round(microtime(true) * 1000); // Current time in milliseconds
 
             // Check if the decoded session key is greater than the current time
-            if ((is_numeric($decoded_session) && (int)$decoded_session > $current_time) || ($session === "MTExMTExMTExMTExMQ==")) {
+            if ((is_numeric($decoded_session) && (int)$decoded_session > $current_time)) {
                 return true; // License is valid
             }
         }
@@ -332,7 +336,7 @@ function integrazo_fwcrm_form_is_valid_key()
  *
  * @param int $log_id The ID of the error log to fetch and send.
  */
-function integrazo_fwcrm_send_error_log_details_email_by_log_id($log_id)
+function integrazo_fwcrm_form_send_error_log_details_email_by_log_id($log_id)
 {
     try {
         $send_mail_status = get_option('integrazo_fwcrm_form_error_notification', '');

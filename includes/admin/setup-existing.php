@@ -5,58 +5,60 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Sanitize and validate the setup ID from the GET request
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-$setup_id = isset($_GET['setup_id']) ? intval($_GET['setup_id']) : 0;
+$integrazo_fwcrm_form_setup_id = isset($_GET['setup_id']) ? intval($_GET['setup_id']) : 0;
 // Fetch integration details using the sanitized setup ID
-$integration_details = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping($setup_id);
+$integrazo_fwcrm_form_integration_details = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping($integrazo_fwcrm_form_setup_id);
 
-if ($integration_details) {
+if ($integrazo_fwcrm_form_integration_details) {
     $integrazo_fwcrm_form_formFieldsInstance = new integrazo_fwcrm_form_FormFields();
     try {
         //
-        $integration_name = $integration_details->integration_name;
-        $module_name = $integration_details->module_name;
-        $record_action = $integration_details->record_action;
-        $field_mapping_json = $integration_details->field_mapping;
-        $form_group_id = (int)$integration_details->form_group_id;
-        $form_id = (string)$integration_details->form_id;
+        $integrazo_fwcrm_form_integration_name = $integrazo_fwcrm_form_integration_details->integration_name;
+        $integrazo_fwcrm_form_module_name = $integrazo_fwcrm_form_integration_details->module_name;
+        $integrazo_fwcrm_form_record_action = $integrazo_fwcrm_form_integration_details->record_action;
+        $integrazo_fwcrm_form_field_mapping_json = $integrazo_fwcrm_form_integration_details->field_mapping;
+        $integrazo_fwcrm_form_form_group_id = (int)$integrazo_fwcrm_form_integration_details->form_group_id;
+        $integrazo_fwcrm_form_form_id = (string)$integrazo_fwcrm_form_integration_details->form_id;
 
-        $form_value = $form_group_id . '_' . $form_id;
-        $account_id =  $integration_details->account_id;
-        $form_fields = $integrazo_fwcrm_form_formFieldsInstance->getFormFields($form_group_id, $form_id);
+        $integrazo_fwcrm_form_form_value = $integrazo_fwcrm_form_form_group_id . '_' . $integrazo_fwcrm_form_form_id;
+        $integrazo_fwcrm_form_account_id =  $integrazo_fwcrm_form_integration_details->account_id;
+        $integrazo_fwcrm_form_form_fields = $integrazo_fwcrm_form_formFieldsInstance->getFormFields($integrazo_fwcrm_form_form_group_id, $integrazo_fwcrm_form_form_id);
         // Retrieve account details and access token
-        $account_details = $integrazo_fwcrm_form_accountDBInstance->get_single_account_data($account_id);
+        $integrazo_fwcrm_form_account_details = $integrazo_fwcrm_form_accountDBInstance->get_single_account_data($integrazo_fwcrm_form_account_id);
 
-        if ($account_details) {
-            $instance = new integrazo_fwcrm_form_API($account_details["instance_url"], $account_details["api_key"]);
-            $crm_field_list = $instance->get_module_fields($module_name);
+        if ($integrazo_fwcrm_form_account_details) {
+            $integrazo_fwcrm_form_instance = new integrazo_fwcrm_form_API($integrazo_fwcrm_form_account_details["instance_url"], $integrazo_fwcrm_form_account_details["api_key"]);
+            $integrazo_fwcrm_form_crm_field_list = $integrazo_fwcrm_form_instance->get_module_fields($integrazo_fwcrm_form_module_name);
             //
-            if (isset($crm_field_list['error'])) {
-                $error_message = $crm_field_list['error'];
+            if (isset($integrazo_fwcrm_form_crm_field_list['error'])) {
+                $integrazo_fwcrm_form_error_message = $integrazo_fwcrm_form_crm_field_list['error'];
                 // Escape the error message for JavaScript
-                $escaped_error_message = addslashes($error_message);
+                $integrazo_fwcrm_form_escaped_error_message = addslashes($integrazo_fwcrm_form_error_message);
                 // Output the JavaScript alert and redirect
                 echo '<script type="text/javascript">
-                alert("' . esc_js($escaped_error_message) . '");
+                alert("' . esc_js($integrazo_fwcrm_form_escaped_error_message) . '");
                 window.location.href = "admin.php?page=crm-integration-freshworks-any-form&tab=setup";
             </script>';
                 exit; // Ensure no further PHP code runs after the redirect
             }
-            // Assuming $crm_field_list is fetched from $instance->get_module_fields($module_api_name)
-            $crm_field_list = integrazo_fwcrm_form_categorizeCrmFields($crm_field_list);
+            // Assuming $integrazo_fwcrm_form_crm_field_list is fetched from $integrazo_fwcrm_form_instance->get_module_fields($module_api_name)
+            $integrazo_fwcrm_form_crm_field_list = integrazo_fwcrm_form_categorizeCrmFields($integrazo_fwcrm_form_crm_field_list);
         }
         // Output the script
 
-        echo '<script type="text/javascript">
-        var setupID = ' . wp_json_encode($setup_id) . ';
-        var formFieldList = ' . wp_json_encode($form_fields) . ';
-        var crmFieldList = ' . wp_json_encode($crm_field_list) . ';
-        var existingFieldMapping = ' . wp_json_encode($field_mapping_json) . ';
-        var record_action = ' . wp_json_encode($record_action) . ';
-        jQuery(document).ready(function($) {
-            $("#integrazo_fwcrm_form-setup-popupOverlay").toggleClass("show");
-           setExistingMapping();
-        });
-    </script>';
+        wp_add_inline_script(
+            'integrazo_fwcrm_form-setup-fm-js',
+            'var setupID = ' . wp_json_encode( $integrazo_fwcrm_form_setup_id ) . ';' .
+            'var formFieldList = ' . wp_json_encode( $integrazo_fwcrm_form_form_fields ) . ';' .
+            'var crmFieldList = ' . wp_json_encode( $integrazo_fwcrm_form_crm_field_list ) . ';' .
+            'var existingFieldMapping = ' . wp_json_encode( $integrazo_fwcrm_form_field_mapping_json ) . ';' .
+            'var record_action = ' . wp_json_encode( $integrazo_fwcrm_form_record_action ) . ';' .
+            'jQuery(document).ready(function($){' .
+                '$("#integrazo_fwcrm_form-setup-popupOverlay").toggleClass("show");' .
+                'setExistingMapping();' .
+            '});',
+            'before'
+        );
 
 
 
@@ -85,7 +87,7 @@ if ($integration_details) {
                                 </div>
                             </td>
                             <td>
-                                <input type="text" class="integrazo_fwcrm_form-setup-input" id="integrazo_fwcrm_form-setup-integrationName" placeholder="Enter integration name" value="<?php echo esc_attr($integration_name); ?>">
+                                <input type="text" class="integrazo_fwcrm_form-setup-input" id="integrazo_fwcrm_form-setup-integrationName" placeholder="Enter integration name" value="<?php echo esc_attr($integrazo_fwcrm_form_integration_name); ?>">
                             </td>
                         </tr>
 
@@ -103,11 +105,11 @@ if ($integration_details) {
                             <td>
                                 <select name="formName" class="integrazo_fwcrm_form-setup-input" id="integrazo_fwcrm_form-setup-formName" onchange="integrazo_fwcrm_form_handleFormChange()">
                                     <option value=""><?php esc_html_e('Select', 'crm-integration-freshworks-any-form'); ?></option>
-                                    <?php foreach ($form_group_list as $group_id => $group_data): ?>
-                                        <optgroup label="<?php echo esc_attr($group_data['form_group_name']); ?>">
-                                            <?php foreach ($group_data['forms'] as $form): ?>
-                                                <option value="<?php echo esc_attr($group_id . '_' . $form['id']); ?>" <?php echo selected($form_value, $group_id . '_' . $form['id'], false); ?>>
-                                                    <?php echo esc_html($form['name']); ?>
+                                    <?php foreach ($integrazo_fwcrm_form_form_group_list as $integrazo_fwcrm_form_group_id => $integrazo_fwcrm_form_group_data): ?>
+                                        <optgroup label="<?php echo esc_attr($integrazo_fwcrm_form_group_data['form_group_name']); ?>">
+                                            <?php foreach ($integrazo_fwcrm_form_group_data['forms'] as $integrazo_fwcrm_form_form): ?>
+                                                <option value="<?php echo esc_attr($integrazo_fwcrm_form_group_id . '_' . $integrazo_fwcrm_form_form['id']); ?>" <?php echo selected($integrazo_fwcrm_form_form_value, $integrazo_fwcrm_form_group_id . '_' . $integrazo_fwcrm_form_form['id'], false); ?>>
+                                                    <?php echo esc_html($integrazo_fwcrm_form_form['name']); ?>
                                                 </option>
                                             <?php endforeach; ?>
                                         </optgroup>
@@ -133,9 +135,9 @@ if ($integration_details) {
                                     <option value=""><?php esc_html_e('Select', 'crm-integration-freshworks-any-form'); ?></option>
                                     <?php
                                     // Iterate through the account list and add options
-                                    foreach ($account_group_list as $account): ?>
-                                        <option value="<?php echo esc_attr($account['account_id']); ?>" <?php echo selected($account['account_id'], $account_id, false); ?>>
-                                            <?php echo esc_html($account['account_name']); ?>
+                                    foreach ($integrazo_fwcrm_form_account_group_list as $integrazo_fwcrm_form_account): ?>
+                                        <option value="<?php echo esc_attr($integrazo_fwcrm_form_account['account_id']); ?>" <?php echo selected($integrazo_fwcrm_form_account['account_id'], $integrazo_fwcrm_form_account_id, false); ?>>
+                                            <?php echo esc_html($integrazo_fwcrm_form_account['account_name']); ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </select>
@@ -158,8 +160,8 @@ if ($integration_details) {
                             <td>
                                 <select name="moduleName" class="integrazo_fwcrm_form-setup-input" id="integrazo_fwcrm_form-setup-moduleName" onchange="integrazo_fwcrm_form_handleModuleChange()">
                                     <option value=""><?php esc_html_e('Select', 'crm-integration-freshworks-any-form'); ?></option>
-                                    <option value="contacts" <?php echo selected('contacts', $module_name, false); ?>><?php esc_html_e('Leads', 'crm-integration-freshworks-any-form'); ?></option>
-                                    <option value="sales_accounts" <?php echo selected('sales_accounts', $module_name, false); ?>><?php esc_html_e('Accounts', 'crm-integration-freshworks-any-form'); ?></option>
+                                    <option value="contacts" <?php echo selected('contacts', $integrazo_fwcrm_form_module_name, false); ?>><?php esc_html_e('Leads', 'crm-integration-freshworks-any-form'); ?></option>
+                                    <option value="sales_accounts" <?php echo selected('sales_accounts', $integrazo_fwcrm_form_module_name, false); ?>><?php esc_html_e('Accounts', 'crm-integration-freshworks-any-form'); ?></option>
                                 </select>
 
 

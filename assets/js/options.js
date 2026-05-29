@@ -1,3 +1,15 @@
+function integrazoEscapeHtml(str) {
+    if (str === null || str === undefined) {
+        return '';
+    }
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 jQuery(document).on("change", ".fw-select", function () {
 
     var selectedValue = jQuery(this).val().trim(); // Get selected value
@@ -11,7 +23,7 @@ jQuery(document).on("change", ".fw-select", function () {
          if (field[0] === selectedValue && Array.isArray(field[field.length - 1]) && field[field.length - 1].length > 0) {
              field[field.length - 1].forEach(function (item) {
                  optionStatus = true;
-                 numberList += '<div class="copy-item" data-text="' + item.value + '">' + item.value + ' <span class="copy-icon">📋</span></div>';
+                 numberList += '<div class="copy-item" data-text="' + integrazoEscapeHtml(item.value) + '">' + integrazoEscapeHtml(item.value) + ' <span class="copy-icon">📋</span></div>';
              });
          }
      });

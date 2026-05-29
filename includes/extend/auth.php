@@ -124,7 +124,9 @@ if (!class_exists('integrazo_fwcrm_form_Accounts')) {
 
         protected function column_instance_url($item)
         {
-            return $service_name = isset($item['instance_url']) ? $item['instance_url'] : __('N/A', 'crm-integration-freshworks-any-form');
+            return isset( $item['instance_url'] )
+                ? '<a href="' . esc_url( $item['instance_url'] ) . '" target="_blank">' . esc_html( $item['instance_url'] ) . '</a>'
+                : esc_html__( 'N/A', 'crm-integration-freshworks-any-form' );
         }
 
         protected function column_added_time($item)

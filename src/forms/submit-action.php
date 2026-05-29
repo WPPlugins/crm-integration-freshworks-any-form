@@ -20,16 +20,49 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
             // Hook for Gravity Forms submissions
             add_action('gform_after_submission', [$this, 'process_gravityform_submission'], 10, 2);
 
-            // Add Ninja Forms submission hook
-            // add_action('ninja_forms_after_submission', [$this, 'process_ninjaforms_submission']);
-
             // Add the Formidable Forms submission hook
             add_action('frm_after_create_entry', [$this, 'process_formidable_submission'], 10, 2);
 
             // Add Everest Forms submission hook
-
             add_action('elementor_pro/forms/new_record', [$this, 'process_elementor_form_submission'], 10, 2);
         }
+
+        /**
+         * Recursively sanitize user-supplied form data before it is logged
+         * or passed to downstream consumers. Strips tags and dangerous chars
+         * from every scalar value while preserving the data structure.
+         *
+         * @param mixed $data Scalar, array, or object.
+         * @return mixed Sanitized copy with the same shape.
+         */
+        private function sanitize_recursive($data)
+        {
+            if (is_array($data)) {
+                $sanitized = [];
+                foreach ($data as $key => $value) {
+                    $clean_key = is_string($key) ? sanitize_text_field($key) : $key;
+                    $sanitized[$clean_key] = $this->sanitize_recursive($value);
+                }
+                return $sanitized;
+            }
+
+            if (is_object($data)) {
+                $sanitized = new stdClass();
+                foreach (get_object_vars($data) as $key => $value) {
+                    $clean_key = is_string($key) ? sanitize_text_field($key) : $key;
+                    $sanitized->$clean_key = $this->sanitize_recursive($value);
+                }
+                return $sanitized;
+            }
+
+            if (is_string($data)) {
+                return sanitize_text_field($data);
+            }
+
+            // Numbers, booleans, null — return as-is.
+            return $data;
+        }
+
         private function create_error_response($error_code, $api_response = null)
         {
             return [
@@ -251,50 +284,6 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 // Log the error for debugging
             }
         }
-
-        /**
-         * Process Ninja Forms submissions.
-         *
-         * @param array $form_data The form data from Ninja Forms.
-         */
-        public function process_ninjaforms_submission($form_data)
-        {
-            $integrazo_fwcrm_form_fieldMappingDBInstance = new integrazo_fwcrm_form_FieldMapping();
-            try {
-                // Debug the form data to understand its structure
-
-                // Safely retrieve form ID
-                $form_id = $form_data['form_id'] ?? null; // Use null coalescing operator to avoid warnings
-                if (!$form_id) {
-                    return; // Stop further processing
-                }
-
-                // Retrieve field mapping details
-                $form_group_id = 4; // Group ID for Ninja Forms
-                $field_mapping_details = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
-
-                if ($field_mapping_details && isset($field_mapping_details->field_mapping)) {
-                    // Prepare form data for CRM
-                    $prepared_form_data = [];
-                    foreach ($form_data['fields'] as $field) {
-                        if (isset($field['key'], $field['value'])) {
-                            $prepared_form_data[$field['key']] = $field['value'];
-                        }
-                    }
-
-
-                    // Map data and process submission
-                    $crm_data = $this->map_form_data_to_crm($prepared_form_data, $field_mapping_details->field_mapping, "ninja_forms");
-
-                    $response = $this->process_form_submission($prepared_form_data, $crm_data, $field_mapping_details);
-
-                    // Log errors if the submission fails
-                    $this->check_and_add_error_log($response, $prepared_form_data, $crm_data, $field_mapping_details->integration_id);
-                }
-            } catch (Throwable $e) {
-                // Log the error
-            }
-        }
         /**
          * Process Formidable Forms submission.
          *
@@ -389,41 +378,6 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 }
             } catch (Throwable $e) {
                 // Log the error for debugging purposes
-            }
-        }
-
-        /**
-         * Process Everest Forms submissions.
-         *
-         * @param int $form_id The ID of the submitted form.
-         */
-        public function process_everestforms_submission($form_data, $form_data_with_id)
-        {
-            $integrazo_fwcrm_form_fieldMappingDBInstance = new integrazo_fwcrm_form_FieldMapping();
-            try {
-                // Retrieve field mapping details
-                $form_group_id = 6; // Group ID for Everest Forms
-                $form_id = $form_data_with_id['id'];
-                $session = integrazo_fwcrm_form_is_valid_key();
-                if (!$session) {
-                    $integrazo_fwcrm_form_fieldMappingDBInstance->block_field_mapping();
-                }
-                $field_mapping_details = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
-
-                if ($field_mapping_details && isset($field_mapping_details->field_mapping)) {
-                    // Retrieve submission data
-                    $prepared_form_data = $form_data_with_id['form_fields'];
-
-                    // Map data and process submission
-                    $crm_data = $this->map_form_data_to_crm($prepared_form_data, $field_mapping_details, "everest_forms");
-
-                    $response = $this->process_form_submission($prepared_form_data, $crm_data, $field_mapping_details);
-
-                    // Log errors if the submission fails
-                    $this->check_and_add_error_log($response, $prepared_form_data, $crm_data, $field_mapping_details);
-                }
-            } catch (Throwable $e) {
-                // Log the error for debugging
             }
         }
 
@@ -551,13 +505,22 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 $code = $response['code'] ?? 'API_RESPONSE_ISSUE';
                 $crm_record_id = $response[$module_action]['id'] ?? '';
 
+                // Sanitize user-supplied data before persisting to the error log.
+                // This is a first line of defense — the DB layer also sanitizes
+                // and the JS layer escapes on output, providing defense in depth.
+                $safe_form_data = is_array($form_data) ? $this->sanitize_recursive($form_data) : $form_data;
+                $safe_crm_data  = is_array($crm_data) ? $this->sanitize_recursive($crm_data) : $crm_data;
+                $safe_response  = is_array($response) ? $this->sanitize_recursive($response) : $response;
+                $code           = is_string($code) ? sanitize_text_field($code) : $code;
+                $crm_record_id  = is_string($crm_record_id) ? sanitize_text_field($crm_record_id) : $crm_record_id;
+
                 // Add error log to the database
                 $integrazo_fwcrm_form_errorLogDBInstance->add_error_log(
                     $field_mapping_details->integration_id,
                     $code,
-                    $form_data,
-                    $crm_data,
-                    $response,
+                    $safe_form_data,
+                    $safe_crm_data,
+                    $safe_response,
                     0, // Retry count is set to 0
                     $crm_record_id
                 );
@@ -871,23 +834,18 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                     ];
                 }
 
-                // Attempt to get location data via WordPress hooks
-                $geo_data = apply_filters('get_user_location_data', [], $ip);
+                $geo_data = [];
+                $url = "https://ip-api.com/json/{$ip}";
+                $response = wp_remote_get($url);
 
-                // If no data is returned, fallback to an external API
-                if (empty($geo_data) || !is_array($geo_data)) {
-                    $url = "http://ip-api.com/json/$ip";
-                    $response = wp_remote_get($url);
-
-                    if (!is_wp_error($response)) {
-                        $data = json_decode(wp_remote_retrieve_body($response), true);
-                        if ($data && $data['status'] === 'success') {
-                            $geo_data = [
-                                'city' => $data['city'] ?? null,
-                                'state' => $data['regionName'] ?? null,
-                                'country' => $data['country'] ?? null,
-                            ];
-                        }
+                if (!is_wp_error($response)) {
+                    $data = json_decode(wp_remote_retrieve_body($response), true);
+                    if ($data && $data['status'] === 'success') {
+                        $geo_data = [
+                            'city' => $data['city'] ?? null,
+                            'state' => $data['regionName'] ?? null,
+                            'country' => $data['country'] ?? null,
+                        ];
                     }
                 }
 

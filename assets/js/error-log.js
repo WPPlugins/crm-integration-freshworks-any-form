@@ -1,3 +1,19 @@
+/**
+ * Escape HTML special characters to prevent XSS when inserting
+ * user-supplied / log data into the DOM via innerHTML.
+ */
+function integrazoEscapeHtml(str) {
+    if (str === null || str === undefined) {
+        return '';
+    }
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 function showErrorDetails(errorLogID) {
 
     
@@ -19,23 +35,23 @@ function showErrorDetails(errorLogID) {
                                <table class="integrazo_fwcrm_form-error-table">
                                    <tr>
                                        <th>Integration Name</th>
-                                       <td>${details.integration_name || 'N/A'}</td>
+                                       <td>${integrazoEscapeHtml(details.integration_name || 'N/A')}</td>
                                    </tr>
                                    <tr>
                                        <th>Error Type</th>
-                                       <td>${details.error_type || 'N/A'}</td>
+                                       <td>${integrazoEscapeHtml(details.error_type || 'N/A')}</td>
                                    </tr>
                                    <tr>
                                        <th>Retry Count</th>
-                                       <td>${details.retry_count || 'N/A'}</td>
+                                       <td>${integrazoEscapeHtml(details.retry_count || 'N/A')}</td>
                                    </tr>
                                    <tr>
                                        <th>Created At</th>
-                                       <td>${details.created_at || 'N/A'}</td>
+                                       <td>${integrazoEscapeHtml(details.created_at || 'N/A')}</td>
                                    </tr>
                                    <tr>
                                        <th>Updated At</th>
-                                       <td>${details.updated_at || 'N/A'}</td>
+                                       <td>${integrazoEscapeHtml(details.updated_at || 'N/A')}</td>
                                    </tr>
                                </table>`;
 
@@ -43,8 +59,8 @@ function showErrorDetails(errorLogID) {
                             <table class="integrazo_fwcrm_form-error-table">`;
                 for (const [key, value] of Object.entries(details.form_data || {})) {
                     content += `<tr>
-                                    <th>${key}</th>
-                                    <td>${value}</td>
+                                    <th>${integrazoEscapeHtml(key)}</th>
+                                    <td>${integrazoEscapeHtml(value)}</td>
                                 </tr>`;
                 }
                 content += `</table>`;
@@ -55,11 +71,11 @@ function showErrorDetails(errorLogID) {
                 if (apiResponse) {
                     content += `<tr>
                     <th>Status</th>
-                    <td>${apiResponse.status || 'N/A'}</td>
+                    <td>${integrazoEscapeHtml(apiResponse.status || 'N/A')}</td>
                 </tr>
                 <tr>
                     <th>Code</th>
-                    <td>${apiResponse.code || 'N/A'}</td>
+                    <td>${integrazoEscapeHtml(apiResponse.code || 'N/A')}</td>
                 </tr>`;
     
     // Check for 'api_response' and extract only the 'message' array
@@ -69,7 +85,7 @@ function showErrorDetails(errorLogID) {
             if (!message.includes('Mcr error')) {
                 content += `<tr>
                                 <th>Message ${index + 1}</th>
-                                <td>${message}</td>
+                                <td>${integrazoEscapeHtml(message)}</td>
                             </tr>`;
             }
         });

@@ -5,6 +5,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function integrazo_fwcrm_form_process_request_handler()
 {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+    }
+
     // Verify nonce for security
     if (
         !isset($_POST['integrazo_fwcrm_form_request_key_nonce']) ||

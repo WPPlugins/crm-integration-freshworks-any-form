@@ -1,4 +1,5 @@
 <?php
+
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
     exit; // Prevent direct access to the file.
@@ -26,6 +27,45 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
         // {
         //     return $this->wpdb->prefix . 'integrazo_fwcrm_form_error_log';
         // }
+
+        /**
+         * Recursively sanitize data before persisting it to the database.
+         *
+         * Applies sanitize_text_field() to every scalar value in the structure.
+         * This prevents stored XSS by stripping tags / encoding control chars
+         * from any user-supplied data (form_data, api_response, etc.) before
+         * it is JSON-encoded and stored in the error log table.
+         *
+         * @param mixed $data Scalar, array, or object to sanitize.
+         * @return mixed Sanitized data with the same structure.
+         */
+        private function sanitize_recursive($data)
+        {
+            if (is_array($data)) {
+                $sanitized = [];
+                foreach ($data as $key => $value) {
+                    $clean_key = is_string($key) ? sanitize_text_field($key) : $key;
+                    $sanitized[$clean_key] = $this->sanitize_recursive($value);
+                }
+                return $sanitized;
+            }
+
+            if (is_object($data)) {
+                $sanitized = new stdClass();
+                foreach (get_object_vars($data) as $key => $value) {
+                    $clean_key = is_string($key) ? sanitize_text_field($key) : $key;
+                    $sanitized->$clean_key = $this->sanitize_recursive($value);
+                }
+                return $sanitized;
+            }
+
+            if (is_string($data)) {
+                return sanitize_text_field($data);
+            }
+
+            // Numbers, booleans, null — return as-is.
+            return $data;
+        }
 
         // Function to create the error log table with the specified columns allowing NULL values
         public function create_table()
@@ -74,6 +114,16 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
         // Add a new error log entry
         public function add_error_log($integration_id, $error_type, $form_data, $crm_data, $api_response = null, $retry_count = 0, $crm_record_id = null)
         {
+            // Sanitize all user-influenced inputs before persisting to the DB.
+            // This is defense-in-depth: the JS layer also escapes on output,
+            // but stripping unsafe content here ensures stored data is clean
+            // regardless of where it is later rendered.
+            $error_type    = is_string($error_type) ? sanitize_text_field($error_type) : $error_type;
+            $crm_record_id = is_string($crm_record_id) ? sanitize_text_field($crm_record_id) : $crm_record_id;
+            $form_data     = is_array($form_data) ? $this->sanitize_recursive($form_data) : $form_data;
+            $crm_data      = is_array($crm_data) ? $this->sanitize_recursive($crm_data) : $crm_data;
+            $api_response  = is_array($api_response) ? $this->sanitize_recursive($api_response) : $api_response;
+
             // Encode data fields to JSON if they are arrays
             $form_data_json = is_array($form_data) ? wp_json_encode($form_data) : $form_data;
             $crm_data_json = is_array($crm_data) ? wp_json_encode($crm_data) : $crm_data;
@@ -105,12 +155,19 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
             if ($result === false) {
                 return false;
             }
-            integrazo_fwcrm_send_error_log_details_email_by_log_id($this->wpdb->insert_id);
+            integrazo_fwcrm_form_send_error_log_details_email_by_log_id($this->wpdb->insert_id);
             return $this->wpdb->insert_id;
         }
 
         public function update_error_log($log_id, $code, $form_data, $crm_data, $api_response = null, $crm_record_id = null, $retry_count = 0)
         {
+            // Sanitize all user-influenced inputs before persisting to the DB.
+            $code          = is_string($code) ? sanitize_text_field($code) : $code;
+            $crm_record_id = is_string($crm_record_id) ? sanitize_text_field($crm_record_id) : $crm_record_id;
+            $form_data     = is_array($form_data) ? $this->sanitize_recursive($form_data) : $form_data;
+            $crm_data      = is_array($crm_data) ? $this->sanitize_recursive($crm_data) : $crm_data;
+            $api_response  = is_array($api_response) ? $this->sanitize_recursive($api_response) : $api_response;
+
             // Encode data fields to JSON if they are arrays
             $form_data_json = is_array($form_data) ? wp_json_encode($form_data) : $form_data;
             $crm_data_json = is_array($crm_data) ? wp_json_encode($crm_data) : $crm_data;
@@ -206,6 +263,7 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
             $table_name = esc_sql($this->table_name);
 
             // Add WHERE clause based on the time filter
+            $sql = "SELECT * FROM {$table_name}";
             if ($time_filter) {
                 $conditions = [];
                 $current_date = current_time('Y-m-d'); // WordPress current date
@@ -226,12 +284,12 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
                 }
 
                 if (!empty($conditions)) {
-                    $query .= " WHERE " . implode(' AND ', $conditions);
+                    $sql .= ' WHERE ' . implode(' AND ', $conditions);
                 }
             }
 
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            $results = $wpdb->get_results("SELECT * FROM {$table_name}", OBJECT);
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $results = $wpdb->get_results($sql, OBJECT);
 
             // Decode the JSON fields for each result
             foreach ($results as &$result) {

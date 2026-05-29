@@ -122,3 +122,163 @@
     font-size: 20px;
     font-weight: 500;
 }
+
+/* ── Help dropdown ── */
+.integrazo-fwcrm-help-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.integrazo-fwcrm-help-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 26px;
+    padding: 0 10px 0 8px;
+    border-radius: 20px;
+    background: #2271b1;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 26px;
+    box-sizing: border-box;
+    transition: background 0.2s;
+}
+
+.integrazo-fwcrm-help-btn:hover,
+.integrazo-fwcrm-help-btn[aria-expanded="true"] {
+    background: #135e96;
+}
+
+.integrazo-fwcrm-help-btn .dashicons {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    color: #fff;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.integrazo-fwcrm-help-btn-label {
+    color: #fff;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.integrazo-fwcrm-help-copy-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #a7aaad;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.integrazo-fwcrm-help-copy-btn:hover {
+    color: #2271b1;
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+.integrazo-fwcrm-help-copy-btn.integrazo-fwcrm-copied {
+    color: #00a32a;
+    border-color: #00a32a;
+    background: #f0faf0;
+}
+
+.integrazo-fwcrm-help-copy-btn svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+.integrazo-fwcrm-help-copy-btn .integrazo-fwcrm-check-icon {
+    display: none;
+}
+
+.integrazo-fwcrm-help-copy-btn.integrazo-fwcrm-copied .integrazo-fwcrm-copy-icon {
+    display: none;
+}
+
+.integrazo-fwcrm-help-copy-btn.integrazo-fwcrm-copied .integrazo-fwcrm-check-icon {
+    display: block;
+}
+
+.integrazo-fwcrm-help-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 240px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    z-index: 99999;
+}
+
+.integrazo-fwcrm-help-dropdown[hidden] {
+    display: none;
+}
+
+.integrazo-fwcrm-help-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: #1d2327;
+    border-bottom: 1px solid #f0f0f1;
+    transition: background 0.15s;
+}
+
+.integrazo-fwcrm-help-item:last-of-type {
+    border-bottom: none;
+}
+
+.integrazo-fwcrm-help-item:hover {
+    background: #f6f7f7;
+    color: #1d2327;
+    text-decoration: none;
+}
+
+.integrazo-fwcrm-help-item-icon {
+    color: #2271b1;
+    flex-shrink: 0;
+}
+
+.integrazo-fwcrm-help-item-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.integrazo-fwcrm-help-item-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.integrazo-fwcrm-help-item-sub {
+    font-size: 11px;
+    color: #787c82;
+    line-height: 1.3;
+    margin-top: 1px;
+}
+
+.integrazo-fwcrm-help-version {
+    text-align: center;
+    font-size: 11px;
+    color: #a7aaad;
+    padding: 6px 14px;
+    border-top: 1px solid #f0f0f1;
+}

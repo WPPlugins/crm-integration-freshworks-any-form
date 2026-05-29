@@ -1,5 +1,5 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
+if (! defined('ABSPATH')) {
     exit;
 }
 // Content for the 'Settings' tab
@@ -18,9 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <button class="integrazo_fwcrm_form-go-premium-button">Upgrade to Premium</button>
             </a>
         </div>
-         <div class="integrazo_fwcrm_form-banner-offer">
+         <!-- <div class="integrazo_fwcrm_form-banner-offer">
       Use coupon code <code>NEWYEAR2026</code> to get <b>10% OFF</b>
-    </div>
+    </div> -->
          <br><br>
         <table class="integrazo_fwcrm_form-plan-comparison-table-wrapper">
             <thead class="integrazo_fwcrm_form-plan-table-header-container">

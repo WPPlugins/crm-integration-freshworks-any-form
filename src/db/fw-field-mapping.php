@@ -89,7 +89,7 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
                 'account_id'       => intval($account_id), // Ensure account_id is an integer
                 'module_name'      => sanitize_text_field($module_name), // Sanitize module_name
                 'record_action'    => sanitize_text_field($record_action), // Sanitize record_action
-                'field_mapping'    => sanitize_text_field($field_mapping_json) // Escape JSON for DB
+                'field_mapping'    => $field_mapping_json
             ];
 
             // Prepare data formats
@@ -136,7 +136,7 @@ if (!class_exists('integrazo_fwcrm_form_FieldMapping')) {
                 'account_id'       => intval($account_id), // Ensure account_id is an integer
                 'module_name'      => sanitize_text_field($module_name), // Sanitize module_name
                 'record_action'    => sanitize_text_field($record_action), // Sanitize record_action
-                'field_mapping'    => sanitize_text_field($field_mapping_json) // Escape JSON for DB
+                'field_mapping'    => $field_mapping_json
             ];
 
             // Prepare data formats

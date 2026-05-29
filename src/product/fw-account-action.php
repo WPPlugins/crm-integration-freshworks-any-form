@@ -7,6 +7,10 @@ if (!defined('ABSPATH')) {
 
 function integrazo_fwcrm_form_handle_account_authenticate()
 {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+    }
+
     $redirect_url = admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=accounts');
     $auth_data = [
         'status' => 'fail',
@@ -31,7 +35,7 @@ function integrazo_fwcrm_form_handle_account_authenticate()
     $account_name = sanitize_text_field(wp_unslash($_POST['account_name'] ?? ''));
     $instance_url = rtrim(esc_url_raw(wp_unslash($_POST['instance_url'] ?? '')), '/');
     $api_key = sanitize_textarea_field(wp_unslash($_POST['api_key'] ?? ''));
-    $account_id = sanitize_textarea_field(wp_unslash($_POST['account_id'] ?? ''));
+    $account_id = absint( $_POST['account_id'] ?? 0 );
 
     $auth_data = array_merge($auth_data, compact('account_name', 'instance_url', 'api_key'));
 
@@ -122,6 +126,10 @@ function integrazo_fwcrm_form_handle_delete_action()
         $_GET['tab'] === 'accounts' &&
         $_GET['ac_action'] === 'delete'
     ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+        }
+
         $account_id = intval($_GET['ac_id']);
         $nonce = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '';
 

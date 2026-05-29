@@ -36,12 +36,12 @@ function integrazo_fwcrm_form_admin_review_notice()
     $review_url = 'https://wordpress.org/plugins/crm-integration-freshworks-any-form/#reviews';
 
     echo '<div class="notice notice-info" id="iafwhc-review-notice">
-        <p><strong>Help us improve Freshsales Integration!</strong></p>
-        <p>If you like our plugin, please take a moment to share your experience. Your feedback helps us enhance functionality and fix any issues.</p>
+        <p><strong>' . esc_html__( 'Help us improve Freshsales Integration!', 'crm-integration-freshworks-any-form' ) . '</strong></p>
+        <p>' . esc_html__( 'If you like our plugin, please take a moment to share your experience. Your feedback helps us enhance functionality and fix any issues.', 'crm-integration-freshworks-any-form' ) . '</p>
         <p>
-            <a href="' . esc_url($review_url) . '" target="_blank">Give Review</a> | 
-            <a href="#" id="iafwhc-review-later" data-nonce="' . esc_attr($nonce) . '">Remind Me Later</a> | 
-            <a href="#" id="iafwhc-review-dismiss" data-nonce="' . esc_attr($nonce) . '">Already Provided</a>
+            <a href="' . esc_url($review_url) . '" target="_blank">' . esc_html__( 'Give Review', 'crm-integration-freshworks-any-form' ) . '</a> |
+            <a href="#" id="iafwhc-review-later" data-nonce="' . esc_attr($nonce) . '">' . esc_html__( 'Remind Me Later', 'crm-integration-freshworks-any-form' ) . '</a> |
+            <a href="#" id="iafwhc-review-dismiss" data-nonce="' . esc_attr($nonce) . '">' . esc_html__( 'Already Provided', 'crm-integration-freshworks-any-form' ) . '</a>
         </p>
     </div>';
 }
@@ -51,6 +51,11 @@ add_action('wp_ajax_integrazo_fwcrm_form_review_action', 'integrazo_fwcrm_form_r
 
 function integrazo_fwcrm_form_review_action()
 {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( array( 'message' => esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) ), 403 );
+        return;
+    }
+
     if (!isset($_POST['nonce'])) {
         wp_send_json_error(array('message' => 'Nonce is missing!'), 403);
     }
@@ -63,9 +68,10 @@ function integrazo_fwcrm_form_review_action()
     }
 
     if (isset($_POST['action_type'])) {
-        if ($_POST['action_type'] === 'dismiss') {
+        $action_type = sanitize_text_field( wp_unslash( $_POST['action_type'] ) );
+        if ( $action_type === 'dismiss' ) {
             update_option('integrazo_fwcrm_form_review_dismissed', 'yes'); // Permanently dismiss
-        } elseif ($_POST['action_type'] === 'later') {
+        } elseif ( $action_type === 'later' ) {
             update_option('integrazo_fwcrm_form_review_remind_me_later', time() * 1000 + (7 * DAY_IN_SECONDS * 1000)); // Store as milliseconds
         }
     }

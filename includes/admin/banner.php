@@ -7,12 +7,12 @@ if (!defined('ABSPATH')) {
 
 <div class="integrazo_fwcrm_form-banner-wrap">
 
-  <div class="integrazo_fwcrm_form-banner-head">
+  <!-- <div class="integrazo_fwcrm_form-banner-head">
     <span class="integrazo_fwcrm_form-banner-title">Upgrade to Premium</span>
     <div class="integrazo_fwcrm_form-banner-offer">
       Use coupon code <code>NEWYEAR2026</code> to get <b>10% OFF</b>
     </div>
-  </div>
+  </div> -->
 
   <div class="integrazo_fwcrm_form-banner-plan-box">
 
@@ -50,11 +50,11 @@ if (!defined('ABSPATH')) {
     <a href="https://integrazo.com/products/freshworks-crm-integration-with-any-form"
        target="_blank"
        class="integrazo_fwcrm_form-banner-btn">
-       Purchase Now & Get 10% OFF
+       Upgrade to Premium
     </a>
-    <div style="margin-top: 8px; font-size: 13px; color: #666;">
+    <!-- <div style="margin-top: 8px; font-size: 13px; color: #666;">
       Limited time offer — Grab your 10% discount today!
-    </div>
+    </div> -->
   </div>
 
 </div>

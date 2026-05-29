@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$integration_name = "Integration #" . ($integrazo_fwcrm_form_fieldMappingDBInstance->getFieldMappingTotalCount() + 1);
+$integrazo_fwcrm_form_integration_name = "Integration #" . ($integrazo_fwcrm_form_fieldMappingDBInstance->getFieldMappingTotalCount() + 1);
 
 ?>
 <!-- Setup Popup Overlay -->
@@ -29,7 +29,7 @@ $integration_name = "Integration #" . ($integrazo_fwcrm_form_fieldMappingDBInsta
                         </div>
                     </td>
                     <td>
-                        <input type="text" class="integrazo_fwcrm_form-setup-input" id="integrazo_fwcrm_form-setup-integrationName" placeholder="Enter integration name" value="<?php echo esc_attr($integration_name); ?>">
+                        <input type="text" class="integrazo_fwcrm_form-setup-input" id="integrazo_fwcrm_form-setup-integrationName" placeholder="Enter integration name" value="<?php echo esc_attr($integrazo_fwcrm_form_integration_name); ?>">
                     </td>
                 </tr>
 
@@ -46,11 +46,11 @@ $integration_name = "Integration #" . ($integrazo_fwcrm_form_fieldMappingDBInsta
                     <td>
                         <select name="formName" class="integrazo_fwcrm_form-setup-input" id="integrazo_fwcrm_form-setup-formName" onchange="integrazo_fwcrm_form_handleFormChange()">
                             <option value=""><?php esc_html_e('Select', 'crm-integration-freshworks-any-form'); ?></option>
-                            <?php foreach ($form_group_list as $group_id => $group_data): ?>
-                                <optgroup label="<?php echo esc_attr($group_data['form_group_name']); ?>">
-                                    <?php foreach ($group_data['forms'] as $form): ?>
-                                        <option value="<?php echo esc_attr($group_id . '_' . $form['id']); ?>">
-                                            <?php echo esc_html($form['name']); ?>
+                            <?php foreach ($integrazo_fwcrm_form_form_group_list as $integrazo_fwcrm_form_group_id => $integrazo_fwcrm_form_group_data): ?>
+                                <optgroup label="<?php echo esc_attr($integrazo_fwcrm_form_group_data['form_group_name']); ?>">
+                                    <?php foreach ($integrazo_fwcrm_form_group_data['forms'] as $integrazo_fwcrm_form_form): ?>
+                                        <option value="<?php echo esc_attr($integrazo_fwcrm_form_group_id . '_' . $integrazo_fwcrm_form_form['id']); ?>">
+                                            <?php echo esc_html($integrazo_fwcrm_form_form['name']); ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </optgroup>
@@ -75,9 +75,9 @@ $integration_name = "Integration #" . ($integrazo_fwcrm_form_fieldMappingDBInsta
                             <option value=""><?php esc_html_e('Select', 'crm-integration-freshworks-any-form'); ?></option>
                             <?php
                             // Iterate through the account list and add options
-                            foreach ($account_group_list as $account): ?>
-                                <option value="<?php echo esc_attr($account['account_id']); ?>">
-                                    <?php echo esc_html($account['account_name']); ?>
+                            foreach ($integrazo_fwcrm_form_account_group_list as $integrazo_fwcrm_form_account): ?>
+                                <option value="<?php echo esc_attr($integrazo_fwcrm_form_account['account_id']); ?>">
+                                    <?php echo esc_html($integrazo_fwcrm_form_account['account_name']); ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>

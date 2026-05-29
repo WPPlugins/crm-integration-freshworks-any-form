@@ -7,9 +7,9 @@ if (!defined('ABSPATH')) {
 <div class="integrazo_fwcrm_form-op-wrapper">
 
   <div class="integrazo_fwcrm_form-op-header">
-    <span class="integrazo_fwcrm_form-op-title">Can’t Find the Integration You’re Looking For?</span>
+    <span class="integrazo_fwcrm_form-op-title">Looking for a Different CRM or Form Integration?</span>
     <span class="integrazo_fwcrm_form-op-subtitle">
-      Explore our free Apps Integration for WordPress plugin to link any WordPress plugin with top CRM, helpdesk, email, and productivity platforms in minutes.
+      Try our Integrazo Automator plugin — link any WordPress form with 20+ CRMs, helpdesks, email platforms, and productivity tools in minutes.
     </span>
   </div>
 
@@ -67,7 +67,7 @@ if (!defined('ABSPATH')) {
     <a href="https://wordpress.org/plugins/integrazo-form-connectors/" 
        target="_blank"
        class="integrazo_fwcrm_form-op-btn-primary">
-       Get Free Plugin
+       Download Now
     </a>
   </div>
 

@@ -75,7 +75,6 @@
 
   .integrazo_fwcrm_form-setup-input {
     float: left;
-    /* margin-left: 42px; */
     padding: 8px;
     margin-right: 10px;
     margin-top: 8px;
@@ -83,7 +82,11 @@
     border-radius: 4px;
     max-width: 200px !important;
     min-width: 200px !important;
-    /* border-left: 3px solid #ff000094  !important; */
+    height: 30px;
+    min-height: 30px !important;
+    line-height: 1.4 !important;
+    font-size: 13px;
+    box-sizing: border-box;
   }
   .integrazo_fwcrm_form-setup-select label {
     margin-right: 20px;
@@ -149,6 +152,11 @@
     border: 1px solid #2622225e !important;
     color: #321919bf !important;
     width: 100% !important;
+    height: 30px;
+    min-height: 30px !important;
+    line-height: 1.4 !important;
+    font-size: 13px;
+    box-sizing: border-box;
   }
   .integrazo_fwcrm_form-setup-fm-custom-input
   {
@@ -159,6 +167,11 @@
     border: 1px solid #2622225e !important;
     color: #321919bf !important;
     width: 100% !important;
+    height: 36px;
+    min-height: 36px !important;
+    line-height: 1.4 !important;
+    font-size: 13px;
+    box-sizing: border-box;
   }
  /* Toggle switch wrapper */
  .integrazo_fwcrm_form-setup-toggle-switch {

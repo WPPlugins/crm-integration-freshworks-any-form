@@ -15,24 +15,24 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
     </div>
     <?php
-    $message = get_transient('integrazo_fwcrm_form_error_log_success');
+    $integrazo_fwcrm_form_message = get_transient('integrazo_fwcrm_form_error_log_success');
 
 // If there is a message, display it as an admin notice.
-if ($message) {
+if ($integrazo_fwcrm_form_message) {
     echo '<div class="notice notice-success is-dismissible">
-                <p>' . esc_html($message) . '</p>
+                <p>' . esc_html($integrazo_fwcrm_form_message) . '</p>
               </div>';
 
     // Delete the transient after displaying the message.
     delete_transient('integrazo_fwcrm_form_error_log_success');
 }
 // Retrieve the transient.
-$message = get_transient('integrazo_fwcrm_form_error_log_fail');
+$integrazo_fwcrm_form_message = get_transient('integrazo_fwcrm_form_error_log_fail');
 
 // If there is a message, display it as an admin notice.
-if ($message) {
+if ($integrazo_fwcrm_form_message) {
     echo '<div class="notice notice-error is-dismissible">
-                  <p>' . esc_html($message) . '</p>
+                  <p>' . esc_html($integrazo_fwcrm_form_message) . '</p>
                 </div>';
 
     // Delete the transient after displaying the message.
@@ -49,9 +49,9 @@ if ($message) {
         <?php
 
 // Display the error log table
-$error_log_table = new integrazo_fwcrm_form_ErrorLog_Extend();
-$error_log_table->prepare_items(); // Prepare error log table items
-$error_log_table->display();       // Display error log table
+$integrazo_fwcrm_form_error_log_table = new integrazo_fwcrm_form_ErrorLog_Extend();
+$integrazo_fwcrm_form_error_log_table->prepare_items(); // Prepare error log table items
+$integrazo_fwcrm_form_error_log_table->display();       // Display error log table
 ?>
     </form>
 

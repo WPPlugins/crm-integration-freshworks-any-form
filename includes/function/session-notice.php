@@ -5,16 +5,14 @@ if (! defined('ABSPATH')) {
 }
 
 
-function integrazo_license_expiry_notice()
+function integrazo_fwcrm_form_license_expiry_notice()
 {
     $license_expiry_time = get_option('integrazo_fwcrm_form_session_key', null); // License expiry in milliseconds
 
     if (empty($license_expiry_time)) {
         return; // No license set
     }
-    if ($license_expiry_time === "MTExMTExMTExMTExMQ==") {
-        return;
-    }
+
     $license_expiry_time = base64_decode($license_expiry_time, true);
     if ($license_expiry_time === false) {
         return; // Invalid base64 encoding

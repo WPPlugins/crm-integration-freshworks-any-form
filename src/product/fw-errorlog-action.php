@@ -3,11 +3,55 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+/**
+ * Recursively sanitize data before sending it back to the client via AJAX.
+ * Strips tags / control chars from every scalar string in the structure
+ * while preserving the shape (arrays, objects, numbers, booleans, null).
+ *
+ * This is an extra defense layer on top of input-time sanitization in
+ * submit-action.php and fw-error-log.php, ensuring that anything emitted
+ * to the browser through wp_send_json_success() is safe to render.
+ *
+ * @param mixed $data Scalar, array, or object.
+ * @return mixed Sanitized copy with the same shape.
+ */
+function integrazo_fwcrm_form_sanitize_log_payload($data)
+{
+    if (is_array($data)) {
+        $sanitized = [];
+        foreach ($data as $key => $value) {
+            $clean_key = is_string($key) ? sanitize_text_field($key) : $key;
+            $sanitized[$clean_key] = integrazo_fwcrm_form_sanitize_log_payload($value);
+        }
+        return $sanitized;
+    }
+
+    if (is_object($data)) {
+        $sanitized = new stdClass();
+        foreach (get_object_vars($data) as $key => $value) {
+            $clean_key = is_string($key) ? sanitize_text_field($key) : $key;
+            $sanitized->$clean_key = integrazo_fwcrm_form_sanitize_log_payload($value);
+        }
+        return $sanitized;
+    }
+
+    if (is_string($data)) {
+        return sanitize_text_field($data);
+    }
+
+    // Numbers, booleans, null — return as-is.
+    return $data;
+}
+
 function integrazo_fwcrm_form_errorlog_delete_action()
 {
     $integrazo_fwcrm_form_errorLogDBInstance = new integrazo_fwcrm_form_ErrorLog();
     // Check if the delete log ID parameter is provided
     if (isset($_GET['de_log_id']) && isset($_GET['page']) && $_GET['page'] === 'crm-integration-freshworks-any-form') {
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+        }
 
         $log_id = intval($_GET['de_log_id']);
         $nonce  = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '';
@@ -35,6 +79,10 @@ function integrazo_fwcrm_form_errorlog_delete_all_action()
     $integrazo_fwcrm_form_errorLogDBInstance = new integrazo_fwcrm_form_ErrorLog();
     // Check if the "Delete All" button action is triggered.
     if (isset($_POST['bulk_delete_all']) && $_POST['bulk_delete_all'] === 'delete_all' && isset($_GET['page']) && $_GET['page'] === 'crm-integration-freshworks-any-form') {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+        }
+
         // Verify the nonce.
         if (
             !isset($_POST['integrazo_fwcrm_form_error_log_form_action_nonce']) ||
@@ -115,6 +163,10 @@ function integrazo_fwcrm_form_process_resync($log_id)
 function integrazo_fwcrm_form_errorlog_resync_action()
 {
     if (isset($_GET['log_id'], $_GET['_wpnonce'], $_GET['action'], $_GET['page']) && $_GET['action'] === 'resync' && $_GET['page'] === 'crm-integration-freshworks-any-form') {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+        }
+
         $log_id = intval($_GET['log_id']);
         $nonce = sanitize_text_field(wp_unslash($_GET['_wpnonce']));
 
@@ -177,18 +229,28 @@ function integrazo_fwcrm_form_bulk_resync(array $log_ids)
 
 function integrazo_fwcrm_form_errorlog_show_action()
 {
+    // Restrict this AJAX endpoint to logged-in users with admin capability.
+    // The error log details are admin-only data and should never be exposed
+    // to unauthenticated or low-privilege users.
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error(['message' => esc_html__('Insufficient permissions.', 'crm-integration-freshworks-any-form')]);
+        return;
+    }
+
     // Check the nonce for security
     if (
         !isset($_POST['security']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['security'])), 'integrazo_fwcrm_form_error_log_nonce')
     ) {
         wp_send_json_error(['message' => esc_html__('Invalid security token.', 'crm-integration-freshworks-any-form')]);
+        return;
     }
 
     // Validate and sanitize the log ID
     $log_id = isset($_POST['log_id']) ? intval($_POST['log_id']) : 0;
     if (!$log_id) {
         wp_send_json_error(['message' => __('Invalid log ID.', 'crm-integration-freshworks-any-form')]);
+        return;
     }
 
     // Fetch error log details using the custom database handler
@@ -196,21 +258,28 @@ function integrazo_fwcrm_form_errorlog_show_action()
     $integrazo_fwcrm_form_fieldMappingDBInstance = new integrazo_fwcrm_form_FieldMapping();
     if (!isset($integrazo_fwcrm_form_errorLogDBInstance) || !method_exists($integrazo_fwcrm_form_errorLogDBInstance, 'get_error_log')) {
         wp_send_json_error(['message' => __('Database handler is not available.', 'crm-integration-freshworks-any-form')]);
+        return;
     }
 
     $error_log_details = $integrazo_fwcrm_form_errorLogDBInstance->get_error_log($log_id);
-    $integration_name = $integrazo_fwcrm_form_fieldMappingDBInstance->get_integration_name($error_log_details->integration_id);
-
-    // Add the integration_name property to the error_log_details object
-    if ($error_log_details) {
-        $error_log_details->integration_name = $integration_name;
-    }
 
     if (!$error_log_details) {
         wp_send_json_error(['message' => __('Error log not found.', 'crm-integration-freshworks-any-form')]);
+        return;
     }
 
+    $integration_name = $integrazo_fwcrm_form_fieldMappingDBInstance->get_integration_name($error_log_details->integration_id);
+
+    // Add the integration_name property to the error_log_details object
+    $error_log_details->integration_name = $integration_name;
+
+    // Final defense-in-depth pass: sanitize the entire payload before
+    // emitting it as JSON. Even though data is sanitized on input and the
+    // JS layer escapes on output, this guarantees nothing unsafe leaves
+    // the server in the AJAX response.
+    $safe_payload = integrazo_fwcrm_form_sanitize_log_payload($error_log_details);
+
     // Send the log details as a success response
-    wp_send_json_success(['details' => $error_log_details]);
+    wp_send_json_success(['details' => $safe_payload]);
 }
 add_action('wp_ajax_integrazo_fwcrm_form_errorlog_show_action', 'integrazo_fwcrm_form_errorlog_show_action');

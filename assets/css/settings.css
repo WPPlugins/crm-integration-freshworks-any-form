@@ -35,6 +35,20 @@
 .integrazo_fwcrm_form-license-key input.regular-text {
     margin-right: 10px;
     width: 300px;
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+}
+.integrazo-fwcrm-form-settings-input {
+    height: 32px !important;
+    min-height: 32px !important;
+    box-sizing: border-box !important;
+}
+.integrazo-fwcrm-form-license-input {
+    height: 35px !important;
+    min-height: 35px !important;
+    box-sizing: border-box !important;
 }
 .integrazo_fwcrm_form-license-expire-text
 {

@@ -204,7 +204,7 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog_Extend')) {
         <a href="%s" onclick="return confirm(\'Are you sure you want to delete this error log?\');" style="color: #b32d2e;">%s</a> |
         <span class="dashicons dashicons-media-text" style="color: #a0a0a0; cursor: pointer;" title="View More Details" onclick="showErrorDetails(%d)"></span>',
                 esc_url($resync_url),
-                $session ? '' : 'alert(\'Upgrade to the premium version to use the resync option. This feature is not available in the free version.\'); return false;',
+                esc_attr( $session ? '' : 'alert(\'Upgrade to the premium version to use the resync option. This feature is not available in the free version.\'); return false;' ),
                 __('Resync', 'crm-integration-freshworks-any-form'),
                 esc_url($delete_url),
                 __('Delete', 'crm-integration-freshworks-any-form'),

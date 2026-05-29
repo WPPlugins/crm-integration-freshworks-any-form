@@ -52,6 +52,9 @@
     border-radius: 5px;
     font-size: 16px;
     transition: border-color 0.3s, box-shadow 0.3s; /* Added transition for box-shadow */
+    min-height: 36px !important;
+    height: 36px !important;
+    box-sizing: border-box !important;
 }
 
 .plugcrux-auth-input[type="text"]:focus {
