@@ -1,4 +1,5 @@
 <?php
+
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
     exit; // Prevent direct access to the file.
@@ -9,8 +10,8 @@ if (!defined('ABSPATH')) {
  */
 function integrazo_fwcrm_form_handle_request()
 {
-    if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( [ 'error' => esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) ] );
+    if (! current_user_can('manage_options')) {
+        wp_send_json_error([ 'error' => esc_html__('Insufficient permissions.', 'crm-integration-freshworks-any-form') ]);
         return;
     }
 
@@ -136,8 +137,8 @@ add_action('admin_init', function () {
         $_GET['page'] === 'crm-integration-freshworks-any-form' && // Ensure the plugin's page parameter is correct
         $_GET['action'] === 'delete' // Ensure the action parameter is 'delete'
     ) {
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) );
+        if (! current_user_can('manage_options')) {
+            wp_die(esc_html__('Insufficient permissions.', 'crm-integration-freshworks-any-form'));
         }
 
         // Verify the nonce
@@ -173,8 +174,8 @@ add_action('wp_ajax_integrazo_fwcrm_form_integration_status', 'integrazo_fwcrm_f
  */
 function integrazo_fwcrm_form_update_integration_status()
 {
-    if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( [ 'message' => esc_html__( 'Insufficient permissions.', 'crm-integration-freshworks-any-form' ) ] );
+    if (! current_user_can('manage_options')) {
+        wp_send_json_error([ 'message' => esc_html__('Insufficient permissions.', 'crm-integration-freshworks-any-form') ]);
         return;
     }
 
@@ -266,6 +267,7 @@ function integrazo_fwcrm_form_categorizeCrmFields($crm_field_list)
 function integrazo_fwcrm_form_getPremiumFields()
 {
     return [
+        'sales_accounts',
         'mobile_number',
         'work_number',
         'country',
@@ -275,6 +277,22 @@ function integrazo_fwcrm_form_getPremiumFields()
         'subscription_status',
         'phone',
         'business_type_id',
-        'website'
+        'website',
+        'job_title',
+        'city',
+        'state',
+        'subscription_types',
+        'unsubscription_reason',
+        'lead_score',
+        'owner_id',
+        'customer_fit',
+        'sms_subscription_status',
+        'recent_note',
+        'time_zone',
+        'work_email',
+        'amb_subscription_status',
+        'lost_reason_id',
+        'other_unsubscription_reason',
+        'territory_id'
     ];
 }
