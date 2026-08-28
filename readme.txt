@@ -2,9 +2,9 @@
 Contributors: plugcrux, padmadev, integrazo
 Tags: freshsales, freshworks, contact form 7, wpforms, elementor forms
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 1.0.17
+Stable tag: 1.0.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -204,6 +204,9 @@ Yes. If you are looking for a dedicated Freshsales CRM integration for WordPress
 Yes. Instead of using Zapier, Zoho Flow, or Make (Integromat) to connect your WordPress forms to Freshsales CRM, this plugin handles the integration directly on your WordPress site — no external automation service or monthly subscription needed.
 
 == Changelog ==
+
+= 1.0.18 =
+* Checked: Tested and confirmed compatible with WordPress 7.1.
 
 = 1.0.17 =
 * Fixed: Missing spacing between the add (+) and remove (−) buttons in the field mapping table.
