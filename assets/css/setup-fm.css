@@ -1,60 +1,19 @@
-/* Popup Background */
+/* Add/Edit integration: full-page wizard (not a modal popup). The
+   "-popup-" class names are kept so the existing show/hide toggle in
+   setup-fm.js (and the inline existing-mapping script) keep working
+   unchanged; only the visual treatment changes here. */
 .integrazo_fwcrm_form-setup-popup-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    visibility: hidden;
-    opacity: 0;
-    z-index: 9999;
-    transition: visibility 0s, opacity 0.3s ease;
+    display: none;
 }
-/* Show Popup */
+
 .integrazo_fwcrm_form-setup-popup-overlay.show {
-    visibility: visible;
-    opacity: 1;
+    display: block;
 }
 
-/* Popup Content */
 .integrazo_fwcrm_form-setup-popup-content {
-
-    background: #fff;
-    width: 50%;       /* Add this line to set the width */
-    height: 80vh;      /* You already have this line for height */
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    position: relative;
-    overflow: overlay;
-    scrollbar-width: none; 
-   
-}
-/* Close Button */
-.integrazo_fwcrm_form-setup-close {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    font-size: 24px;
-    cursor: pointer;
-    color: #333;
+    text-align: left;
 }
 
-.integrazo_fwcrm_form-setup-close:hover {
-    color: #333;
-}
-/* Popup Title */
-.integrazo_fwcrm_form-setup-popup-title {
-    font-size: 1.8em;
-    font-weight: 700;
-    color: #333;
-    margin-bottom: 20px;
-}
 .integrazo_fwcrm_form-setup-table {
     border-collapse: collapse;
     width: 100%;
@@ -82,11 +41,10 @@
     border-radius: 4px;
     max-width: 200px !important;
     min-width: 200px !important;
-    height: 30px;
-    min-height: 30px !important;
-    line-height: 1.4 !important;
-    font-size: 13px;
-    box-sizing: border-box;
+      height: 30px !important;
+  min-height: 30px !important;
+  line-height: 1.4 !important;
+  box-sizing: border-box !important;
   }
   .integrazo_fwcrm_form-setup-select label {
     margin-right: 20px;
@@ -98,29 +56,6 @@
     border: 1px solid #ccc;
     border-radius: 4px;
   }
-
-.integrazo_fwcrm_form-setup-loading-text {
-
-  padding: 15px;
- 
-
-
-}
-
-.integrazo_fwcrm_form-setup-loading-text p {
-
-  font-family: 'Arial', sans-serif; /* Clean and readable font */
-  font-size: 16px; /* Moderate font size */
-  line-height: 1.6; /* Improves readability */
-  color: #333333; /* Dark gray text for a softer look */
-  text-align: justify; /* Justifies the text for a neat alignment */
-  margin: 10px 0; /* Adds spacing between paragraphs */
-  padding: 10px; /* Adds padding inside the paragraph */
-  background-color: #f9f9f9; /* Light gray background for subtle emphasis */
-
-  border-radius: 5px; /* Smoothens corners */
-  display: inline;
-}
 
 /* Optional fade-in animation */
 @keyframes fadein {
@@ -140,6 +75,10 @@
   {
     font-size: 14px;
   }
+  .integrazo_fwcrm_form-setup-th {
+    /* background-color: #f2f2f2; */
+    /* font-size: 16px; */
+  }
   #integrazo_fwcrm_form-setup-fieldMapping-table .add-row,
   #integrazo_fwcrm_form-setup-fieldMapping-table .remove-row {
     margin-right: 6px;
@@ -147,10 +86,6 @@
   #integrazo_fwcrm_form-setup-fieldMapping-table .add-row:last-child,
   #integrazo_fwcrm_form-setup-fieldMapping-table .remove-row:last-child {
     margin-right: 0;
-  }
-  .integrazo_fwcrm_form-setup-th {
-    /* background-color: #f2f2f2; */
-    /* font-size: 16px; */
   }
   #integrazo_fwcrm_form-setup-updateActionName-area
   {
@@ -160,11 +95,13 @@
     border: 1px solid #2622225e !important;
     color: #321919bf !important;
     width: 100% !important;
-    height: 30px;
-    min-height: 30px !important;
-    line-height: 1.4 !important;
-    font-size: 13px;
-    box-sizing: border-box;
+      height: 30px !important;
+  min-height: 30px !important;
+  line-height: 1.4 !important;
+  box-sizing: border-box !important;
+  }
+  .integrazo_fwcrm_form-setup-fm-custom-wrap {
+    position: relative;
   }
   .integrazo_fwcrm_form-setup-fm-custom-input
   {
@@ -175,11 +112,10 @@
     border: 1px solid #2622225e !important;
     color: #321919bf !important;
     width: 100% !important;
-    height: 36px;
-    min-height: 36px !important;
-    line-height: 1.4 !important;
-    font-size: 13px;
-    box-sizing: border-box;
+      height: 30px !important;
+  min-height: 30px !important;
+  line-height: 1.4 !important;
+  box-sizing: border-box !important;
   }
  /* Toggle switch wrapper */
  .integrazo_fwcrm_form-setup-toggle-switch {
@@ -194,6 +130,28 @@
   opacity: 0;
   width: 0;
   height: 0;
+}
+
+/* Keep the native checkbox (and WP admin's check mark) invisible in every state,
+   including :disabled while the status is saving. */
+.integrazo_fwcrm_form-setup-toggle-switch .integrazo_fwcrm_form-setup-toggle-input,
+.integrazo_fwcrm_form-setup-toggle-switch .integrazo_fwcrm_form-setup-toggle-input:disabled,
+.integrazo_fwcrm_form-setup-toggle-switch .integrazo_fwcrm_form-setup-toggle-input:checked {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.integrazo_fwcrm_form-setup-toggle-switch .integrazo_fwcrm_form-setup-toggle-input::before,
+.integrazo_fwcrm_form-setup-toggle-switch .integrazo_fwcrm_form-setup-toggle-input:checked::before,
+.integrazo_fwcrm_form-setup-toggle-switch .integrazo_fwcrm_form-setup-toggle-input:disabled::before {
+  content: none !important;
+  display: none !important;
 }
 
 /* The slider */
@@ -223,11 +181,24 @@
 
 /* Checked state */
 .integrazo_fwcrm_form-setup-toggle-input:checked + .integrazo_fwcrm_form-setup-toggle-slider {
-  background-color: #2196F3;
+  background-color: #6a4cf0;
 }
 
 .integrazo_fwcrm_form-setup-toggle-input:checked + .integrazo_fwcrm_form-setup-toggle-slider:before {
   transform: translateX(20px);
+}
+/* Saving: slider is not clickable */
+.integrazo_fwcrm_form-setup-toggle-input:disabled + .integrazo_fwcrm_form-setup-toggle-slider {
+  cursor: not-allowed;
+}
+
+/* Spinner shown beside a row's status toggle while it saves */
+.integrazo_fwcrm_form-setup-toggle-switch .integrazo_fwcrm_form-toggle-spinner {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
 }
 /* -----Scroll bar none-- */
 .integrazo_fwcrm_form-setup-popup-content::-webkit-scrollbar {
@@ -240,7 +211,7 @@
   /* padding: 9px; */
   background-color: #f2f2f238;
   border: 1px solid #e0e0e0;
-  font-family: Arial, sans-serif;
+  /* font-family: Arial, sans-serif; */
   margin-top: 30px;
   text-align: left;
   padding-bottom: 17px;
@@ -269,6 +240,10 @@
   transition: background-color 0.3s ease, color 0.3s ease;
   margin-left: 7px;
 }
+.integrazo_fwcrm_form-setup-action-label-disable
+{
+  color: #00000061 !important;
+}
 
 /* Radio button spacing */
 .integrazo_fwcrm_form-setup-action-label input[type="radio"] {
@@ -277,9 +252,9 @@
 
 /* Hover effect for labels */
 .integrazo_fwcrm_form-setup-action-label:hover {
-  background-color: #eaf0f7;
+  /* background-color: #eaf0f7;
   color: #2c3e50;
-  font-weight: 500;
+  font-weight: 500; */
 }
 /* Style for Help Icon */
    /* Style for Help Icon */
@@ -333,12 +308,99 @@
   font-size: 16px;
 }
 
-#integrazo_fwcrm_form-setup-note {
-  display: none;
-  width: 100%;
-  padding: 10px;
+/* --------Default Value Poupup--------- */
+.info-icon {
+  cursor: pointer;
+  margin-left: 5px;
   font-size: 14px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  color: #0073e6;
+  display: inline-block;
+  position: relative;
 }
 
+.popup-message {
+  position: fixed;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa); /* Subtle gradient */
+  color: #333; /* Darker text for readability */
+  padding: 12px 15px;
+  border-radius: 8px; /* More rounded corners */
+  font-size: 14px;
+  white-space: nowrap;
+  display: none;
+  z-index: 9999; /* High z-index to appear above all overlays */
+  border: 1px solid #e0e0e0; /* Soft border */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Enhanced shadow effect */
+  max-height: 180px; /* Increased height */
+  overflow-y: auto; /* Enable scrolling */
+  transition: all 0.3s ease-in-out; /* Smooth appearance */
+}
+
+/* Add a subtle glowing effect */
+.popup-message::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.1);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%); /* Arrow pointing up */
+}
+
+/* Header Styling */
+.popup-header {
+  font-weight: bold;
+  color: #0073e6; /* Blue color for emphasis */
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+/* Content inside popup */
+.number-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Copyable Item */
+.copy-item {
+  cursor: pointer;
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f1f8ff; /* Light blue background */
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s ease-in-out;
+}
+
+.copy-item:hover {
+  background: #d7ebff; /* Slightly darker blue on hover */
+}
+
+/* Copy Icon */
+.copy-icon {
+  font-size: 14px;
+  color: #0073e6;
+  cursor: pointer;
+}
+
+/* Copied Text */
+.copied-text {
+  font-size: 12px;
+  color: green;
+  margin-left: 5px;
+  font-weight: bold;
+  animation: fadeOut 1s ease-in-out forwards;
+}
+
+/* Fade-out animation for Copied text */
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}

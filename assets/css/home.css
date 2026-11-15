@@ -1,122 +1,228 @@
-/* Basic styles for the tab navigation */
-#integrazo_fwcrm_form-plugin-tabs {
+/* ── Shell header ──
+   The prototype's top bar is a solid purple gradient with white text
+   (not the plain white bar described in the handoff's prose), so the
+   colours below follow the rendered .dc.html prototype, per the
+   handoff's own fidelity rule ("match the colours ... shown in the
+   prototype"). */
+.integrazo_fwcrm_form-shell-header {
     display: flex;
-    border-bottom: 1px solid #ccc;
-    background-color: #c6c6c600; /* Subtle background color */
-    /* margin-bottom: 15px;  */
-    /* align-items: center; */
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    /* Deeper purple than the buttons' gradient so the white text and icons stand out (about 7:1 contrast). */
+    background: linear-gradient(90deg, #5a3fd8 0%, #4a2fc4 50%, #3b23a6 100%);
+    box-shadow: 0 6px 18px -10px rgba(59, 35, 166, 0.75);
+    flex-wrap: wrap;
+}
+
+.integrazo_fwcrm_form-shell-tabs {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    gap: 28px;
+    padding-left: 20px;
     flex-wrap: wrap;
 }
 
 .integrazo_fwcrm_form-tab {
-    padding: 9px 20px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    border-bottom: none;
-    margin-right: 5px;
-    font-family: Arial, sans-serif;
-    font-size: 16px;
-    transition: background-color 0.3s, color 0.3s, border 0.3s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.86);
     text-decoration: none;
-    background-color: #0073aad4;
-    color: white;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+}
+
+.integrazo_fwcrm_form-tab {
+    gap: 8px;
+    /* Underline starts at the icon; a little extra on the right so it doesn't stop short of the last letter. */
+    padding-right: 6px;
+}
+
+/* Plugin logo at the far left of the top bar, before the tabs. */
+.integrazo_fwcrm_form-shell-tabs { align-items: center; gap: 28px; }
+.integrazo_fwcrm_form-shell-tabs .integrazo_fwcrm_form-tab { align-self: stretch; }
+.integrazo_fwcrm_form-shell-logo {
+    /* White rounded tile (same treatment as the Zoho logo tile on the right):
+       the logo is dark line-art on a transparent background, so it needs a
+       light backing to stay legible on the purple bar. */
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    margin-right: 14px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 10px -4px rgba(30, 20, 90, .45);
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* Thin vertical divider between the logo and the first tab (centred in the 42px logo→tab space). */
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:first-of-type::before {
+    content: "";
+    position: absolute;
+    left: -21px;
+    top: 13px;
+    bottom: 13px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.integrazo_fwcrm_form-tab-icon {
+    flex-shrink: 0;
+}
+
+.integrazo_fwcrm_form-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: transparent;
+}
+
+.integrazo_fwcrm_form-tab:hover {
+    color: #fff;
 }
 
 .integrazo_fwcrm_form-tab-active {
-    font-weight: bold; /* Makes the text bold */
-    border: none; /* Removes any previous borders */
-    /* background-color: #005785;  */
-    color: #ffffff; /* Text color to match the background */
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2); /* Adds a subtle shadow for depth */
-    transition: all 0.3s ease; /* Smooth transition for hover or state changes */
-    padding-left: 15px; /* Adds space between the text and the left border */
-    position: relative; /* Ensures the pseudo-element positions relative to this tab */
+    color: #fff;
 }
 
 .integrazo_fwcrm_form-tab-active::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 10px;
-    border-style: solid;
-    border-color: transparent transparent #dfdfdf transparent;
-    z-index: 1;
-    bottom: -1%;
+    background: #fff;
 }
 
-
-
-
-.integrazo_fwcrm_form-tab:hover {
-    background-color: #d1e8ff;
-    color: #005b8a;
-    border-color: #005b8a;
+/* WordPress draws a blue box-shadow focus ring on every clicked link; on the header tabs it
+   showed as an outer border after a click. A mouse click gets no ring; keyboard focus keeps
+   a visible (white) one. */
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:focus,
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:active,
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:visited {
+    box-shadow: none;
+    outline: none;
+    color: rgba(255, 255, 255, 0.86);
 }
 
-/* Styling for the tab content */
+/* WP's `a:hover/a:focus/a:active { color: blue }` out-ranks a lone class, so the tab
+   turned blue on click. Re-assert white on every state (higher specificity). */
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:hover,
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:hover:focus,
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:active:focus,
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab.integrazo_fwcrm_form-tab-active,
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab.integrazo_fwcrm_form-tab-active:focus,
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab.integrazo_fwcrm_form-tab-active:active,
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab.integrazo_fwcrm_form-tab-active:visited {
+    color: #fff;
+    box-shadow: none;
+    outline: none;
+}
+
+/* Keyboard focus only: a clicked tab shows no ring. */
+.integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:focus-visible:not(:hover):not(:active) {
+    color: #fff;
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+
+.integrazo_fwcrm_form-shell-header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+}
+
+.integrazo_fwcrm_form-shell-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.28);
+    flex-shrink: 0;
+}
+
+.integrazo_fwcrm_form-shell-pro-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: var(--integrazo_fwcrm_form-radius-pill, 999px);
+    background: #fff1e6;
+    color: #e8650a;
+    font-size: 11.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.integrazo_fwcrm_form-shell-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.integrazo_fwcrm_form-shell-brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--integrazo_fwcrm_form-radius-sm, 8px);
+    background: #fff url('../img/freshsales-logo.png') no-repeat center / 18px auto;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+}
+
+.integrazo_fwcrm_form-shell-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.integrazo_fwcrm_form-shell-brand-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.integrazo_fwcrm_form-shell-brand-by {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ── Shell body / tab content ── */
+.integrazo_fwcrm_form-shell-body {
+    background-color: var(--integrazo_fwcrm_form-page-bg, #f6f7fa);
+    padding: 20px;
+}
+
+/* "Renew your license" link inside the license notices */
+.integrazo_fwcrm_form-notice-link {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
 .integrazo_fwcrm_form-tab-content {
-    padding: 25px;
-    border-left: 1px solid #ccc;
-    border-top: none; /* Aligns border with tabs */
-    background-color: #c6c6c600; /* Transparent background for tab content */
-    /* box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1); */
-    /* min-height: 500px;   */
-    height: auto;  /* Height auto to adjust if content exceeds 500px */
+    display: none; /* home.js shows the active one */
+    height: auto;
     box-sizing: border-box;
-    /* border-radius: 0 0 10px 10px;  */
 }
 
 /* Adjustments for better responsiveness */
 @media (max-width: 768px) {
     .integrazo_fwcrm_form-tab {
-        padding: 10px 15px;
-        font-size: 14px;
+        padding: 0 12px;
+        font-size: 13px;
     }
 
-    .integrazo_fwcrm_form-tab-content {
-        padding: 20px;
+    .integrazo_fwcrm_form-shell-body {
+        padding: 14px;
     }
 }
 
-.integrazo_fwcrm_form-plugin-header {
-    /* background-color: #005a8c; */
-    /* color: #ffffff; */
-    /* padding: 5px 6px; */
-    float: right;
-    font-size: 14px;
-    text-align: left;
-    border-radius: 8px;
-    /* margin: 11px 0; */
-    /* box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); */
-    display: flex;
-    align-items: center;
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-}
-
-.integrazo_fwcrm_form-logo-container {
-    background-image: url(../img/logo.png);
-    background-size: contain;
-    background-repeat: no-repeat;
-    width: 35px;
-    height: 19px;
-}
-
-.integrazo_fwcrm_form-plugin-logo {
-    height: 24px; /* Adjust logo size */
-    width: auto; /* Keep aspect ratio */
-}
-
-.integrazo_fwcrm_form-plugin-header .integrazo_fwcrm_form-main-message {
-    font-weight: bold;
-    font-size: 15px;
-}
-
-.integrazo_fwcrm_form-plugin-header p {
-    margin: 0;
-}
 .integrazo_fwcrm_form-span-header
 {
     font-size: 20px;
@@ -124,52 +230,48 @@
 }
 
 /* ── Help dropdown ── */
-.integrazo-fwcrm-help-wrap {
+.integrazo_fwcrm_form-help-wrap {
     position: relative;
     display: flex;
     align-items: center;
-    margin-right: 8px;
 }
 
-.integrazo-fwcrm-help-btn {
+.integrazo_fwcrm_form-help-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    height: 26px;
-    padding: 0 10px 0 8px;
-    border-radius: 20px;
-    background: #2271b1;
-    border: none;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     cursor: pointer;
     color: #fff;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: 26px;
+    line-height: 1;
     box-sizing: border-box;
     transition: background 0.2s;
 }
 
-.integrazo-fwcrm-help-btn:hover,
-.integrazo-fwcrm-help-btn[aria-expanded="true"] {
-    background: #135e96;
+.integrazo_fwcrm_form-help-btn:hover,
+.integrazo_fwcrm_form-help-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.22);
 }
 
-.integrazo-fwcrm-help-btn .dashicons {
-    font-size: 15px;
-    width: 15px;
-    height: 15px;
+.integrazo_fwcrm_form-help-btn-icon {
+    display: block;
+    flex-shrink: 0;
     color: #fff;
-    line-height: 1;
-    vertical-align: middle;
 }
 
-.integrazo-fwcrm-help-btn-label {
+.integrazo_fwcrm_form-help-btn-label {
     color: #fff;
     white-space: nowrap;
     line-height: 1;
 }
 
-.integrazo-fwcrm-help-copy-btn {
+.integrazo_fwcrm_form-help-copy-btn {
     margin-left: auto;
     flex-shrink: 0;
     display: inline-flex;
@@ -186,99 +288,242 @@
     transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
 
-.integrazo-fwcrm-help-copy-btn:hover {
-    color: #2271b1;
-    border-color: #2271b1;
-    background: #f0f6fc;
+.integrazo_fwcrm_form-help-copy-btn:hover {
+    color: var(--integrazo_fwcrm_form-primary-grad-end, #6a4cf0);
+    border-color: var(--integrazo_fwcrm_form-primary-grad-end, #6a4cf0);
+    background: #f3f0ff;
 }
 
-.integrazo-fwcrm-help-copy-btn.integrazo-fwcrm-copied {
+.integrazo_fwcrm_form-help-copy-btn.integrazo_fwcrm_form-copied {
     color: #00a32a;
     border-color: #00a32a;
     background: #f0faf0;
 }
 
-.integrazo-fwcrm-help-copy-btn svg {
+.integrazo_fwcrm_form-help-copy-btn svg {
     display: block;
     flex-shrink: 0;
 }
 
-.integrazo-fwcrm-help-copy-btn .integrazo-fwcrm-check-icon {
+.integrazo_fwcrm_form-help-copy-btn .integrazo_fwcrm_form-check-icon {
     display: none;
 }
 
-.integrazo-fwcrm-help-copy-btn.integrazo-fwcrm-copied .integrazo-fwcrm-copy-icon {
+.integrazo_fwcrm_form-help-copy-btn.integrazo_fwcrm_form-copied .integrazo_fwcrm_form-copy-icon {
     display: none;
 }
 
-.integrazo-fwcrm-help-copy-btn.integrazo-fwcrm-copied .integrazo-fwcrm-check-icon {
+.integrazo_fwcrm_form-help-copy-btn.integrazo_fwcrm_form-copied .integrazo_fwcrm_form-check-icon {
     display: block;
 }
 
-.integrazo-fwcrm-help-dropdown {
+.integrazo_fwcrm_form-help-dropdown {
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     right: 0;
-    width: 240px;
+    width: 290px;
+    padding: 8px;
+    box-sizing: border-box;
     background: #fff;
-    border: 1px solid #dcdcde;
-    border-radius: 6px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--integrazo_fwcrm_form-border-100, #eceef5);
+    border-radius: 14px;
+    box-shadow: var(--integrazo_fwcrm_form-shadow-menu, 0 18px 40px -12px rgba(30, 30, 70, .28));
     z-index: 99999;
 }
 
-.integrazo-fwcrm-help-dropdown[hidden] {
+.integrazo_fwcrm_form-help-dropdown[hidden] {
     display: none;
 }
 
-.integrazo-fwcrm-help-item {
+.integrazo_fwcrm_form-help-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
+    gap: 12px;
+    padding: 9px 10px;
+    margin: 0 0 2px;
+    border-radius: 10px;
     text-decoration: none;
-    color: #1d2327;
-    border-bottom: 1px solid #f0f0f1;
+    color: #1d2036;
     transition: background 0.15s;
 }
 
-.integrazo-fwcrm-help-item:last-of-type {
-    border-bottom: none;
-}
-
-.integrazo-fwcrm-help-item:hover {
-    background: #f6f7f7;
-    color: #1d2327;
+.integrazo_fwcrm_form-help-item:hover,
+.integrazo_fwcrm_form-help-item:focus {
+    background: #f3f0ff;
+    color: #1d2036;
     text-decoration: none;
+    box-shadow: none;
+    outline: none;
 }
 
-.integrazo-fwcrm-help-item-icon {
-    color: #2271b1;
+/* Icon sits in a soft purple tile, matching the rest of the plugin UI. */
+.integrazo_fwcrm_form-help-item .integrazo_fwcrm_form-help-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #ede9fe;
+    color: var(--integrazo_fwcrm_form-primary-grad-end, #6a4cf0);
+    font-size: 18px;
+    line-height: 1;
+    transition: background 0.15s, color 0.15s;
 }
 
-.integrazo-fwcrm-help-item-text {
+.integrazo_fwcrm_form-help-item:hover .integrazo_fwcrm_form-help-item-icon {
+    background: linear-gradient(135deg, var(--integrazo_fwcrm_form-primary-grad-start, #8b6cf8), var(--integrazo_fwcrm_form-primary-grad-end, #6a4cf0));
+    color: #fff;
+}
+
+.integrazo_fwcrm_form-help-item-text {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
-.integrazo-fwcrm-help-item-title {
-    font-size: 13px;
+.integrazo_fwcrm_form-help-item-title {
+    font-size: 13.5px;
     font-weight: 600;
     line-height: 1.3;
 }
 
-.integrazo-fwcrm-help-item-sub {
-    font-size: 11px;
-    color: #787c82;
+.integrazo_fwcrm_form-help-item-sub {
+    font-size: 11.5px;
+    color: #7a7f99;
     line-height: 1.3;
-    margin-top: 1px;
+    margin-top: 2px;
 }
 
-.integrazo-fwcrm-help-version {
+.integrazo_fwcrm_form-help-version {
+    margin-top: 4px;
+    padding: 8px 10px 4px;
     text-align: center;
     font-size: 11px;
-    color: #a7aaad;
-    padding: 6px 14px;
-    border-top: 1px solid #f0f0f1;
+    color: #9aa0b8;
+    border-top: 1px solid var(--integrazo_fwcrm_form-border-100, #eceef5);
+}
+
+/* ── View loading skeleton (router) ──
+   Shown only if a view takes longer than ~150ms to arrive; the previous view is
+   hidden meanwhile and replaced as soon as the new one is ready. */
+.integrazo_fwcrm_form-view-loading > :not(.integrazo_fwcrm_form-skeleton) {
+    display: none !important;
+}
+
+.integrazo_fwcrm_form-skeleton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 360px;
+}
+
+.integrazo_fwcrm_form-load-spinner {
+    width: 38px;
+    height: 38px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 3px solid #e3dcff;
+    border-top-color: var(--integrazo_fwcrm_form-primary-grad-end, #6a4cf0);
+    animation: integrazo_fwcrm_form-spin 0.8s linear infinite;
+}
+
+.integrazo_fwcrm_form-load-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #7a7f99;
+}
+
+@keyframes integrazo_fwcrm_form-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .integrazo_fwcrm_form-load-spinner {
+        animation-duration: 2.4s;
+    }
+}
+
+/* ── Narrow screens ──
+   The header holds the logo, up to four tabs, Help and the brand. It does not fit below about 1100px, so
+   first the brand goes, then (phones) the tab row scrolls sideways instead of wrapping out of the fixed
+   header height, and Help shrinks to its icon. */
+.integrazo_fwcrm_form-help-dropdown {
+    max-width: calc(100vw - 32px);
+}
+
+@media (max-width: 1100px) {
+    .integrazo_fwcrm_form-shell-divider,
+    .integrazo_fwcrm_form-shell-brand {
+        display: none;
+    }
+
+    .integrazo_fwcrm_form-shell-tabs { gap: 20px; }
+
+    .integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:first-of-type::before {
+        left: -17px;
+    }
+
+    .integrazo_fwcrm_form-shell-header-right {
+        padding-right: 12px;
+    }
+}
+
+@media (max-width: 782px) {
+    .integrazo_fwcrm_form-shell-header {
+        flex-wrap: nowrap;
+    }
+
+    .integrazo_fwcrm_form-shell-tabs {
+        flex: 1 1 auto;
+        min-width: 0;
+        flex-wrap: nowrap;
+        gap: 14px;
+        padding-left: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+    }
+
+    .integrazo_fwcrm_form-shell-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .integrazo_fwcrm_form-shell-tabs .integrazo_fwcrm_form-tab {
+        flex: 0 0 auto;
+        padding: 0 2px;
+    }
+
+    .integrazo_fwcrm_form-shell-logo {
+        margin-right: 0;
+    }
+
+    .integrazo_fwcrm_form-shell-tabs a.integrazo_fwcrm_form-tab:first-of-type::before {
+        display: none;
+    }
+
+    .integrazo_fwcrm_form-shell-header-right {
+        flex: 0 0 auto;
+        padding-right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .integrazo_fwcrm_form-tab-icon,
+    .integrazo_fwcrm_form-help-btn-label {
+        display: none;
+    }
+
+    .integrazo_fwcrm_form-help-btn {
+        width: 30px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .integrazo_fwcrm_form-shell-tabs {
+        gap: 12px;
+    }
 }

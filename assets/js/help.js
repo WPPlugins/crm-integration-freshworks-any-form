@@ -1,5 +1,8 @@
 jQuery(document).ready(function () {
-    jQuery('.integrazo_fwcrm_form-help-icon-wrapper').hover(function () {
+    // Bind-once and delegated (mouseenter/mouseleave on the document), so help
+    // icons in a view that is swapped in later work without re-binding.
+    var bindTooltips = function () {
+    jQuery(document).on('mouseenter', '.integrazo_fwcrm_form-help-icon-wrapper', function () {
         const tooltip = jQuery(this).find('.integrazo_fwcrm_form-help-tooltip');
         const wrapper = jQuery(this);
 
@@ -34,11 +37,17 @@ jQuery(document).ready(function () {
             visibility: 'visible',
             opacity: 1,
         });
-    }, function () {
+    }).on('mouseleave', '.integrazo_fwcrm_form-help-icon-wrapper', function () {
         // Hide the tooltip when hover ends
         jQuery(this).find('.integrazo_fwcrm_form-help-tooltip').css({
             visibility: 'hidden',
             opacity: 0,
         });
     });
+    };
+    if (window.integrazo_fwcrm_form_views) {
+        window.integrazo_fwcrm_form_views.once('help.tooltips', bindTooltips);
+    } else {
+        bindTooltips();
+    }
 });

@@ -1,0 +1,285 @@
+/* Logs tab: reuses the Setup table's filter-bar/table/pager classes
+   (integrazo_fwcrm_form-setup.css) and adds the Logs-specific bits below. */
+
+.integrazo_fwcrm_form-logs-code-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    background: var(--integrazo_fwcrm_form-border-300, #f1f2f7);
+    color: var(--integrazo_fwcrm_form-body-text, #4a4f66);
+}
+
+.integrazo_fwcrm_form-logs-code-badge--success {
+    background: #e7f7ee;
+    color: #138a4b;
+}
+
+.integrazo_fwcrm_form-logs-code-badge--fail {
+    background: #fdecec;
+    color: #c0282d;
+}
+
+.integrazo_fwcrm_form-logs-code-badge--skipped {
+    background: #fff4e5;
+    color: #b45f06;
+}
+
+.integrazo_fwcrm_form-logs-integration-link {
+    display: inline-block;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    color: var(--integrazo_fwcrm_form-primary-text, #5b3fe0);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.integrazo_fwcrm_form-logs-integration-link:hover {
+    color: var(--integrazo_fwcrm_form-primary-text-hover, #4b31c9);
+}
+
+.integrazo_fwcrm_form-pro-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 16px;
+    padding: 0 6px;
+    margin-left: 4px;
+    border-radius: var(--integrazo_fwcrm_form-radius-pill, 999px);
+    background: #fff1e6;
+    color: #e8650a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+}
+
+/* ── Row actions: View, Resync, Delete (icon) - buttons as in the design ── */
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-logs-action-view,
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-setup-action-edit.integrazo_fwcrm_form-logs-resync-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    margin: 0;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-logs-action-view {
+    border: 1px solid #e3dcfc;
+    background: #f5f2ff;
+    color: #5b3fe0;
+}
+
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-logs-action-view:hover {
+    background: #ebe5ff;
+    border-color: #c9bdfb;
+    color: #5b3fe0;
+}
+
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-setup-action-edit.integrazo_fwcrm_form-logs-resync-btn {
+    border: 1px solid var(--integrazo_fwcrm_form-border-200, #e4e6ef);
+    background: #fff;
+    color: #4a4f66;
+}
+
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-setup-action-edit.integrazo_fwcrm_form-logs-resync-btn:hover,
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-setup-action-edit.integrazo_fwcrm_form-logs-resync-btn:focus {
+    background: #fff;
+    border-color: #c9bdfb;
+    color: #6a4cf0;
+}
+
+.integrazo_fwcrm_form-row-actions a.integrazo_fwcrm_form-logs-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1px solid #f3d0d0;
+    border-radius: 8px;
+    background: #fff;
+    color: #e0393e;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+
+.integrazo_fwcrm_form-row-actions a.integrazo_fwcrm_form-logs-delete-btn:hover,
+.integrazo_fwcrm_form-row-actions a.integrazo_fwcrm_form-logs-delete-btn:focus {
+    background: #fff5f5;
+    border-color: #e9b4b6;
+    color: #d23339;
+    outline: none;
+}
+
+/* Status: a round badge with a clear check (sent) or cross (failed). */
+.integrazo_fwcrm_form-log-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+.integrazo_fwcrm_form-log-status svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
+}
+
+.integrazo_fwcrm_form-log-status--ok {
+    background: #d9f5e8;
+    border: 1px solid #8fdcb9;
+    color: #0b8a5a;
+}
+
+.integrazo_fwcrm_form-log-status--skipped {
+    background: #fff4e5;
+    border: 1px solid #f3cf9b;
+    color: #b45f06;
+}
+
+.integrazo_fwcrm_form-log-status--fail {
+    background: #fde0e0;
+    border: 1px solid #f4a3a6;
+    color: #d92d33;
+}
+
+
+/* An action is running (resync / delete through AJAX): dim it and ignore clicks. */
+.integrazo_fwcrm_form-logs-busy {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* A page of logs is being fetched: the table dims and ignores clicks until the new rows arrive. */
+.integrazo_fwcrm_form-setup-table-card.integrazo_fwcrm_form-logs-busy .integrazo_fwcrm_form-setup-table-scroll { opacity: .55; pointer-events: none; transition: opacity .15s; }
+.integrazo_fwcrm_form-pager-gap { display: inline-flex; align-items: center; padding: 0 4px; color: var(--integrazo_fwcrm_form-muted-text, #8a8fa6); }
+
+/* Page header: Refresh and "Clear All Logs" (red outline, as in the design). */
+.integrazo_fwcrm_form-logs-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.integrazo_fwcrm_form-logs-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #f3d0d0;
+    border-radius: 10px;
+    background: #fff;
+    color: #e0393e;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.integrazo_fwcrm_form-logs-clear-btn:hover {
+    background: #fff5f5;
+}
+
+.integrazo_fwcrm_form-status-dot-skipped {
+    background: #f59e0b;
+}
+
+.integrazo_fwcrm_form-status-dot-failed {
+    background: var(--integrazo_fwcrm_form-error, #ef4444);
+}
+
+/* Logs rows: every cell is centered top to bottom, so text, badges, status and buttons line up. */
+#error-log-form .integrazo_fwcrm_form-setup-table-list tbody td,
+#error-log-form .integrazo_fwcrm_form-setup-table-list thead th {
+    vertical-align: middle;
+}
+
+#error-log-form .integrazo_fwcrm_form-setup-table-list tbody td > * {
+    vertical-align: middle;
+}
+
+#error-log-form .integrazo_fwcrm_form-setup-table-list tbody td input[type="checkbox"] {
+    margin: 0;
+    vertical-align: middle;
+}
+
+/* View button: spinner in place of the eye until the details popup is open. */
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-logs-action-view.integrazo_fwcrm_form-view-loading {
+    pointer-events: none;
+    opacity: .85;
+}
+
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-logs-action-view.integrazo_fwcrm_form-view-loading svg {
+    display: none;
+}
+
+.integrazo_fwcrm_form-row-actions .integrazo_fwcrm_form-logs-action-view.integrazo_fwcrm_form-view-loading::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    box-sizing: border-box;
+    border: 2px solid #c9bdfb;
+    border-top-color: #5b3fe0;
+    border-radius: 50%;
+    animation: integrazo_fwcrm_form-view-spin .7s linear infinite;
+}
+
+@keyframes integrazo_fwcrm_form-view-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Resync / bulk-bar button while its request runs: its own refresh icon keeps rotating. */
+.integrazo_fwcrm_form-btn-loading {
+    pointer-events: none;
+}
+
+.integrazo_fwcrm_form-btn-loading > svg {
+    animation: integrazo_fwcrm_form-view-spin .8s linear infinite;
+}
+
+/* A deleted log's row fades out before it is removed. */
+#integrazo_fwcrm_form-logs-table-body tr.integrazo_fwcrm_form-logs-row-removing {
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+/* Loading a page of logs (filter, search, sort, paging): a spinner in the middle of the table, so it is clear it is loading. */
+.integrazo_fwcrm_form-setup-table-card.integrazo_fwcrm_form-logs-busy {
+    position: relative;
+    opacity: 1;
+}
+
+.integrazo_fwcrm_form-setup-table-card.integrazo_fwcrm_form-logs-busy::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    box-sizing: border-box;
+    border: 3px solid #e3dcfc;
+    border-top-color: #5b3fe0;
+    border-radius: 50%;
+    animation: integrazo_fwcrm_form-view-spin .7s linear infinite;
+}

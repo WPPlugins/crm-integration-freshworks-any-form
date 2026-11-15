@@ -1,10 +1,7 @@
-/**
- * Escape HTML special characters to prevent XSS when inserting
- * user-supplied / log data into the DOM via innerHTML.
- */
-function integrazoEscapeHtml(str) {
-    if (str === null || str === undefined) {
-        return '';
+function integrazo_fwcrm_formEscapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    if (typeof str === 'object') {
+        str = JSON.stringify(str);
     }
     return String(str)
         .replace(/&/g, '&amp;')
@@ -14,110 +11,128 @@ function integrazoEscapeHtml(str) {
         .replace(/'/g, '&#039;');
 }
 
-function showErrorDetails(errorLogID) {
+/**
+ * Opens the "Log Details" popup for one log (same request as before: action integrazo_fwcrm_form_errorlog_show_action).
+ * `done` (optional) runs when the request has ended, however it ended, so the caller can stop its loading indicator.
+ */
+function integrazo_fwcrm_form_showErrorDetails(errorLogID, done) {
+    const { __, sprintf } = wp.i18n;
+    const na = __('N/A', 'crm-integration-freshworks-any-form');
+    const finish = function () {
+        if (typeof done === 'function') {
+            done();
+        }
+    };
+    const row = function (label, value) {
+        const text = integrazo_fwcrm_formEscapeHtml(value);
+        return `<tr><th>${integrazo_fwcrm_formEscapeHtml(label)}</th><td>${'' !== text ? text : na}</td></tr>`;
+    };
+    const section = function (title, rows) {
+        return `<div class="integrazo_fwcrm_form-logd-section">
+                    <h4>${integrazo_fwcrm_formEscapeHtml(title)}</h4>
+                    <table class="integrazo_fwcrm_form-error-table"><tbody>${rows || `<tr><td class="integrazo_fwcrm_form-logd-empty">${__('No data', 'crm-integration-freshworks-any-form')}</td></tr>`}</tbody></table>
+                </div>`;
+    };
 
-    
+    // Form data / Response: the raw value as pretty JSON text (a plain string is shown as is), escaped and never parsed as HTML,
+    // in a fixed-height box with its own scrollbar so the popup never grows.
+    const rawSection = function (title, value) {
+        const isEmpty = value === null || value === undefined || value === '' || (typeof value === 'object' && Object.keys(value).length === 0);
+        if (isEmpty) {
+            return section(title, '');
+        }
+        const text = (typeof value === 'string') ? value : JSON.stringify(value, null, 2);
+        return `<div class="integrazo_fwcrm_form-logd-section">
+                    <h4>${integrazo_fwcrm_formEscapeHtml(title)}</h4>
+                    <pre class="integrazo_fwcrm_form-logd-pre">${integrazo_fwcrm_formEscapeHtml(text)}</pre>
+                </div>`;
+    };
+    const fail = function (message) {
+        if (window.integrazo_fwcrm_form_alerts) {
+            window.integrazo_fwcrm_form_alerts.show({ type: 'failed', message: message });
+        }
+    };
+
     jQuery.ajax({
         url: integrazo_fwcrm_form_error_log.ajax_url, // WordPress AJAX URL
         type: 'POST',
         data: {
             action: 'integrazo_fwcrm_form_errorlog_show_action', // Action name registered in PHP
             log_id: errorLogID, // Data to send to PHP
-            security: integrazo_fwcrm_form_error_log.error_log_nonce  // Send nonce for security
+            security: integrazo_fwcrm_form_error_log.error_log_nonce // Send nonce for security
         },
-        success: function(response) {
+        success: function (response) {
+            finish();
 
-            if (response.success) {
-                const details = response.data.details;
-
-                // Build the HTML content dynamically
-                let content = `<h3>Error Log Details</h3>
-                               <table class="integrazo_fwcrm_form-error-table">
-                                   <tr>
-                                       <th>Integration Name</th>
-                                       <td>${integrazoEscapeHtml(details.integration_name || 'N/A')}</td>
-                                   </tr>
-                                   <tr>
-                                       <th>Error Type</th>
-                                       <td>${integrazoEscapeHtml(details.error_type || 'N/A')}</td>
-                                   </tr>
-                                   <tr>
-                                       <th>Retry Count</th>
-                                       <td>${integrazoEscapeHtml(details.retry_count || 'N/A')}</td>
-                                   </tr>
-                                   <tr>
-                                       <th>Created At</th>
-                                       <td>${integrazoEscapeHtml(details.created_at || 'N/A')}</td>
-                                   </tr>
-                                   <tr>
-                                       <th>Updated At</th>
-                                       <td>${integrazoEscapeHtml(details.updated_at || 'N/A')}</td>
-                                   </tr>
-                               </table>`;
-
-                content += `<h4>Form Data</h4>
-                            <table class="integrazo_fwcrm_form-error-table">`;
-                for (const [key, value] of Object.entries(details.form_data || {})) {
-                    content += `<tr>
-                                    <th>${integrazoEscapeHtml(key)}</th>
-                                    <td>${integrazoEscapeHtml(value)}</td>
-                                </tr>`;
-                }
-                content += `</table>`;
-
-                content += `<h4>Response</h4>
-                            <table class="integrazo_fwcrm_form-error-table">`;
-                const apiResponse = details.api_response?.data?.[0];
-                if (apiResponse) {
-                    content += `<tr>
-                    <th>Status</th>
-                    <td>${integrazoEscapeHtml(apiResponse.status || 'N/A')}</td>
-                </tr>
-                <tr>
-                    <th>Code</th>
-                    <td>${integrazoEscapeHtml(apiResponse.code || 'N/A')}</td>
-                </tr>`;
-    
-    // Check for 'api_response' and extract only the 'message' array
-    if (apiResponse.api_response && Array.isArray(apiResponse.api_response.errors?.message)) {
-        apiResponse.api_response.errors.message.forEach((message, index) => {
-            // Avoiding nested error details, only top-level messages
-            if (!message.includes('Mcr error')) {
-                content += `<tr>
-                                <th>Message ${index + 1}</th>
-                                <td>${integrazoEscapeHtml(message)}</td>
-                            </tr>`;
+            if (!response || !response.success) {
+                /* translators: %s: the error message returned by the server */
+                fail(sprintf(__('Failed to fetch error log details: %s', 'crm-integration-freshworks-any-form'), response && response.data ? response.data.message : ''));
+                return;
             }
-        });
-    }
-    
-                }
-                content += `</table>`;
 
-                // Append the content to the modal
-                const overlay = document.getElementById('integrazo_fwcrm_form-error-overlay');
-                const contentDiv = document.getElementById('integrazo_fwcrm_form-error-content');
-                contentDiv.innerHTML = content;
+            const details = response.data.details;
+            const code = details.error_type || '';
+            // A test run is green when Freshsales created the record (its id is kept in the log), red when it did not.
+            const isOk = 'SUCCESS' === code || ('TEST_RUN' === code && !!details.crm_record_id);
+            const isSkipped = 'FILTER_NOT_MATCHED' === code;
 
-                // Make the overlay visible
-                overlay.style.visibility = 'visible';
-                overlay.style.opacity = '1';
-            } else {
-                alert('Failed to fetch error log details: ' + response.data.message);
+            let content = `<div class="integrazo_fwcrm_form-logd-head">
+                               <h3 id="integrazo_fwcrm_form-error-title">${__('Log Details', 'crm-integration-freshworks-any-form')}</h3>
+                               <span class="integrazo_fwcrm_form-logd-pill ${isOk ? 'integrazo_fwcrm_form-logd-pill--ok' : (isSkipped ? 'integrazo_fwcrm_form-logd-pill--skipped' : 'integrazo_fwcrm_form-logd-pill--fail')}">${integrazo_fwcrm_formEscapeHtml(code) || na}</span>
+                           </div>`;
+
+            content += section(__('General', 'crm-integration-freshworks-any-form'),
+                row(__('Integration Name', 'crm-integration-freshworks-any-form'), details.integration_name) +
+                row(__('Retry Count', 'crm-integration-freshworks-any-form'), details.retry_count) +
+                row(__('Created At', 'crm-integration-freshworks-any-form'), details.created_at_display || details.created_at) +
+                row(__('Updated At', 'crm-integration-freshworks-any-form'), details.updated_at_display || details.updated_at));
+
+            content += rawSection(__('Form Data', 'crm-integration-freshworks-any-form'), details.form_data);
+
+            content += rawSection(__('Response', 'crm-integration-freshworks-any-form'), details.api_response);
+
+            const overlay = document.getElementById('integrazo_fwcrm_form-error-overlay');
+            const contentDiv = document.getElementById('integrazo_fwcrm_form-error-content');
+            contentDiv.innerHTML = content;
+            contentDiv.scrollTop = 0;
+            overlay.classList.add('show');
+            const closeBtn = document.getElementById('integrazo_fwcrm_form-error-close-btn');
+            if (closeBtn) {
+                closeBtn.focus();
             }
         },
-        error: function(xhr, status, error) {
-            console.error('AJAX error:', status, error);
-            alert('An error occurred while fetching error log details.');
+        error: function () {
+            finish();
+            fail(__('An error occurred while fetching error log details.', 'crm-integration-freshworks-any-form'));
         }
     });
 }
 
-
-function closeErrorOverlay() {
+function integrazo_fwcrm_form_closeErrorOverlay() {
     const overlay = document.getElementById('integrazo_fwcrm_form-error-overlay');
     if (overlay) {
-        overlay.style.visibility = 'hidden';
-        overlay.style.opacity = '0';
+        overlay.classList.remove('show');
     }
 }
+
+// The close button, a click on the dark area, or Escape closes the popup (bound once for the page).
+(function () {
+  var bindOverlay = function () {
+    document.addEventListener('click', function (e) {
+        if (e.target && (e.target.id === 'integrazo_fwcrm_form-error-overlay' || (e.target.closest && e.target.closest('#integrazo_fwcrm_form-error-close-btn')))) {
+            integrazo_fwcrm_form_closeErrorOverlay();
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            integrazo_fwcrm_form_closeErrorOverlay();
+        }
+    });
+  };
+  if (window.integrazo_fwcrm_form_views) {
+    window.integrazo_fwcrm_form_views.once('errorlog.overlay', bindOverlay);
+  } else if (!window.integrazo_fwcrm_form_error_overlay_bound) {
+    window.integrazo_fwcrm_form_error_overlay_bound = true;
+    bindOverlay();
+  }
+})();

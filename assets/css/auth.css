@@ -62,10 +62,6 @@
     border: 1px solid #7e7a7a  !important;
     border-radius: 4px !important;
     color: #504b4b !important;
-    min-height: 36px !important;
-    height: 36px !important;
-    line-height: 1.4 !important;
-    box-sizing: border-box !important;
 }
 
 
@@ -152,7 +148,4 @@
 .integrazo_fwcrm_form-auth-label > span:first-of-type {
     color: red;
     font-weight: bold;
-}
-.wp-list-table .column-sno {
-    width: 70px;
 }

@@ -1,0 +1,498 @@
+/*
+ * Shell tokens, page wrapper and global alert stack.
+ * Everything here is scoped under .integrazo_fwcrm_form-app so it never leaks onto
+ * other wp-admin screens or other plugins' pages.
+ */
+
+.integrazo_fwcrm_form-app {
+    /* Colors */
+    --integrazo_fwcrm_form-primary-grad-start: #8b6cf8;
+    --integrazo_fwcrm_form-primary-grad-end: #6a4cf0;
+    --integrazo_fwcrm_form-primary-text: #5b3fe0;
+    --integrazo_fwcrm_form-primary-text-hover: #4b31c9;
+    --integrazo_fwcrm_form-lavender-100: #ebe5ff;
+    --integrazo_fwcrm_form-lavender-200: #f1edff;
+    --integrazo_fwcrm_form-lavender-300: #f5f2ff;
+    --integrazo_fwcrm_form-lavender-border-100: #d9cffb;
+    --integrazo_fwcrm_form-lavender-border-200: #e3dcfc;
+    --integrazo_fwcrm_form-lavender-border-300: #c9bdfb;
+    --integrazo_fwcrm_form-ink: #1b1d2a;
+    --integrazo_fwcrm_form-body-text: #4a4f66;
+    --integrazo_fwcrm_form-muted-text: #8a8fa6;
+    --integrazo_fwcrm_form-muted-text-2: #9aa0b4;
+    --integrazo_fwcrm_form-page-bg: #f6f7fa;
+    --integrazo_fwcrm_form-card-bg: #fff;
+    --integrazo_fwcrm_form-border-100: #eceef5;
+    --integrazo_fwcrm_form-border-200: #e4e6ef;
+    --integrazo_fwcrm_form-border-300: #f1f2f7;
+    --integrazo_fwcrm_form-success: #10b981;
+    --integrazo_fwcrm_form-success-dark: #0f9f6e;
+    --integrazo_fwcrm_form-success-bg: #e8f8f1;
+    --integrazo_fwcrm_form-error: #e0393e;
+    --integrazo_fwcrm_form-error-dark: #d23339;
+    --integrazo_fwcrm_form-error-bg: #fdecec;
+
+    /* Radius */
+    --integrazo_fwcrm_form-radius-sm: 8px;
+    --integrazo_fwcrm_form-radius-md: 14px;
+    --integrazo_fwcrm_form-radius-lg: 20px;
+    --integrazo_fwcrm_form-radius-pill: 999px;
+
+    /* Shadows */
+    --integrazo_fwcrm_form-shadow-card: 0 4px 16px rgba(20, 22, 50, .04);
+    --integrazo_fwcrm_form-shadow-menu: 0 18px 40px -12px rgba(30, 30, 70, .28);
+
+    /* Font: WordPress admin's own system-font stack. No external/CDN fonts. */
+    --integrazo_fwcrm_form-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+
+    font-family: var(--integrazo_fwcrm_form-font);
+    color: var(--integrazo_fwcrm_form-body-text);
+    background: var(--integrazo_fwcrm_form-page-bg);
+}
+
+.integrazo_fwcrm_form-app button,
+.integrazo_fwcrm_form-app input,
+.integrazo_fwcrm_form-app select,
+.integrazo_fwcrm_form-app textarea {
+    font-family: inherit;
+}
+
+.integrazo_fwcrm_form-app *,
+.integrazo_fwcrm_form-app *::before,
+.integrazo_fwcrm_form-app *::after {
+    box-sizing: border-box;
+}
+
+/* ============================================================
+ * Fixed page shell
+ * Locks #wpbody-content to the viewport height so this plugin's page never
+ * scrolls the whole wp-admin document — only .integrazo_fwcrm_form-shell-body (the area
+ * below the pinned header) scrolls internally. This stylesheet is only
+ * ever enqueued on this plugin's own admin page (see integrazo_fwcrm_form_enqueue_scripts()
+ * in admin.php), so these ID selectors never reach any other screen.
+ * ============================================================ */
+#wpbody-content {
+    position: sticky;
+    top: var(--wp-admin--admin-bar--height, 32px);
+    height: calc(100vh - var(--wp-admin--admin-bar--height, 32px));
+    overflow: hidden;
+    padding-bottom: 0;
+}
+
+#wpfooter {
+    display: none;
+}
+
+/* Matches WP's own admin-menu color (#1d2327, see #adminmenuback in
+   wp-admin/css/admin-menu.css) so the margin strip around .integrazo_fwcrm_form-app reads
+   as an intentional dark frame instead of a blank void. */
+#wpcontent {
+    padding-left: 0;
+    background: #1d2327;
+}
+
+.integrazo_fwcrm_form-app {
+    display: flex;
+    flex-direction: column;
+    /* An 8px gap on every side (top/right/bottom/left) — the height is
+       shortened by 2x the gap (top margin + bottom margin) so the frame
+       reads as an even strip all the way around instead of a thin top and
+       a thick bottom/right. */
+    height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 16px);
+    /* Overrides wp-admin's own `.wrap { margin: 10px 20px 0 2px; }`. */
+    margin: 8px;
+    border-radius: var(--integrazo_fwcrm_form-radius-md);
+    overflow: hidden;
+}
+
+.integrazo_fwcrm_form-shell-header {
+    flex-shrink: 0;
+}
+
+.integrazo_fwcrm_form-shell-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+@media print {
+    #wpbody-content,
+    #wpcontent,
+    .integrazo_fwcrm_form-app,
+    .integrazo_fwcrm_form-shell-body {
+        position: static !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+        margin: 0 !important;
+    }
+}
+
+/* ── Reusable spinner (14px ring) ── */
+.integrazo_fwcrm_form-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--integrazo_fwcrm_form-lavender-border-200);
+    border-top-color: var(--integrazo_fwcrm_form-primary-grad-end);
+    animation: integrazo_fwcrm_form-spin .7s linear infinite;
+    vertical-align: middle;
+}
+
+@keyframes integrazo_fwcrm_form-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Global alert / toast stack ── */
+.integrazo_fwcrm_form-alerts-stack {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 340px;
+    max-width: calc(100vw - 40px);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    z-index: 100000;
+    pointer-events: none;
+}
+
+.integrazo_fwcrm_form-alert-card {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--integrazo_fwcrm_form-card-bg);
+    border-radius: var(--integrazo_fwcrm_form-radius-sm);
+    box-shadow: var(--integrazo_fwcrm_form-shadow-card);
+    padding: 12px 14px;
+    border-left: 4px solid var(--integrazo_fwcrm_form-muted-text);
+    font-family: var(--integrazo_fwcrm_form-font);
+    font-size: 13px;
+    color: var(--integrazo_fwcrm_form-body-text);
+    animation: integrazo_fwcrm_form-alert-in .2s ease-out;
+}
+
+.integrazo_fwcrm_form-alert-card.integrazo_fwcrm_form-alert-success {
+    border-left-color: var(--integrazo_fwcrm_form-success);
+}
+
+.integrazo_fwcrm_form-alert-card.integrazo_fwcrm_form-alert-failed {
+    border-left-color: var(--integrazo_fwcrm_form-error);
+}
+
+.integrazo_fwcrm_form-alert-card.integrazo_fwcrm_form-alert-progress {
+    border-left-color: var(--integrazo_fwcrm_form-primary-grad-end);
+}
+
+.integrazo_fwcrm_form-alert-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--integrazo_fwcrm_form-border-300);
+    color: var(--integrazo_fwcrm_form-muted-text);
+}
+
+.integrazo_fwcrm_form-alert-card.integrazo_fwcrm_form-alert-success .integrazo_fwcrm_form-alert-icon {
+    background: var(--integrazo_fwcrm_form-success-bg);
+    color: var(--integrazo_fwcrm_form-success-dark);
+}
+
+.integrazo_fwcrm_form-alert-card.integrazo_fwcrm_form-alert-failed .integrazo_fwcrm_form-alert-icon {
+    background: var(--integrazo_fwcrm_form-error-bg);
+    color: var(--integrazo_fwcrm_form-error-dark);
+}
+
+.integrazo_fwcrm_form-alert-card.integrazo_fwcrm_form-alert-progress .integrazo_fwcrm_form-alert-icon {
+    background: var(--integrazo_fwcrm_form-lavender-100);
+    color: var(--integrazo_fwcrm_form-primary-grad-end);
+}
+
+.integrazo_fwcrm_form-alert-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.integrazo_fwcrm_form-alert-title {
+    font-weight: 700;
+    color: var(--integrazo_fwcrm_form-ink);
+    margin: 0 0 2px;
+    font-size: 13px;
+}
+
+.integrazo_fwcrm_form-alert-message {
+    margin: 0;
+    color: var(--integrazo_fwcrm_form-body-text);
+    overflow-wrap: break-word;
+}
+
+.integrazo_fwcrm_form-alert-close {
+    background: none;
+    border: none;
+    padding: 2px;
+    margin: -2px -2px 0 0;
+    cursor: pointer;
+    color: var(--integrazo_fwcrm_form-muted-text);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.integrazo_fwcrm_form-alert-close:hover {
+    color: var(--integrazo_fwcrm_form-ink);
+}
+
+@keyframes integrazo_fwcrm_form-alert-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .integrazo_fwcrm_form-alerts-stack {
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        width: auto;
+        max-width: none;
+    }
+}
+
+/* ── Shared confirm dialog (replaces window.confirm()) ── */
+.integrazo_fwcrm_form-confirm-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100001; /* above the Test run popup, which asks for this confirmation */
+    background: rgba(22, 20, 45, 0.45);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.integrazo_fwcrm_form-confirm-overlay.show {
+    display: flex;
+}
+
+.integrazo_fwcrm_form-confirm-box {
+    width: 100%;
+    max-width: 440px;
+    background: var(--integrazo_fwcrm_form-card-bg, #fff);
+    border-radius: var(--integrazo_fwcrm_form-radius-lg, 20px);
+    box-shadow: 0 30px 80px -20px rgba(20, 20, 60, .45);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.integrazo_fwcrm_form-confirm-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--integrazo_fwcrm_form-radius-md, 14px);
+    background: var(--integrazo_fwcrm_form-error-bg, #fdecec);
+    color: var(--integrazo_fwcrm_form-error, #e0393e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.integrazo_fwcrm_form-confirm-icon-neutral {
+    background: var(--integrazo_fwcrm_form-lavender-100, #ebe5ff);
+    color: var(--integrazo_fwcrm_form-primary-grad-end, #6a4cf0);
+}
+
+.integrazo_fwcrm_form-confirm-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--integrazo_fwcrm_form-ink, #1b1d2a);
+    margin: 0;
+}
+
+.integrazo_fwcrm_form-confirm-input {
+    width: 100%;
+    height: 42px;
+}
+
+.integrazo_fwcrm_form-confirm-body {
+    font-size: 14px;
+    color: var(--integrazo_fwcrm_form-body-text, #4a4f66);
+    line-height: 1.55;
+    margin: 0;
+    /* Several existing confirm messages use a blank line to separate a
+       warning paragraph; preserve that instead of collapsing it. */
+    white-space: pre-line;
+}
+
+.integrazo_fwcrm_form-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.integrazo_fwcrm_form-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: var(--integrazo_fwcrm_form-radius-md, 14px);
+    background: var(--integrazo_fwcrm_form-error, #e0393e);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.integrazo_fwcrm_form-btn-danger:hover {
+    background: var(--integrazo_fwcrm_form-error-dark, #d23339);
+    color: #fff;
+}
+
+.integrazo_fwcrm_form-confirm-actions .integrazo_fwcrm_form-btn-secondary {
+    height: 42px;
+    border-radius: var(--integrazo_fwcrm_form-radius-md, 14px);
+}
+
+/* Confirm dialog while its action runs (busyLabel): both buttons disabled, spinner on the
+   confirm button, blocked cursor. */
+.integrazo_fwcrm_form-confirm-actions button:disabled {
+    cursor: not-allowed;
+}
+
+.integrazo_fwcrm_form-confirm-actions .integrazo_fwcrm_form-btn-secondary:disabled {
+    opacity: .55;
+}
+
+.integrazo_fwcrm_form-confirm-actions .integrazo_fwcrm_form-loading,
+.integrazo_fwcrm_form-confirm-actions .integrazo_fwcrm_form-loading:disabled {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: .85;
+    cursor: not-allowed;
+}
+
+.integrazo_fwcrm_form-confirm-actions .integrazo_fwcrm_form-loading::before {
+    content: "";
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .45);
+    border-top-color: #fff;
+    animation: integrazo_fwcrm_form-confirm-spin .7s linear infinite;
+}
+
+@keyframes integrazo_fwcrm_form-confirm-spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* License banner: pinned between the header and the scrolling body (not a WP admin notice). */
+.integrazo_fwcrm_form-license-banner {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 12px 24px 0;
+    padding: 12px 16px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--lb-border);
+    border-radius: 12px;
+    background: var(--lb-bg);
+    color: var(--integrazo_fwcrm_form-body-text);
+    font-family: var(--integrazo_fwcrm_form-font);
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: 0 1px 2px rgba(20, 22, 40, .04);
+}
+/* Accent stripe drawn inside the rounded box. A 4px border-left next to a 12px radius and a 1px
+   border of another colour bent into a crescent at both left corners. */
+.integrazo_fwcrm_form-license-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: var(--lb-accent);
+}
+.integrazo_fwcrm_form-license-banner--warning  { --lb-accent: #f59e0b; --lb-bg: #fffaf0; --lb-border: #fbe3b0; --lb-ink: #92590a; }
+.integrazo_fwcrm_form-license-banner--critical { --lb-accent: var(--integrazo_fwcrm_form-error); --lb-bg: #fff5f5; --lb-border: #f7cfd0; --lb-ink: #b3262b; }
+.integrazo_fwcrm_form-license-banner--expired  { --lb-accent: var(--integrazo_fwcrm_form-error); --lb-bg: #fff5f5; --lb-border: #f7cfd0; --lb-ink: #b3262b; }
+.integrazo_fwcrm_form-license-banner-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--lb-accent);
+    box-shadow: 0 0 0 1px var(--lb-border);
+}
+.integrazo_fwcrm_form-license-banner-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.integrazo_fwcrm_form-license-banner-title { color: var(--lb-ink); font-size: 13.5px; font-weight: 700; }
+.integrazo_fwcrm_form-license-banner-btn {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: var(--lb-accent);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.integrazo_fwcrm_form-license-banner-btn:hover,
+.integrazo_fwcrm_form-license-banner-btn:focus { color: #fff; filter: brightness(.92); }
+@media (max-width: 640px) {
+    .integrazo_fwcrm_form-license-banner { flex-wrap: wrap; margin: 10px 12px 0; }
+    .integrazo_fwcrm_form-license-banner-btn { margin-left: 48px; }
+}
+
+/* Dismissible banner: close button, and `hidden` must win over the flex display. */
+.integrazo_fwcrm_form-license-banner[hidden] { display: none; }
+.integrazo_fwcrm_form-license-banner-msg a { color: var(--lb-ink); font-weight: 600; text-decoration: underline; }
+.integrazo_fwcrm_form-license-banner-msg a:hover,
+.integrazo_fwcrm_form-license-banner-msg a:focus { color: var(--lb-ink); text-decoration: none; }
+/* Notice banners (licence, reconnect needed) belong on the main pages only: none show while the
+   Add / Edit wizard (Steps 1-3) is open. The wizard has its own message next to the Zoho connection. */
+.integrazo_fwcrm_form-app:has(#integrazo_fwcrm_form-setup-popupOverlay.show) .integrazo_fwcrm_form-license-banner,
+.integrazo_fwcrm_form-app:has(#integrazo_fwcrm_form-setup-popupOverlay[data-mode="edit"]) .integrazo_fwcrm_form-license-banner { display: none; }
+/* The same banners stay hidden while the Edit screen is open, from the very first paint of a direct load: the server renders
+   its overlay with the marker below (the .show class above is only added by the wizard script). Only this plugin's own
+   notices are hidden here; WordPress and other plugins' notices are never touched. */
+.integrazo_fwcrm_form-banner-dismiss {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--lb-ink);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.integrazo_fwcrm_form-banner-dismiss:hover,
+.integrazo_fwcrm_form-banner-dismiss:focus-visible { background: rgba(0, 0, 0, .06); }

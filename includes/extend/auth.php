@@ -9,214 +9,289 @@ if (!class_exists('WP_List_Table')) {
 }
 
 // Check if the class already exists to avoid redeclaration.
-if (!class_exists('integrazo_fwcrm_form_Accounts')) {
+if (!class_exists('integrazo_fwcrm_form_Accounts_Extend')) {
 
-    class integrazo_fwcrm_form_Accounts extends WP_List_Table
+    class integrazo_fwcrm_form_Accounts_Extend extends WP_List_Table
     {
-
         public function __construct()
         {
-            global $blog_id;
-
-            // Initialize parent class with the required arguments
             parent::__construct([
-                'singular' => __('Account', 'crm-integration-freshworks-any-form'),
-                'plural'   => __('Accounts', 'crm-integration-freshworks-any-form'),
+                'singular' => __('Connection', 'crm-integration-freshworks-any-form'),
+                'plural'   => __('Connections', 'crm-integration-freshworks-any-form'),
                 'ajax'     => false,
             ]);
         }
 
         public function get_columns()
         {
-            $columns = [
-                'sno'           => __('S.No', 'crm-integration-freshworks-any-form'),
-                'account_name'  => __('Account', 'crm-integration-freshworks-any-form'),
-                'instance_url'  => __('Instance URL', 'crm-integration-freshworks-any-form'),
-                'added_time'    => __('Added Time', 'crm-integration-freshworks-any-form'),
-                'action'        => __('Action', 'crm-integration-freshworks-any-form'),
-            ];
-            return $columns;
-        }
-
-        public function get_sortable_columns()
-        {
             return [
-                'account_name' => ['account_name', true],
+                'sno'           => __('#', 'crm-integration-freshworks-any-form'),
+                'account_name'  => __('Connection', 'crm-integration-freshworks-any-form'),
+                'service_name'  => __('Service', 'crm-integration-freshworks-any-form'),
+                'domain'        => __('Domain', 'crm-integration-freshworks-any-form'),
+                'status'        => __('Status', 'crm-integration-freshworks-any-form'),
+                'used_by'       => __('Used by', 'crm-integration-freshworks-any-form'),
+                'modified_time' => __('Modified', 'crm-integration-freshworks-any-form'),
+                'action'        => __('Actions', 'crm-integration-freshworks-any-form'),
             ];
         }
 
         public function prepare_items()
         {
-            $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
-            // Security check: Verify the nonce if the form was submitted
-            if (isset($_POST['integrazo_fwcrm_form_account_form_action_nonce'])) {
-                // Sanitize the nonce input
-                $nonce = sanitize_text_field(wp_unslash($_POST['integrazo_fwcrm_form_account_form_action_nonce']));
+            $this->_column_headers = [$this->get_columns(), [], []];
 
-                // Verify the nonce
-                if (!wp_verify_nonce($nonce, 'integrazo_fwcrm_form_account_form_action')) {
-                    wp_die(esc_html__('Security check failed. Please try again.', 'crm-integration-freshworks-any-form'));
-                }
-            }
-            $columns  = $this->get_columns();
-            $hidden   = [];
-            $sortable = $this->get_sortable_columns();
-            $this->_column_headers = [$columns, $hidden, $sortable];
-
-            // Retrieve account data from database
-            $account_items = $integrazo_fwcrm_form_accountDBInstance->get_account_data();
-
-            // Ensure $account_items is an array with data
-            if (!is_array($account_items) || empty($account_items)) {
-                $account_items = [];
-            }
-
-            // Handle sorting
-            $orderby = (!empty($_GET['orderby'])) ? sanitize_text_field(wp_unslash($_GET['orderby'])) : 'account_name'; // Default column
-            $order = (!empty($_GET['order'])) ? sanitize_text_field(wp_unslash($_GET['order'])) : 'asc'; // Default order            
-
-            usort($account_items, function ($a, $b) use ($orderby, $order) {
-                $value1 = isset($a[$orderby]) ? $a[$orderby] : '';
-                $value2 = isset($b[$orderby]) ? $b[$orderby] : '';
-
-                if ($order === 'asc') {
-                    return strcmp($value1, $value2);
-                }
-
-                return strcmp($value2, $value1);
-            });
-
-            // Pagination parameters
-            $per_page = 10;
-            $current_page = $this->get_pagenum();
-            $total_items = count($account_items);
-
-            // Slice account items for the current page
-            $account_items = array_slice($account_items, (($current_page - 1) * $per_page), $per_page);
-            $this->items = $account_items; // Assign paginated data to items
-
-            $this->set_pagination_args([
-                'total_items' => $total_items,
-                'per_page'    => $per_page,
-                'total_pages' => ceil($total_items / $per_page),
-            ]);
+            $account_items = (new integrazo_fwcrm_form_Account_Table())->get_account_data();
+            $this->items   = (is_array($account_items) && !empty($account_items)) ? $account_items : [];
         }
-
-
-        protected function column_sno($item)
-        {
-            $per_page = $this->get_pagination_arg('per_page'); // Number of items per page
-            $current_page = $this->get_pagenum(); // Current page number
-            static $count;
-
-            if (!$count) {
-                $count = ($current_page - 1) * $per_page + 1; // Calculate starting count for each page
-            }
-
-            return $count++; // Increment count for each row
-        }
-
 
         protected function column_account_name($item)
         {
-            return isset($item['account_name']) ? esc_html($item['account_name']) : __('No name', 'crm-integration-freshworks-any-form');
+            $name = isset($item['account_name']) && '' !== $item['account_name'] ? $item['account_name'] : __('No name', 'crm-integration-freshworks-any-form');
+
+            return sprintf(
+                '<span class="integrazo_fwcrm_form-form-cell"><span class="integrazo_fwcrm_form-setup-truncate" title="%1$s">%1$s</span></span>',
+                esc_attr($name)
+            );
         }
 
-        protected function column_instance_url($item)
+        /** The Freshworks product of the connection (a badge; this plugin has one product). */
+        protected function column_service_name($item)
         {
-            return isset( $item['instance_url'] )
-                ? '<a href="' . esc_url( $item['instance_url'] ) . '" target="_blank">' . esc_html( $item['instance_url'] ) . '</a>'
-                : esc_html__( 'N/A', 'crm-integration-freshworks-any-form' );
+            return '<span class="integrazo_fwcrm_form-badge integrazo_fwcrm_form-conn-badge integrazo_fwcrm_form-badge-zoho">' . esc_html__('Freshworks CRM', 'crm-integration-freshworks-any-form') . '</span>';
         }
 
-        protected function column_added_time($item)
+        /** The host of the account address (the full address is the cell's tooltip). */
+        protected function column_domain($item)
         {
-            return isset($item['added_time']) ? esc_html($item['added_time']) : __('Not available', 'crm-integration-freshworks-any-form');
+            $url  = isset($item['instance_url']) ? (string) $item['instance_url'] : '';
+            $host = wp_parse_url($url, PHP_URL_HOST);
+
+            return sprintf(
+                '<span class="integrazo_fwcrm_form-setup-truncate" title="%1$s">%2$s</span>',
+                esc_attr($url),
+                esc_html($host ? $host : $url)
+            );
         }
 
-        protected function column_action($item)
+        /**
+         * "Invalid API key" badge (Freshsales answered 401 for this connection's key), then the "Test connection" button;
+         * its result is shown as a toast after a real check.
+         */
+        protected function column_status($item)
         {
+            $account_id = isset($item['account_id']) ? (int) $item['account_id'] : 0;
+            $badge      = ($account_id && integrazo_fwcrm_form_API::is_key_flagged($account_id))
+                ? '<span class="integrazo_fwcrm_form-reconnect-badge" title="' . esc_attr__('Freshsales no longer accepts the API key of this connection. Edit the connection and enter a valid key.', 'crm-integration-freshworks-any-form') . '">' . esc_html__('Invalid API key', 'crm-integration-freshworks-any-form') . '</span> '
+                : '';
+
+            return $badge . sprintf(
+                '<button type="button" class="integrazo_fwcrm_form-conn-test-btn" data-account-id="%1$d" data-label="%2$s">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+                    <span class="integrazo_fwcrm_form-conn-test-label">%2$s</span>
+                </button>',
+                $account_id,
+                esc_html__('Test connection', 'crm-integration-freshworks-any-form')
+            );
+        }
+
+        /** The number of integrations that send through the connection ($used_by comes from display(): one query for all rows). */
+        protected function column_used_by($item, $used_by = 0)
+        {
+            return esc_html(sprintf(
+                /* translators: %d: number of integrations that use this connection */
+                _n('%d integration', '%d integrations', $used_by, 'crm-integration-freshworks-any-form'),
+                $used_by
+            ));
+        }
+
+        /**
+         * When the connection was last changed (renamed, reconnected...), with the time so it is clear how recent it is.
+         * Falls back to the date it was added.
+         */
+        protected function column_modified_time($item)
+        {
+            $row = (object) $item;
+            $ts  = integrazo_fwcrm_form_row_timestamp($row, 'modified_time');
+            if (!$ts) {
+                $ts = integrazo_fwcrm_form_row_timestamp($row, 'added_time');
+            }
+            if (!$ts) {
+                return esc_html__('Not available', 'crm-integration-freshworks-any-form');
+            }
+
+            return sprintf(
+                '<span class="integrazo_fwcrm_form-modified-cell" title="%1$s"><span class="integrazo_fwcrm_form-modified-date">%2$s</span><span class="integrazo_fwcrm_form-modified-time">%3$s</span></span>',
+                esc_attr(integrazo_fwcrm_form_format_timestamp($ts)),
+                esc_html(wp_date('d M Y', $ts)),
+                esc_html(
+                    sprintf(
+                        /* translators: 1: time of day, 2: how long ago (e.g. "5 mins") */
+                        __('%1$s · %2$s ago', 'crm-integration-freshworks-any-form'),
+                        wp_date(get_option('time_format'), $ts),
+                        integrazo_fwcrm_form_time_ago($ts)
+                    )
+                )
+            );
+        }
+
+        protected function column_action($item, $used_by = 0)
+        {
+            $account_id = isset($item['account_id']) ? (int) $item['account_id'] : 0;
+
+            // The same Edit and Delete addresses and nonces the Accounts tab has always used (Delete is the old address on tab=accounts).
             $edit_url = add_query_arg([
                 'page'      => 'crm-integration-freshworks-any-form',
-                'tab'       => 'accounts',
+                'tab'       => 'settings',
+                'menu'      => 'connections',
                 'ac_action' => 'edit',
-                'ac_id'     => isset($item['account_id']) ? sanitize_text_field($item['account_id']) : '',
-                '_wpnonce'  => wp_create_nonce('integrazo_fwcrm_form_edit_account_nonce') // Add a nonce for security.
+                'ac_id'     => $account_id,
+                '_wpnonce'  => wp_create_nonce('integrazo_fwcrm_form_edit_account_nonce'),
             ], admin_url('admin.php'));
-
-
 
             $delete_url = add_query_arg([
                 'page'      => 'crm-integration-freshworks-any-form',
                 'tab'       => 'accounts',
                 'ac_action' => 'delete',
-                'ac_id'     => $item['account_id'],
-                '_wpnonce'  => wp_create_nonce('integrazo_fwcrm_form_delete_account_' . $item['account_id']) // Add nonce for security
+                'ac_id'     => $account_id,
+                '_wpnonce'  => wp_create_nonce('integrazo_fwcrm_form_delete_account_' . $account_id),
             ], admin_url('admin.php'));
 
+            if ($used_by > 0) {
+                $delete_confirm = sprintf(
+                    /* translators: %d: number of integrations using this connection */
+                    _n(
+                        'This connection is used by %d integration. Removing it will also delete that integration and its logs. This action cannot be undone. Continue?',
+                        'This connection is used by %d integrations. Removing it will also delete those integrations and their logs. This action cannot be undone. Continue?',
+                        $used_by,
+                        'crm-integration-freshworks-any-form'
+                    ),
+                    $used_by
+                );
+            } else {
+                $delete_confirm = __('Deleting this connection will also remove its integrations and error logs. This action cannot be undone.', 'crm-integration-freshworks-any-form');
+            }
+
             return sprintf(
-                '<a href="%s" style="color: #2271b1;">%s</a> | <a href="%s" onclick="return confirm(\'Are you sure you want to delete this account?\\n\\nNote: Deleting this account will also remove any associated integrations and error logs. This action cannot be undone. Do you want to proceed?\');" style="color: #b32d2e;">%s</a>',
+                '<div class="integrazo_fwcrm_form-row-actions">
+                    <a href="%1$s" class="integrazo_fwcrm_form-setup-action-edit" data-account-id="%3$d" data-account-name="%4$s" data-domain="%11$s"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>%2$s</a>
+                    <button type="button" class="integrazo_fwcrm_form-row-menu-btn"
+                        data-account-id="%3$d"
+                        data-account-name="%4$s"
+                        data-domain="%11$s"
+                        data-delete-url="%5$s"
+                        data-delete-confirm="%6$s"
+                        data-edit-url="%1$s"
+                        aria-haspopup="true" aria-expanded="false" aria-label="%7$s">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>
+                    </button>
+                </div>',
                 esc_url($edit_url),
-                __('Edit', 'crm-integration-freshworks-any-form'),
+                esc_html__('Edit', 'crm-integration-freshworks-any-form'),
+                $account_id,
+                esc_attr(isset($item['account_name']) ? $item['account_name'] : ''),
                 esc_url($delete_url),
-                __('Delete', 'crm-integration-freshworks-any-form')
+                esc_attr($delete_confirm),
+                esc_attr__('More options', 'crm-integration-freshworks-any-form'),
+                '',
+                esc_attr__('Enter a new API key for this connection', 'crm-integration-freshworks-any-form'),
+                esc_html__('Edit key', 'crm-integration-freshworks-any-form'),
+                esc_attr(isset($item['instance_url']) ? $item['instance_url'] : '')
             );
         }
 
-        public function delete_account($account_id)
-        {
-            $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
-            $integrazo_fwcrm_form_accountDBInstance->delete_account($account_id);
-        }
-
-        public function edit_account($account_id, $data)
-        {
-            $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
-            $integrazo_fwcrm_form_accountDBInstance->edit_account($account_id, $data);
-        }
-
-        public function extra_tablenav($which)
-        {
-            $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
-            $session = integrazo_fwcrm_form_is_valid_key();
-            $total_account = $integrazo_fwcrm_form_accountDBInstance->get_total_accounts();
-
-            if ($which == "top") {
-?>
-                <div class="alignleft actions" style="margin-bottom: 15px;">
-                    <a href="javascript:void(0);"
-                        onclick="<?php echo ($total_account >= 2 && !$session) ? 'alert(\'Upgrade to the premium version to add more accounts. The free version supports up to 2 accounts only.\');' : 'showAccount();'; ?>"
-                        class="button">
-                        <?php esc_html_e('Add Account', 'crm-integration-freshworks-any-form'); ?>
-                    </a>
-                </div>
-            <?php
-            }
-        }
-
-
-
         public function no_items()
         {
-            esc_html_e('No accounts found.', 'crm-integration-freshworks-any-form');
+            esc_html_e('No connections yet.', 'crm-integration-freshworks-any-form');
         }
 
-        protected function display_tablenav($which)
+        /** The table card with paging (a site usually has a handful of connections; the footer pages them on the screen). */
+        public function display()
         {
+            $items = $this->items;
+
+            // "Used by" for every row from one read of the integrations.
+            $usage_counts = [];
+            foreach ((array) (new integrazo_fwcrm_form_FieldMapping())->get_all_mappings() as $mapping) {
+                $mapped_account = (int) $mapping->account_id;
+                $usage_counts[$mapped_account] = (isset($usage_counts[$mapped_account]) ? $usage_counts[$mapped_account] : 0) + 1;
+            }
             ?>
-            <div class="tablenav <?php echo esc_attr($which); ?>">
-                <?php if ($which == 'top') : ?>
-                    <div class="alignleft actions">
-                        <?php $this->extra_tablenav($which); ?>
+            <?php // Without the router (or when the AJAX request fails) Rename is sent as a plain form post; the card carries what that needs. ?>
+            <div class="integrazo_fwcrm_form-setup-table-card" id="integrazo_fwcrm_form-connections-card"
+                data-fb-url="<?php echo esc_url(admin_url('admin-post.php')); ?>"
+                data-fb-rename="<?php echo esc_attr(integrazo_fwcrm_form_fallback_nonce('connection_rename')); ?>">
+                <div class="integrazo_fwcrm_form-setup-table-scroll">
+                <table class="integrazo_fwcrm_form-setup-table-list">
+                    <thead>
+                        <tr>
+                            <?php foreach ($this->get_columns() as $key => $label) : ?>
+                                <th class="<?php echo 'sno' === $key ? 'integrazo_fwcrm_form-col-sno' : ('action' === $key ? 'integrazo_fwcrm_form-col-actions' : ''); ?>"><?php echo esc_html($label); ?></th>
+                            <?php endforeach; ?>
+                        </tr>
+                    </thead>
+                    <tbody id="integrazo_fwcrm_form-connections-table-body">
+                        <?php if (empty($items)) : ?>
+                            <tr class="integrazo_fwcrm_form-setup-no-items">
+                                <td colspan="8"><?php $this->no_items(); ?></td>
+                            </tr>
+                        <?php else : $sno = 1; foreach ($items as $item) :
+                            $used_by = isset($usage_counts[(int) (isset($item['account_id']) ? $item['account_id'] : 0)]) ? $usage_counts[(int) $item['account_id']] : 0;
+                            ?>
+                            <tr>
+                                <td class="integrazo_fwcrm_form-col-sno"><?php echo esc_html($sno++); ?></td>
+                                <td><?php echo $this->column_account_name($item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the column_*() methods escape their own output. ?></td>
+                                <td><?php echo $this->column_service_name($item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the column_*() methods escape their own output. ?></td>
+                                <td><?php echo $this->column_domain($item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the column_*() methods escape their own output. ?></td>
+                                <td><?php echo $this->column_status($item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the column_*() methods escape their own output. ?></td>
+                                <td><?php echo $this->column_used_by($item, $used_by); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the column_*() methods escape their own output. ?></td>
+                                <td><?php echo $this->column_modified_time($item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the column_*() methods escape their own output. ?></td>
+                                <td class="integrazo_fwcrm_form-col-actions"><?php echo $this->column_action($item, $used_by); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the column_*() methods escape their own output. ?></td>
+                            </tr>
+                        <?php endforeach; endif; ?>
+                    </tbody>
+                </table>
+                </div>
+
+                <?php if (!empty($items)) : ?>
+                    <div class="integrazo_fwcrm_form-setup-footer">
+                        <div class="integrazo_fwcrm_form-setup-footer-left">
+                            <span id="integrazo_fwcrm_form-connections-showing-text"></span>
+                        </div>
+                        <div class="integrazo_fwcrm_form-setup-footer-right">
+                            <?php
+                            integrazo_fwcrm_form_render_filter_dropdown('integrazo_fwcrm_form-connections-per-page', [
+                                '10'  => __('10 / page', 'crm-integration-freshworks-any-form'),
+                                '20'  => __('20 / page', 'crm-integration-freshworks-any-form'),
+                                '50'  => __('50 / page', 'crm-integration-freshworks-any-form'),
+                                '100' => __('100 / page', 'crm-integration-freshworks-any-form'),
+                            ], '10', 'up');
+                            ?>
+                            <div class="integrazo_fwcrm_form-setup-pager" id="integrazo_fwcrm_form-connections-pager">
+                                <button type="button" class="integrazo_fwcrm_form-pager-btn" id="integrazo_fwcrm_form-connections-prev" aria-label="<?php esc_attr_e('Previous page', 'crm-integration-freshworks-any-form'); ?>">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                                </button>
+                                <span id="integrazo_fwcrm_form-connections-pages" class="integrazo_fwcrm_form-pager-pages"></span>
+                                <button type="button" class="integrazo_fwcrm_form-pager-btn" id="integrazo_fwcrm_form-connections-next" aria-label="<?php esc_attr_e('Next page', 'crm-integration-freshworks-any-form'); ?>">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 <?php endif; ?>
-                <div class="alignleft actions bulkactions">
-                    <?php $this->bulk_actions($which); ?>
-                </div>
-                <?php $this->pagination($which); ?>
-                <br class="clear" />
             </div>
-<?php
+
+            <div class="integrazo_fwcrm_form-row-menu-panel" id="integrazo_fwcrm_form-connections-row-menu" hidden>
+                <button type="button" class="integrazo_fwcrm_form-row-menu-item" data-row-action="rename">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                    <?php esc_html_e('Rename', 'crm-integration-freshworks-any-form'); ?>
+                </button>
+                <div class="integrazo_fwcrm_form-row-menu-divider"></div>
+                <button type="button" class="integrazo_fwcrm_form-row-menu-item integrazo_fwcrm_form-row-menu-item-danger" data-row-action="delete">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <?php esc_html_e('Remove connection', 'crm-integration-freshworks-any-form'); ?>
+                </button>
+            </div>
+            <?php
         }
     }
 }

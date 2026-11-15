@@ -10,6 +10,18 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
 
     class integrazo_fwcrm_form_ErrorLog
     {
+        /** Status of a record that was sent to Freshsales. */
+        const STATUS_SUCCESS = 'SUCCESS';
+
+        /** Status of an entry that was kept out by a filter (nothing was sent). */
+        const STATUS_FILTERED = 'FILTER_NOT_MATCHED';
+
+        /** Status of a Test run from the wizard (a real record was sent from sample values; it is not a form submission). */
+        const STATUS_TEST = 'TEST_RUN';
+
+        /** The time columns as true UTC timestamps too (see includes/function/datetime.php). */
+        const TIME_COLUMNS = 'UNIX_TIMESTAMP(created_at) AS created_at_ts, UNIX_TIMESTAMP(updated_at) AS updated_at_ts';
+
         private $wpdb;
         private $table_name;
 
@@ -129,7 +141,8 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
             $crm_data_json = is_array($crm_data) ? wp_json_encode($crm_data) : $crm_data;
             $api_response_json = is_array($api_response) ? wp_json_encode($api_response) : $api_response;
 
-            // Insert the new error log entry
+            // Insert the new error log entry. DB errors must never be printed: in an AJAX reply they would break the JSON.
+            $previous_show_errors = $this->wpdb->hide_errors();
             $result = $this->wpdb->insert(
                 $this->table_name,
                 [
@@ -152,10 +165,16 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
                 ]
             );
 
+            if ($previous_show_errors) {
+                $this->wpdb->show_errors();
+            }
             if ($result === false) {
                 return false;
             }
-            integrazo_fwcrm_form_send_error_log_details_email_by_log_id($this->wpdb->insert_id);
+            // A successful, filtered-out or test entry is only logged, never emailed about.
+            if ($error_type != self::STATUS_SUCCESS && $error_type != self::STATUS_FILTERED && $error_type != self::STATUS_TEST) {
+                integrazo_fwcrm_form_send_error_log_details_email_by_log_id($this->wpdb->insert_id);
+            }
             return $this->wpdb->insert_id;
         }
 
@@ -212,8 +231,9 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
             // Sanitize the table name to ensure it’s safe.
             $table_name = esc_sql($this->table_name);
 
+            $time_columns = self::TIME_COLUMNS; // a fixed constant, not user input
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            $result = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table_name} WHERE id = %d", intval($id)), OBJECT);
+            $result = $wpdb->get_row($wpdb->prepare("SELECT *, {$time_columns} FROM {$table_name} WHERE id = %d", intval($id)), OBJECT);
 
             // Decode the JSON fields if available
             if ($result) {
@@ -299,6 +319,188 @@ if (!class_exists('integrazo_fwcrm_form_ErrorLog')) {
             }
 
             return $results;
+        }
+
+        /** Page sizes the Logs table accepts (20 is what the current table shows). */
+        const PER_PAGE_OPTIONS = [10, 20, 25, 50, 100];
+        const DEFAULT_PER_PAGE = 20;
+
+        /**
+         * One page of logs, filtered and sorted in SQL (nothing else is loaded). The integration name comes from the
+         * same query (JOIN), and only the columns the table shows are read - the saved form / Freshsales data of a log is
+         * fetched on demand (get_error_log()) when a row is opened or resynced.
+         *
+         * @param array $args page, per_page, integration (id), message (exact error type), status (all|success|failed|skipped),
+         *                    time (today|yesterday|last_7_days|last_30_days), sort (newest|oldest|most_retries),
+         *                    search (text found in the integration name or the message / error code).
+         *                    Every value is validated here; anything unknown is ignored.
+         * @return array{items:array,total:int,page:int,per_page:int,pages:int}
+         */
+        public function get_error_logs_page($args = [])
+        {
+            $per_page    = (isset($args['per_page']) && in_array((int) $args['per_page'], self::PER_PAGE_OPTIONS, true)) ? (int) $args['per_page'] : self::DEFAULT_PER_PAGE;
+            $page        = max(1, (int) (isset($args['page']) ? $args['page'] : 1));
+            $message     = (string) (isset($args['message']) ? $args['message'] : '');
+            $integration = (int) (isset($args['integration']) ? $args['integration'] : 0);
+            $status      = (string) (isset($args['status']) ? $args['status'] : 'all');
+            $time        = (string) (isset($args['time']) ? $args['time'] : '');
+            $sort        = (string) (isset($args['sort']) ? $args['sort'] : 'newest');
+            $search      = trim((string) (isset($args['search']) ? $args['search'] : ''));
+
+            list($mapping, $where, $params) = $this->build_log_filters($message, $integration, $status, $time, $search, true);
+
+            // Only these fixed clauses ever reach the ORDER BY.
+            $orders = [
+                'newest'       => 'l.updated_at DESC, l.id DESC',
+                'oldest'       => 'l.updated_at ASC, l.id ASC',
+                'most_retries' => 'l.retry_count DESC, l.updated_at DESC, l.id DESC',
+            ];
+            $order_by = isset($orders[$sort]) ? $orders[$sort] : $orders['newest'];
+
+            $from = esc_sql($this->table_name) . " l LEFT JOIN {$mapping} m ON m.integration_id = l.integration_id WHERE " . implode(' AND ', $where); // only fixed clauses with %s / %d placeholders
+
+            // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter -- $from is the escaped table names plus fixed clauses with %s/%d placeholders (build_log_filters); every user value goes through $params; ORDER BY from a fixed whitelist; LIMIT/OFFSET via %d
+            $count_sql = "SELECT COUNT(*) FROM {$from}";
+            $total     = (int) $this->wpdb->get_var($params ? $this->wpdb->prepare($count_sql, $params) : $count_sql);
+            $pages     = max(1, (int) ceil($total / $per_page));
+            $page      = min($page, $pages);
+            $offset    = ($page - 1) * $per_page;
+
+            $sql   = "SELECT l.id, l.integration_id, l.error_type, l.api_response, l.crm_record_id, l.retry_count, l.created_at, l.updated_at, " . self::TIME_COLUMNS_L . ", m.integration_name FROM {$from} ORDER BY {$order_by} LIMIT %d OFFSET %d";
+            $items = $this->wpdb->get_results($this->wpdb->prepare($sql, array_merge($params, [$per_page, $offset])), OBJECT);
+            // phpcs:enable
+
+            $items = is_array($items) ? $items : [];
+            foreach ($items as $item) {
+                $item->api_response = json_decode((string) $item->api_response, true);
+            }
+
+            return ['items' => $items, 'total' => $total, 'page' => $page, 'per_page' => $per_page, 'pages' => $pages];
+        }
+
+        /** The time columns of the aliased log table (l) as true UTC timestamps (see includes/function/datetime.php). */
+        const TIME_COLUMNS_L = 'UNIX_TIMESTAMP(l.created_at) AS created_at_ts, UNIX_TIMESTAMP(l.updated_at) AS updated_at_ts';
+
+        /**
+         * The WHERE clauses of the logs list (message, integration, status, time, search), as prepared placeholders + values.
+         * One place for the list and the status counts, so they can never disagree. $with_status false leaves the status
+         * out (the pills count every status).
+         *
+         * @return array{0:string,1:array,2:array} Mapping table name, clauses, values.
+         */
+        private function build_log_filters($message, $integration, $status, $time, $search, $with_status)
+        {
+            $mapping = esc_sql($this->wpdb->get_blog_prefix() . 'integrazo_fwcrm_form_field_mapping');
+            $where   = ['1=1'];
+            $params  = [];
+
+            if ('' !== $message && 'all' !== $message) {
+                $where[]  = 'l.error_type = %s';
+                $params[] = $message;
+            }
+            if ($integration > 0) {
+                $where[]  = 'l.integration_id = %d';
+                $params[] = $integration;
+            }
+            if (!$with_status) {
+                // The status pills count every status: no status clause.
+            } elseif ('success' === $status) {
+                $where[]  = 'l.error_type = %s';
+                $params[] = self::STATUS_SUCCESS;
+            } elseif ('failed' === $status) {
+                $where[]  = 'l.error_type NOT IN (%s, %s, %s)';
+                $params[] = self::STATUS_SUCCESS;
+                $params[] = self::STATUS_FILTERED;
+                $params[] = self::STATUS_TEST;
+            } elseif ('skipped' === $status) {
+                $where[]  = 'l.error_type = %s';
+                $params[] = self::STATUS_FILTERED;
+            } elseif ('test' === $status) {
+                $where[]  = 'l.error_type = %s';
+                $params[] = self::STATUS_TEST;
+            }
+
+            if ('' !== $search) {
+                $like     = '%' . $this->wpdb->esc_like($search) . '%';
+                $where[]  = '(m.integration_name LIKE %s OR l.error_type LIKE %s)';
+                $params[] = $like;
+                $params[] = $like;
+            }
+
+            // The same four time filters (and the same SQL) the table has always used.
+            $today = current_time('Y-m-d');
+            switch ($time) {
+                case 'today':
+                    $where[]  = 'DATE(l.created_at) = %s';
+                    $params[] = $today;
+                    break;
+                case 'yesterday':
+                    $where[]  = 'DATE(l.created_at) = DATE_SUB(%s, INTERVAL 1 DAY)';
+                    $params[] = $today;
+                    break;
+                case 'last_7_days':
+                    $where[]  = 'l.created_at >= DATE_SUB(%s, INTERVAL 7 DAY)';
+                    $params[] = $today;
+                    break;
+                case 'last_30_days':
+                    $where[]  = 'l.created_at >= DATE_SUB(%s, INTERVAL 30 DAY)';
+                    $params[] = $today;
+                    break;
+            }
+
+            return [$mapping, $where, $params];
+        }
+
+        /**
+         * Number of logs per status for the Status pills, filtered exactly like the list (integration, message, time, search;
+         * the status itself is not applied). Without $args: every log.
+         *
+         * @param array $args Same keys as get_error_logs_page().
+         * @return array{all:int,success:int,failed:int,skipped:int,test:int}
+         */
+        public function count_by_status($args = [])
+        {
+            $message     = (string) (isset($args['message']) ? $args['message'] : '');
+            $integration = (int) (isset($args['integration']) ? $args['integration'] : 0);
+            $time        = (string) (isset($args['time']) ? $args['time'] : '');
+            $search      = trim((string) (isset($args['search']) ? $args['search'] : ''));
+
+            list($mapping, $where, $params) = $this->build_log_filters($message, $integration, 'all', $time, $search, false);
+            $from = esc_sql($this->table_name) . " l LEFT JOIN {$mapping} m ON m.integration_id = l.integration_id WHERE " . implode(' AND ', $where); // only fixed clauses with %s / %d placeholders
+
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- extra placeholders live inside $from; their values are in $params
+            $row     =$this->wpdb->get_row($this->wpdb->prepare("SELECT COUNT(*) AS total, COALESCE(SUM(l.error_type = %s), 0) AS ok, COALESCE(SUM(l.error_type = %s), 0) AS skipped, COALESCE(SUM(l.error_type = %s), 0) AS test FROM {$from}", array_merge([self::STATUS_SUCCESS, self::STATUS_FILTERED, self::STATUS_TEST], $params)), ARRAY_A);
+            $all     = (int) (isset($row['total']) ? $row['total'] : 0);
+            $ok      = (int) (isset($row['ok']) ? $row['ok'] : 0);
+            $skipped = (int) (isset($row['skipped']) ? $row['skipped'] : 0);
+            $test    = (int) (isset($row['test']) ? $row['test'] : 0);
+            return ['all' => $all, 'success' => $ok, 'failed' => $all - $ok - $skipped - $test, 'skipped' => $skipped, 'test' => $test];
+        }
+
+        /**
+         * A cheap fingerprint of the logs table (no row data is read). It changes whenever a log is added, deleted
+         * (also when an integration is deleted) or updated (resync / retry), so a view can tell whether it is still current.
+         *
+         * @return string
+         */
+        public function get_signature()
+        {
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $row = $this->wpdb->get_row("SELECT COUNT(*) AS total, COALESCE(MAX(id), 0) AS max_id, COALESCE(MAX(updated_at), '') AS max_updated, COALESCE(SUM(retry_count), 0) AS retries FROM {$this->table_name}", ARRAY_A);
+            return md5(implode('|', is_array($row) ? $row : []));
+        }
+
+        /**
+         * The integrations that have logs, with their names, in one query (for the integration filter).
+         *
+         * @return array<int,object> Objects with integration_id and integration_name.
+         */
+        public function get_integrations_with_logs()
+        {
+            $mapping = esc_sql($this->wpdb->get_blog_prefix() . 'integrazo_fwcrm_form_field_mapping');
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $rows = $this->wpdb->get_results("SELECT DISTINCT l.integration_id, m.integration_name FROM {$this->table_name} l INNER JOIN {$mapping} m ON m.integration_id = l.integration_id ORDER BY m.integration_name ASC", OBJECT);
+            return is_array($rows) ? $rows : [];
         }
 
         public function get_unique_error_types()

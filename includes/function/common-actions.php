@@ -17,7 +17,7 @@ function integrazo_fwcrm_form_process_request_handler()
             'integrazo_fwcrm_form_request_key_action'
         )
     ) {
-        set_transient('integrazo_fwcrm_form_license_fail', "Session expired. Please refresh the page and try again.", 300);
+        set_transient('integrazo_fwcrm_form_license_fail', __('Session expired. Please refresh the page and try again.', 'crm-integration-freshworks-any-form'), 300);
         wp_safe_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
         exit;
     }
@@ -26,7 +26,7 @@ function integrazo_fwcrm_form_process_request_handler()
         ? sanitize_text_field(wp_unslash($_POST['integrazo_fwcrm_form_request_key']))
         : '';
     if (empty($request_key)) {
-        set_transient('integrazo_fwcrm_form_license_fail', "Key not found. Please enter a valid key to proceed.", 300);
+        set_transient('integrazo_fwcrm_form_license_fail', __('Key not found. Please enter a valid key to proceed.', 'crm-integration-freshworks-any-form'), 300);
         wp_safe_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
         exit;
     }
@@ -39,7 +39,7 @@ function integrazo_fwcrm_form_process_request_handler()
         // Deactivate Key Button clicked
         integrazo_fwcrm_form_revoke_request_key($request_key);
     } else {
-        set_transient('integrazo_fwcrm_form_license_fail', "Invalid action. Please try again.", 300);
+        set_transient('integrazo_fwcrm_form_license_fail', __('Invalid action. Please try again.', 'crm-integration-freshworks-any-form'), 300);
         wp_safe_redirect(admin_url('admin.php?page=crm-integration-freshworks-any-form&tab=settings&menu=license'));
         exit;
     }

@@ -1,0 +1,2211 @@
+# Copyright (C) 2026 Integrazo
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Integration for Freshsales CRM 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/crm-integration-freshworks-any-form\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-23 04:14+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: crm-integration-freshworks-any-form\n"
+
+#: includes/extend/auth.php:28 includes/extend/error-log.php:35 includes/extend/error-log.php:407 includes/extend/setup.php:332
+msgid "#"
+msgstr ""
+
+#. translators: 1: number done, 2: number selected
+#: src/product/fw-setup-action.php:548
+msgid "%1$d of %2$d integrations updated. Please try again for the rest."
+msgstr ""
+
+#. translators: 1: number activated, 2: number left paused, 3: number selected
+#: src/product/fw-setup-action.php:538
+msgid "%1$d of %3$d integrations activated. %2$d use Pro features and cannot be enabled while your license is expired or deactivated."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:838 src/product/fw-settings-action.php:48
+msgid "%1$s has too many addresses (maximum %2$d)."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:816 assets/js/integrazo_fwcrm_form-settings.js:872 src/product/fw-settings-action.php:29
+msgid "%1$s is too long (maximum %2$d characters)."
+msgstr ""
+
+#. translators: 1: time of day, 2: how long ago (e.g. "5 mins")
+#: includes/extend/auth.php:129
+msgid "%1$s · %2$s ago"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:829 src/product/fw-settings-action.php:41
+msgid "%1$s: \"%2$s\" is not a valid email address. Use a comma to separate multiple emails."
+msgstr ""
+
+#. translators: %s: name of the integration that is copied
+#: assets/js/integrazo_fwcrm_form-setup.js:229 src/product/fw-setup-action.php:608
+msgid "%s (Copy)"
+msgstr ""
+
+#. translators: %s: human-readable time difference, e.g. "2 days"
+#: includes/extend/setup.php:128
+msgid "%s ago"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:825 src/product/fw-settings-action.php:37
+msgid "%s has an empty entry. Separate email addresses with a single comma, with no extra commas."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:869
+msgid "%s is required."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:812 src/product/fw-settings-action.php:25
+msgid "%s is required. Enter at least one email address."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-logs.js:296 assets/js/integrazo_fwcrm_form-setup.js:704
+msgid "%s selected"
+msgstr ""
+
+#: includes/admin/settings-tab.php:197
+msgid "(Expired)"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:42
+msgid "+ Add Connection"
+msgstr ""
+
+#: includes/admin/setup-tab.php:35
+msgid "+ Add Integration"
+msgstr ""
+
+#: includes/extend/auth.php:272 includes/extend/error-log.php:469 includes/extend/setup.php:380
+msgid "10 / page"
+msgstr ""
+
+#: includes/extend/auth.php:275 includes/extend/error-log.php:472 includes/extend/setup.php:383
+msgid "100 / page"
+msgstr ""
+
+#: includes/extend/auth.php:273 includes/extend/error-log.php:470 includes/extend/setup.php:381
+msgid "20 / page"
+msgstr ""
+
+#: includes/extend/auth.php:274 includes/extend/error-log.php:471 includes/extend/setup.php:382
+msgid "50 / page"
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:18
+msgid "A log of every form entry sent to Freshsales, with the result of each."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:779 assets/js/integrazo_fwcrm_form-testrun.js:410 assets/js/integrazo_fwcrm_form-wizard.js:387 assets/js/setup-fm.js:549 assets/js/setup-fm.js:759
+msgid "A network error occurred. Please check your connection or try again later."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:152
+msgid "A premium field this integration already uses. It is kept as it is; to change it you need the premium version."
+msgstr ""
+
+#: includes/admin/accounts-tab.php:138 includes/admin/setup-connection-modal.php:61
+msgid "A unique name to identify this connection."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:81
+msgid "A unique name to identify this integration."
+msgstr ""
+
+#: includes/admin/accounts-tab.php:159 includes/admin/setup-connection-modal.php:82
+msgid "API key"
+msgstr ""
+
+#: src/db/fw-account.php:174
+msgid "API key not found for the given account ID."
+msgstr ""
+
+#. translators: %s: sequence number of the new connection
+#: includes/admin/accounts-tab.php:102 includes/admin/accounts-tab.php:142 includes/admin/setup-connection-modal.php:33
+msgid "Account #%s"
+msgstr ""
+
+#: src/product/fw-account-action.php:147
+msgid "Account added successfully."
+msgstr ""
+
+#: src/product/fw-account-action.php:143
+msgid "Account added successfully. Next, go to the Setup tab and start your integration."
+msgstr ""
+
+#: src/product/fw-account-action.php:219
+msgid "Account deleted successfully."
+msgstr ""
+
+#: src/product/fw-setup-action.php:197
+msgid "Account details are not found."
+msgstr ""
+
+#: includes/admin/accounts-tab.php:148 includes/admin/setup-connection-modal.php:71
+msgid "Account domain"
+msgstr ""
+
+#: src/product/fw-account-action.php:132
+msgid "Account updated successfully."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:30 includes/function/ui-helpers.php:86
+msgid "Accounts"
+msgstr ""
+
+#: includes/extend/auth.php:35 includes/extend/error-log.php:41 includes/extend/error-log.php:413 includes/extend/setup.php:33 includes/extend/setup.php:338
+msgid "Actions"
+msgstr ""
+
+#: includes/extend/setup.php:307
+msgid "Activate"
+msgstr ""
+
+#: src/product/fw-settings-action.php:210
+msgid "Activate the plugin again from the Plugins page."
+msgstr ""
+
+#: includes/admin/settings-tab.php:232 includes/extend/setup.php:165 includes/extend/setup.php:274
+msgid "Active"
+msgstr ""
+
+#: includes/admin/setup-tab.php:49
+msgid "Add Integration"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:417
+msgid "Add a real record?"
+msgstr ""
+
+#: assets/js/setup-fm.js:285 assets/js/setup-fm.js:293
+msgid "Add a row below"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:238
+msgid "Add another attachment field"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:242
+msgid "Add another file field"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:122 includes/admin/setup-connection-modal.php:48 includes/admin/setup-wizard.php:170
+msgid "Add connection"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:293
+msgid "Add if record is not existing, or update if it already exists"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:73
+msgid "Add integration"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-select-skin.js:298
+msgid "Add new"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:118
+msgid "Add new connection"
+msgstr ""
+
+#: includes/admin/premium-tab.php:51
+msgid "Add new record only"
+msgstr ""
+
+#: includes/admin/premium-tab.php:57 src/db/fw-field-mapping.php:528
+msgid "Add or update (upsert)"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:130
+msgid "Add or update action"
+msgstr ""
+
+#: includes/admin/premium-tab.php:76
+msgid "Add tags to the record."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:419
+msgid "Add test record"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:225 includes/admin/setup-wizard.php:233
+msgid "Additional details"
+msgstr ""
+
+#: includes/admin/premium-tab.php:64
+msgid "Advanced Freshsales fields (phone, job title, city, country, owner, lifecycle stage and more) that are only available in the premium version."
+msgstr ""
+
+#: includes/extend/error-log.php:338 includes/extend/setup.php:269
+msgid "All"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:314
+msgid "All error logs deleted successfully!"
+msgstr ""
+
+#: includes/admin/premium-tab.php:154
+msgid "All features"
+msgstr ""
+
+#: src/product/fw-account-action.php:108
+msgid "All fields are required. Please fill in all the details."
+msgstr ""
+
+#: src/product/fw-settings-action.php:204
+msgid "All form integrations with Freshsales will stop working."
+msgstr ""
+
+#: includes/extend/setup.php:286
+msgid "All form plugins"
+msgstr ""
+
+#: includes/extend/error-log.php:358
+msgid "All integrations"
+msgstr ""
+
+#: includes/extend/error-log.php:352
+msgid "All messages"
+msgstr ""
+
+#: includes/admin/premium-tab.php:29 includes/admin/premium-tab.php:30
+msgid "All plugins"
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:26
+msgid "All successfully added records are deleted from the logs. Failed entries stay. This action cannot be undone."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:311
+msgid "All successfully added records deleted successfully!"
+msgstr ""
+
+#: includes/extend/error-log.php:365
+msgid "All time"
+msgstr ""
+
+#: assets/js/setup-fm.js:405
+msgid "Allowed values"
+msgstr ""
+
+#: assets/js/setup-fm.js:408
+msgid "Allowed values: click to copy."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:173
+msgid "Already mapped"
+msgstr ""
+
+#: includes/admin/premium-tab.php:200
+msgid "Already purchased?"
+msgstr ""
+
+#: includes/admin/settings-tab.php:274
+msgid "Already purchased? Paste your license key below to turn on the premium features."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:289
+msgid "Always add as a new record, ignoring existing records"
+msgstr ""
+
+#: includes/admin/premium-tab.php:52
+msgid "Always add the submission as a new record."
+msgstr ""
+
+#: assets/js/error-log.js:128
+msgid "An error occurred while fetching error log details."
+msgstr ""
+
+#: src/product/fw-account-action.php:50
+msgid "An unexpected issue occurred during authentication. Please try again."
+msgstr ""
+
+#: includes/extend/error-log.php:229
+msgid "Are you sure you want to delete this error log?"
+msgstr ""
+
+#: includes/extend/setup.php:205
+msgid "Are you sure you want to delete this integration?"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-logs.js:180
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/admin/premium-tab.php:82
+msgid "Attach files uploaded in the form to the Freshsales record."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:482 includes/admin/setup-wizard.php:253
+msgid "Attachment"
+msgstr ""
+
+#: src/product/fw-account-action.php:158
+msgid "Authentication failed. Please verify your credentials and try again."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:266 includes/admin/setup-wizard.php:302
+msgid "Back"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:39
+msgid "Back to Setup"
+msgstr ""
+
+#: includes/admin/admin.php:457
+msgid "Book a walkthrough with our team"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:174 includes/admin/admin.php:521 includes/admin/setup-connection-modal.php:93
+msgid "Cancel"
+msgstr ""
+
+#: src/product/fw-settings-action.php:213
+msgid "Check that your integrations are switched on again."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:367 assets/js/integrazo_fwcrm_form-wizard-conn.js:151
+msgid "Checking…"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:183
+msgid "Choose a connection first"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:280
+msgid "Choose an action for CRM records"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:283
+msgid "Choose how to process form submissions in Freshsales, such as creating new records or updating existing ones."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:180
+msgid "Choose the module in Freshsales to store the submitted data: Contacts or Accounts."
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:36
+msgid "Clear All Logs"
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:29
+msgid "Clear Success Logs"
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:34
+msgid "Clear all"
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:33
+msgid "Clear all logs?"
+msgstr ""
+
+#: includes/extend/error-log.php:396 includes/extend/setup.php:317
+msgid "Clear selection"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:155 assets/js/integrazo_fwcrm_form-testrun.js:249 includes/admin/accounts-tab.php:123 includes/admin/errorlog-tab.php:79 includes/admin/setup-connection-modal.php:49
+msgid "Close"
+msgstr ""
+
+#: assets/js/error-log.js:99
+msgid "Code"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-confirm.js:53 includes/admin/admin.php:522
+msgid "Confirm"
+msgstr ""
+
+#: includes/admin/setup-tab.php:59
+msgid "Connect Freshsales with your API key"
+msgstr ""
+
+#: includes/admin/setup-tab.php:32
+msgid "Connect a form to Freshsales. Every new submission is sent to the Freshsales module you choose (Contacts or Accounts)."
+msgstr ""
+
+#. translators: %s: connection name
+#: src/product/fw-setup-action.php:98
+msgid "Connected to Freshsales (%s)."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:381
+msgid "Connected to Freshsales."
+msgstr ""
+
+#: includes/extend/auth.php:19 includes/extend/auth.php:29
+msgid "Connection"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:619 includes/admin/accounts-tab.php:137 includes/admin/setup-connection-modal.php:60
+msgid "Connection name"
+msgstr ""
+
+#: src/product/fw-account-action.php:262
+msgid "Connection renamed successfully."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:775
+msgid "Connection test failed. Check the address and API key of the connection and try again."
+msgstr ""
+
+#: includes/admin/settings-tab.php:47 includes/extend/auth.php:20
+msgid "Connections"
+msgstr ""
+
+#: includes/admin/premium-tab.php:28
+msgid "Contact Form 7, WPForms, Gravity Forms, Formidable and Elementor."
+msgstr ""
+
+#: includes/admin/admin.php:436
+msgid "Contact support"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:29 includes/function/ui-helpers.php:85
+msgid "Contacts"
+msgstr ""
+
+#: includes/admin/premium-tab.php:33
+msgid "Contacts & Accounts"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:199 includes/admin/setup-wizard.php:269
+msgid "Continue"
+msgstr ""
+
+#: assets/js/setup-fm.js:425
+msgid "Copied to the clipboard."
+msgstr ""
+
+#: includes/admin/admin.php:420 includes/admin/settings-tab.php:243
+msgid "Copy"
+msgstr ""
+
+#: src/product/fw-setup-action.php:623
+msgid "Copy created as paused — edit it and switch it on when ready."
+msgstr ""
+
+#: includes/admin/admin.php:419
+msgid "Copy email address"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:383
+msgid "Could not connect to Freshsales."
+msgstr ""
+
+#: assets/js/error-log.js:86
+msgid "Created At"
+msgstr ""
+
+#: includes/admin/premium-tab.php:170 includes/admin/premium-tab.php:176
+msgid "Current plan"
+msgstr ""
+
+#: assets/js/setup-fm.js:233
+msgid "Custom Fields"
+msgstr ""
+
+#: assets/js/setup-fm.js:202
+msgid "Custom Value"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:103
+msgid "Custom value"
+msgstr ""
+
+#: includes/admin/premium-tab.php:45
+msgid "Custom values"
+msgstr ""
+
+#: includes/admin/settings-tab.php:263
+msgid "Deactivate Key"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:943
+msgid "Deactivating…"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:855 src/product/fw-settings-action.php:104
+msgid "Deactivation email: \"Send to\""
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-logs.js:182 assets/js/integrazo_fwcrm_form-setup.js:257 assets/js/integrazo_fwcrm_form-setup.js:781 includes/extend/error-log.php:230 includes/extend/error-log.php:240 includes/extend/error-log.php:394
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/settings-tab.php:104
+msgid "Delete all plugin data on uninstall"
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:27
+msgid "Delete all success logs?"
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:28
+msgid "Delete success logs"
+msgstr ""
+
+#: includes/extend/error-log.php:393
+msgid "Delete the selected error logs? This action cannot be undone."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:779
+msgid "Delete the selected integrations?"
+msgstr ""
+
+#: includes/extend/setup.php:314
+msgid "Delete the selected integrations? Their logs are deleted too. This action cannot be undone."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:255
+msgid "Delete this integration?"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-logs.js:180
+msgid "Delete this log?"
+msgstr ""
+
+#: includes/extend/auth.php:171
+msgid "Deleting this connection will also remove its integrations and error logs. This action cannot be undone."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-logs.js:183 assets/js/integrazo_fwcrm_form-setup.js:258 assets/js/integrazo_fwcrm_form-setup.js:782
+msgid "Deleting…"
+msgstr ""
+
+#: includes/admin/premium-tab.php:157
+msgid "Differences only"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-alerts.js:95
+msgid "Dismiss"
+msgstr ""
+
+#: includes/extend/auth.php:31
+msgid "Domain"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:223 includes/extend/setup.php:406
+msgid "Duplicate"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:221
+msgid "Duplicate integration"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:224
+msgid "Duplicating…"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:39
+msgid "Each connection is one Freshsales account (its address and API key). Integrations in Setup add contacts or accounts through a connection."
+msgstr ""
+
+#: includes/admin/setup-tab.php:65
+msgid "Easy mapping"
+msgstr ""
+
+#: includes/extend/auth.php:198 includes/extend/setup.php:223
+msgid "Edit"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-conn.js:45 includes/admin/accounts-tab.php:122 includes/admin/setup-wizard.php:152
+msgid "Edit connection"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:73
+msgid "Edit integration"
+msgstr ""
+
+#: includes/extend/auth.php:206 includes/extend/auth.php:303
+msgid "Edit key"
+msgstr ""
+
+#: includes/admin/settings-tab.php:152
+msgid "Email me if this plugin is deactivated"
+msgstr ""
+
+#: includes/admin/settings-tab.php:124
+msgid "Email me when a submission fails"
+msgstr ""
+
+#: includes/admin/settings-tab.php:139
+msgid "Email subject"
+msgstr ""
+
+#: includes/admin/admin.php:413
+msgid "Email support"
+msgstr ""
+
+#: includes/extend/auth.php:205
+msgid "Enter a new API key for this connection"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:615
+msgid "Enter a new name for this connection. Its address and API key are not changed."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:197
+msgid "Enter a new name for this integration."
+msgstr ""
+
+#: assets/js/setup-fm.js:373
+msgid "Enter custom value"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:84
+msgid "Enter integration name"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:203
+msgid "Enter value"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:165 includes/admin/accounts-tab.php:166 includes/admin/setup-connection-modal.php:87
+msgid "Enter your API key"
+msgstr ""
+
+#: src/product/fw-account-action.php:119
+msgid "Enter your Freshsales account address, for example https://yourcompany.myfreshworks.com."
+msgstr ""
+
+#: includes/admin/accounts-tab.php:142
+msgid "Enter your connection name"
+msgstr ""
+
+#: includes/admin/premium-tab.php:201
+msgid "Enter your license key"
+msgstr ""
+
+#: includes/extend/error-log.php:344
+msgid "Entries kept out by the integration filter conditions: not sent to Freshsales, nothing went wrong."
+msgstr ""
+
+#: includes/extend/error-log.php:25
+msgid "Error Log"
+msgstr ""
+
+#: includes/extend/error-log.php:26
+msgid "Error Logs"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:143 src/product/fw-errorlog-action.php:508
+msgid "Error log not found."
+msgstr ""
+
+#: src/product/fw-settings-action.php:205
+msgid "Even if visitors submit forms, no records will be added in Freshsales."
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:32
+msgid "Every log entry is deleted, and failed records can no longer be resynced. This action cannot be undone."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-alerts.js:22 includes/extend/error-log.php:340 includes/extend/error-log.php:433 includes/extend/error-log.php:435
+msgid "Failed"
+msgstr ""
+
+#: src/db/fw-field-mapping.php:112 src/db/fw-field-mapping.php:703
+msgid "Failed to create mapping."
+msgstr ""
+
+#: src/db/fw-account.php:189
+msgid "Failed to delete account."
+msgstr ""
+
+#: src/db/fw-account.php:203
+msgid "Failed to delete all accounts."
+msgstr ""
+
+#: src/product/fw-account-action.php:195 src/product/fw-account-action.php:234
+msgid "Failed to delete the account. Please try again."
+msgstr ""
+
+#: src/product/fw-setup-action.php:438
+msgid "Failed to delete the integration."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:264
+msgid "Failed to delete the log."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:323
+msgid "Failed to delete the logs."
+msgstr ""
+
+#: src/db/fw-account.php:53 src/db/fw-error-log.php:118 src/db/fw-field-mapping.php:71
+msgid "Failed to drop table."
+msgstr ""
+
+#: src/product/fw-setup-action.php:616
+msgid "Failed to duplicate integration."
+msgstr ""
+
+#: assets/js/error-log.js:55
+msgid "Failed to fetch error log details: %s"
+msgstr ""
+
+#: src/db/fw-account.php:82
+msgid "Failed to insert account."
+msgstr ""
+
+#: src/product/fw-setup-action.php:577
+msgid "Failed to rename integration."
+msgstr ""
+
+#: src/product/fw-account-action.php:259
+msgid "Failed to rename the connection."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:397
+msgid "Failed to resync all selected logs. Please check the detailed log for more information."
+msgstr ""
+
+#: src/db/fw-account.php:115
+msgid "Failed to update account."
+msgstr ""
+
+#: src/product/fw-setup-action.php:472
+msgid "Failed to update integration status"
+msgstr ""
+
+#: src/db/fw-field-mapping.php:165
+msgid "Failed to update mapping."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:854
+msgid "Failed-submission email: \"Email subject\""
+msgstr ""
+
+#: src/product/fw-settings-action.php:92
+msgid "Failed-submission email: \"Email subject\" is required."
+msgstr ""
+
+#: src/product/fw-settings-action.php:96
+msgid "Failed-submission email: \"Email subject\" is too long (maximum %d characters)."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:853 src/product/fw-settings-action.php:85
+msgid "Failed-submission email: \"Send to\""
+msgstr ""
+
+#: includes/admin/premium-tab.php:166
+msgid "Feature"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:57 includes/admin/setup-wizard.php:209
+msgid "Field mapping"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:153
+msgid "Field mapping details not found."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:415
+msgid "Fields refreshed from Freshsales."
+msgstr ""
+
+#: includes/admin/premium-tab.php:81
+msgid "File attachments"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:256
+msgid "Files uploaded in the form are attached to the record. Use + to add another file upload field. Each field can be picked only once. The form must keep its uploads in the WordPress uploads folder."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:195 includes/admin/setup-wizard.php:268
+msgid "Fill in all field mapping to continue"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:179 includes/admin/setup-wizard.php:197
+msgid "Fill in all fields to continue"
+msgstr ""
+
+#: src/product/fw-setup-action.php:117
+msgid "Fill in the field mapping first."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:201
+msgid "Filled in automatically"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:91
+msgid "Fills ${%1$s} in: %2$s"
+msgstr ""
+
+#: includes/extend/error-log.php:335 includes/extend/setup.php:267
+msgid "Filter by status"
+msgstr ""
+
+#: includes/extend/setup.php:29 includes/extend/setup.php:334
+msgid "Form"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:49
+msgid "Form & module"
+msgstr ""
+
+#: assets/js/error-log.js:93
+msgid "Form Data"
+msgstr ""
+
+#: assets/js/setup-fm.js:207
+msgid "Form Fields"
+msgstr ""
+
+#: includes/extend/setup.php:19
+msgid "Form Integration"
+msgstr ""
+
+#: includes/extend/setup.php:20
+msgid "Form Integrations"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:214
+msgid "Form field"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:110
+msgid "Form field: %s"
+msgstr ""
+
+#: includes/admin/premium-tab.php:21
+msgid "Form integrations"
+msgstr ""
+
+#: includes/extend/setup.php:293
+msgid "Form name A–Z"
+msgstr ""
+
+#: includes/extend/setup.php:294
+msgid "Form name Z–A"
+msgstr ""
+
+#: src/forms/form-name.php:68
+msgid "Formidable Forms not found"
+msgstr ""
+
+#: includes/admin/premium-tab.php:168
+msgid "Free"
+msgstr ""
+
+#: includes/admin/premium-tab.php:196
+msgid "Free already matches Premium on every feature."
+msgstr ""
+
+#: includes/admin/premium-tab.php:151
+msgid "Free vs Premium"
+msgstr ""
+
+#: includes/admin/admin.php:111 includes/admin/admin.php:483 includes/extend/setup.php:113 includes/extend/setup.php:115
+msgid "Freshsales"
+msgstr ""
+
+#: includes/admin/admin.php:110
+msgid "Freshsales CRM Integration"
+msgstr ""
+
+#: src/product/fw-crm.php:183
+msgid "Freshsales account not found. Check the account URL."
+msgstr ""
+
+#: includes/admin/premium-tab.php:16
+msgid "Freshsales accounts (address and API key) you can connect."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:111
+msgid "Freshsales connection"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:38 includes/admin/premium-tab.php:15
+msgid "Freshsales connections"
+msgstr ""
+
+#: includes/admin/settings-tab.php:62
+msgid "Freshsales connections, email alerts and your license."
+msgstr ""
+
+#: includes/admin/premium-tab.php:69
+msgid "Freshsales custom fields"
+msgstr ""
+
+#: src/product/fw-setup-action.php:241
+msgid "Freshsales did not accept the test record. See the full response below."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:215
+msgid "Freshsales field"
+msgstr ""
+
+#: includes/admin/settings-tab.php:140
+msgid "Freshsales integration: a form entry failed"
+msgstr ""
+
+#: includes/extend/auth.php:84
+msgid "Freshsales no longer accepts the API key of this connection. Edit the connection and enter a valid key."
+msgstr ""
+
+#: src/product/fw-crm.php:186 src/product/fw-setup-action.php:215
+msgid "Freshsales rate limit reached. Please try again in a few minutes."
+msgstr ""
+
+#: includes/admin/setup-existing.php:35
+msgid "Freshsales rejected the API key of this connection. Enter a valid key in Settings → Connections."
+msgstr ""
+
+#: src/product/fw-crm.php:180 src/product/fw-setup-action.php:212
+msgid "Freshsales rejected the API key. Check that the key is correct and belongs to this account."
+msgstr ""
+
+#: includes/extend/auth.php:60
+msgid "Freshworks CRM"
+msgstr ""
+
+#: assets/js/error-log.js:83 includes/admin/settings-tab.php:49
+msgid "General"
+msgstr ""
+
+#: assets/js/setup-fm.js:232
+msgid "General Fields"
+msgstr ""
+
+#: includes/admin/settings-tab.php:153
+msgid "Get an email whenever this plugin is deactivated, by you or by anyone else with admin access. This way you will know right away if form entries stop reaching Freshsales."
+msgstr ""
+
+#: includes/admin/admin.php:373
+msgid "Go Premium"
+msgstr ""
+
+#: src/forms/form-name.php:44
+msgid "Gravity Forms not found"
+msgstr ""
+
+#: src/product/fw-settings-action.php:193
+msgid "Hello,"
+msgstr ""
+
+#: includes/admin/admin.php:398 includes/admin/admin.php:405
+msgid "Help"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:237
+msgid "Hide full response"
+msgstr ""
+
+#: includes/admin/premium-tab.php:22
+msgid "How many forms you can send to Freshsales contacts and accounts."
+msgstr ""
+
+#: assets/js/setup-fm.js:129
+msgid "If the problem continues, click Edit connection above and check the API key."
+msgstr ""
+
+#: src/product/fw-settings-action.php:215
+msgid "If this deactivation was not expected, please review who has access to your WordPress admin and your plugins."
+msgstr ""
+
+#: src/product/fw-settings-action.php:206
+msgid "If you are using the licensed (premium) version, the license will not be used until the plugin is activated again."
+msgstr ""
+
+#: includes/admin/accounts-tab.php:160 includes/admin/setup-connection-modal.php:83
+msgid "In Freshsales open your profile → Settings → API Settings and copy the API key."
+msgstr ""
+
+#: includes/admin/settings-tab.php:232
+msgid "Inactive"
+msgstr ""
+
+#: includes/admin/premium-tab.php:113
+msgid "Included"
+msgstr ""
+
+#: includes/function/common-actions.php:9 includes/function/session-notice.php:221 includes/function/view-endpoint.php:285 includes/function/view-endpoint.php:426 includes/function/view-endpoint.php:484 includes/function/view-endpoint.php:538
+msgid "Insufficient permissions."
+msgstr ""
+
+#: includes/extend/error-log.php:37 includes/extend/error-log.php:409 includes/extend/setup.php:28 includes/extend/setup.php:333
+msgid "Integration"
+msgstr ""
+
+#. translators: %d: sequence number of the new integration
+#: includes/admin/setup-new.php:10 includes/admin/setup-tab.php:100
+msgid "Integration #%d"
+msgstr ""
+
+#: assets/js/error-log.js:84
+msgid "Integration Name"
+msgstr ""
+
+#: src/product/fw-setup-action.php:424
+msgid "Integration deleted successfully."
+msgstr ""
+
+#: src/product/fw-settings-action.php:198
+msgid "Integration for Freshsales CRM"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:201 assets/js/integrazo_fwcrm_form-setup.js:232 includes/admin/setup-wizard.php:78
+msgid "Integration name"
+msgstr ""
+
+#: includes/extend/setup.php:291
+msgid "Integration name A–Z"
+msgstr ""
+
+#: includes/extend/setup.php:292
+msgid "Integration name Z–A"
+msgstr ""
+
+#: src/db/fw-field-mapping.php:685 src/product/fw-setup-action.php:602
+msgid "Integration not found."
+msgstr ""
+
+#: src/product/fw-setup-action.php:580
+msgid "Integration renamed successfully."
+msgstr ""
+
+#: src/product/fw-setup-action.php:173
+msgid "Integration saved successfully."
+msgstr ""
+
+#: src/product/fw-setup-action.php:308 src/product/fw-setup-action.php:475
+msgid "Integration status updated successfully"
+msgstr ""
+
+#: src/product/fw-setup-action.php:176
+msgid "Integration updated successfully."
+msgstr ""
+
+#: includes/admin/admin.php:385
+msgid "Integrazo"
+msgstr ""
+
+#: includes/extend/auth.php:84
+msgid "Invalid API key"
+msgstr ""
+
+#: src/product/fw-setup-action.php:190
+msgid "Invalid action key"
+msgstr ""
+
+#: src/product/fw-setup-action.php:496
+msgid "Invalid bulk request."
+msgstr ""
+
+#: src/product/fw-account-action.php:225
+msgid "Invalid connection."
+msgstr ""
+
+#: src/product/fw-setup-action.php:313 src/product/fw-setup-action.php:459
+msgid "Invalid integration ID"
+msgstr ""
+
+#: src/product/fw-setup-action.php:430
+msgid "Invalid integration."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:259 src/product/fw-errorlog-action.php:497
+msgid "Invalid log ID."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:490
+msgid "Invalid security token."
+msgstr ""
+
+#. translators: %s: expiry date
+#: includes/function/session-notice.php:87
+msgid "It expired on %s. Premium features are switched off and integrations that use them are paused. Renew to bring them back."
+msgstr ""
+
+#: includes/extend/error-log.php:369
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/extend/error-log.php:368
+msgid "Last 7 days"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-router.js:905
+msgid "Leave"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:165 includes/admin/accounts-tab.php:167 includes/admin/setup-connection-modal.php:87
+msgid "Leave empty to keep the saved key"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-router.js:896
+msgid "Leave this page?"
+msgstr ""
+
+#: includes/admin/settings-tab.php:50
+msgid "License"
+msgstr ""
+
+#: includes/admin/settings-tab.php:224 includes/admin/settings-tab.php:272
+msgid "License Key"
+msgstr ""
+
+#: includes/admin/settings-tab.php:251
+msgid "License expiry date"
+msgstr ""
+
+#: includes/admin/settings-tab.php:239
+msgid "License key (hidden)"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:155
+msgid "Load the fields of the chosen module again from Freshsales"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:181
+msgid "Loading the fields from Freshsales…"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-router.js:183 assets/js/integrazo_fwcrm_form-select-skin.js:95
+msgid "Loading…"
+msgstr ""
+
+#: assets/js/error-log.js:67
+msgid "Log Details"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:253
+msgid "Log deleted successfully!"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:192
+msgid "Log resynced successfully."
+msgstr ""
+
+#: includes/admin/admin.php:369 includes/admin/errorlog-tab.php:16
+msgid "Logs"
+msgstr ""
+
+#: includes/admin/premium-tab.php:87
+msgid "Logs & email alerts"
+msgstr ""
+
+#: assets/js/setup-fm.js:278
+msgid "Mandatory field"
+msgstr ""
+
+#: assets/js/setup-fm.js:286
+msgid "Mandatory field, not able to remove"
+msgstr ""
+
+#: includes/admin/premium-tab.php:70
+msgid "Map form fields to the custom fields you created in Freshsales."
+msgstr ""
+
+#: includes/admin/premium-tab.php:40
+msgid "Map the standard Freshsales fields plus page URL, entry time, UTM values and location."
+msgstr ""
+
+#: src/product/fw-setup-action.php:185
+msgid "Mapping saved successfully"
+msgstr ""
+
+#: includes/admin/setup-tab.php:67
+msgid "Match your form fields"
+msgstr ""
+
+#: assets/js/error-log.js:101 includes/extend/error-log.php:38 includes/extend/error-log.php:410
+msgid "Message"
+msgstr ""
+
+#: includes/extend/auth.php:34 includes/extend/setup.php:32 includes/extend/setup.php:337
+msgid "Modified"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:177
+msgid "Module"
+msgstr ""
+
+#: src/product/fw-setup-action.php:82
+msgid "Module fields retrieved successfully"
+msgstr ""
+
+#: includes/extend/auth.php:203 includes/extend/setup.php:229
+msgid "More options"
+msgstr ""
+
+#: includes/extend/error-log.php:375
+msgid "Most retries"
+msgstr ""
+
+#: assets/js/error-log.js:20 includes/extend/error-log.php:125
+msgid "N/A"
+msgstr ""
+
+#: includes/extend/error-log.php:373
+msgid "Newest"
+msgstr ""
+
+#: includes/extend/auth.php:283 includes/extend/error-log.php:503 includes/extend/setup.php:391
+msgid "Next page"
+msgstr ""
+
+#: src/forms/form-name.php:56
+msgid "Ninja Forms not found"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:169
+msgid "No Freshsales account connected yet."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:120
+msgid "No connections yet"
+msgstr ""
+
+#: includes/extend/auth.php:213
+msgid "No connections yet."
+msgstr ""
+
+#: assets/js/error-log.js:33
+msgid "No data"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:159
+msgid "No form fields available."
+msgstr ""
+
+#: includes/extend/setup.php:235
+msgid "No integrations found."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:540
+msgid "No integrations match your filters."
+msgstr ""
+
+#: includes/admin/setup-tab.php:45
+msgid "No integrations yet"
+msgstr ""
+
+#: includes/extend/error-log.php:278 includes/extend/error-log.php:419 includes/extend/error-log.php:462
+msgid "No logs found."
+msgstr ""
+
+#: includes/extend/error-log.php:419
+msgid "No logs match your filters."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:282 src/product/fw-errorlog-action.php:368
+msgid "No logs selected."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:243
+msgid "No more file fields to add"
+msgstr ""
+
+#: includes/extend/auth.php:49
+msgid "No name"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-select-skin.js:211 assets/js/integrazo_fwcrm_form-select-skin.js:230
+msgid "No options available."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-select-skin.js:210
+msgid "No results for “%s”"
+msgstr ""
+
+#: includes/admin/settings-tab.php:278
+msgid "Not activated"
+msgstr ""
+
+#: includes/extend/auth.php:119 includes/extend/error-log.php:175 includes/extend/setup.php:123
+msgid "Not available"
+msgstr ""
+
+#: includes/admin/premium-tab.php:121
+msgid "Not included"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:217
+msgid "Nothing is mapped yet."
+msgstr ""
+
+#: src/product/fw-setup-action.php:239
+msgid "Nothing was mapped."
+msgstr ""
+
+#: includes/admin/settings-tab.php:48
+msgid "Notifications"
+msgstr ""
+
+#: includes/extend/error-log.php:374
+msgid "Oldest"
+msgstr ""
+
+#: src/product/fw-settings-action.php:211
+msgid "Open the <strong>Setup</strong> page in the plugin."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:687
+msgid "Opening…"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:228
+msgid "Optional extras sent with each record: tags and file attachments. Premium feature."
+msgstr ""
+
+#. translators: 1: number of selected logs, 2: number resynced, 3: number that failed
+#: src/product/fw-errorlog-action.php:391
+msgid "Out of %1$d selected logs, %2$d resynced successfully and %3$d failed. Please check the detailed log for more information."
+msgstr ""
+
+#: includes/extend/error-log.php:475
+msgid "Pagination"
+msgstr ""
+
+#: includes/admin/settings-tab.php:287
+msgid "Paste key here"
+msgstr ""
+
+#: includes/admin/setup-tab.php:60
+msgid "Paste your Freshsales account address and API key once. The key is checked right away. Manage connections anytime in Settings."
+msgstr ""
+
+#: includes/extend/setup.php:311
+msgid "Pause"
+msgstr ""
+
+#: includes/extend/setup.php:279
+msgid "Paused"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:243
+msgid "Pick a field first"
+msgstr ""
+
+#: includes/admin/setup-tab.php:68
+msgid "Pick your form and a Freshsales module, then choose which form field goes into which Freshsales field. Just pick from the lists."
+msgstr ""
+
+#: includes/admin/settings-tab.php:255
+msgid "Plan"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:400
+msgid "Please choose a connection first."
+msgstr ""
+
+#: src/product/fw-account-action.php:252 src/product/fw-setup-action.php:570
+msgid "Please enter a valid name."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:328
+msgid "Please fill in at least one test value before running the test."
+msgstr ""
+
+#: includes/function/session-notice.php:249
+msgid "Please re-enter your license key"
+msgstr ""
+
+#: src/product/fw-settings-action.php:189
+msgid "Plugin Deactivated – Action Required"
+msgstr ""
+
+#: includes/admin/premium-tab.php:174
+msgid "Premium"
+msgstr ""
+
+#: assets/js/setup-fm.js:234
+msgid "Premium Fields"
+msgstr ""
+
+#. translators: %s: list of Pro features, e.g. "tags, attachment"
+#: src/db/fw-field-mapping.php:540
+msgid "Premium and custom Freshsales fields, tags, attachments and the \"Add or update\" action are Pro features. Activate your Pro license to use them (%s)."
+msgstr ""
+
+#: includes/admin/premium-tab.php:63
+msgid "Premium fields"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:217
+msgid "Premium fields in use: %s. Remove them in Field mapping, or upgrade to save."
+msgstr ""
+
+#: includes/extend/auth.php:279 includes/extend/error-log.php:477 includes/extend/setup.php:387
+msgid "Previous page"
+msgstr ""
+
+#: includes/admin/settings-tab.php:296
+msgid "Process Key"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:943
+msgid "Processing…"
+msgstr ""
+
+#: src/product/fw-settings-action.php:212
+msgid "Re-activate or confirm that your license key is active."
+msgstr ""
+
+#: includes/extend/setup.php:290
+msgid "Recently modified"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:65 includes/admin/setup-wizard.php:276
+msgid "Record action & save"
+msgstr ""
+
+#: includes/admin/errorlog-tab.php:22
+msgid "Refresh"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:158
+msgid "Refresh fields"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:647 assets/js/integrazo_fwcrm_form-wizard-extra.js:218 assets/js/integrazo_fwcrm_form-wizard-extra.js:314
+msgid "Remove"
+msgstr ""
+
+#: includes/extend/auth.php:308
+msgid "Remove connection"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:643
+msgid "Remove connection \"%s\"?"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:219
+msgid "Remove this attachment field"
+msgstr ""
+
+#: assets/js/setup-fm.js:294
+msgid "Remove this row"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:315
+msgid "Remove this value"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:648
+msgid "Removing…"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:616 assets/js/integrazo_fwcrm_form-setup.js:198 includes/extend/auth.php:295 includes/extend/setup.php:402
+msgid "Rename"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:614
+msgid "Rename connection"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:196
+msgid "Rename integration"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:617 assets/js/integrazo_fwcrm_form-setup.js:199
+msgid "Renaming…"
+msgstr ""
+
+#: includes/function/session-notice.php:72 includes/function/session-notice.php:90 includes/function/session-notice.php:116
+msgid "Renew license"
+msgstr ""
+
+#: includes/function/session-notice.php:81
+msgid "Renew now"
+msgstr ""
+
+#: includes/admin/admin.php:446
+msgid "Report a bug"
+msgstr ""
+
+#: includes/admin/admin.php:456
+msgid "Request a demo"
+msgstr ""
+
+#: includes/admin/admin.php:466
+msgid "Request a feature"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:189 assets/js/setup-fm.js:278
+msgid "Required"
+msgstr ""
+
+#: assets/js/error-log.js:114
+msgid "Response"
+msgstr ""
+
+#: includes/extend/error-log.php:213 includes/extend/error-log.php:220 includes/extend/error-log.php:239 includes/extend/error-log.php:385 includes/extend/error-log.php:390
+msgid "Resync"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:180
+msgid "Resync failed. Please check the detailed log for more information."
+msgstr ""
+
+#: includes/admin/premium-tab.php:93
+msgid "Resync from Logs"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-logs.js:258
+msgid "Resync is a Pro feature"
+msgstr ""
+
+#: includes/extend/error-log.php:39 includes/extend/error-log.php:411
+msgid "Retries"
+msgstr ""
+
+#: assets/js/error-log.js:85
+msgid "Retry Count"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:253 assets/js/integrazo_fwcrm_form-testrun.js:269
+msgid "Run test"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:269
+msgid "Running…"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:203
+msgid "Sample value"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:176 includes/admin/accounts-tab.php:177 includes/admin/accounts-tab.php:178 includes/admin/setup-connection-modal.php:95
+msgid "Save & test"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:307
+msgid "Save Mapping"
+msgstr ""
+
+#: includes/admin/settings-tab.php:172
+msgid "Save Settings"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:901 assets/js/setup-fm.js:566
+msgid "Saving…"
+msgstr ""
+
+#: includes/extend/error-log.php:333
+msgid "Search by integration or message…"
+msgstr ""
+
+#: assets/js/setup-fm.js:68
+msgid "Search connections…"
+msgstr ""
+
+#: assets/js/setup-fm.js:218 assets/js/setup-fm.js:253
+msgid "Search fields…"
+msgstr ""
+
+#: assets/js/setup-fm.js:65
+msgid "Search forms…"
+msgstr ""
+
+#: includes/extend/setup.php:265
+msgid "Search integrations or forms…"
+msgstr ""
+
+#: assets/js/setup-fm.js:71
+msgid "Search modules…"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-select-skin.js:277
+msgid "Search…"
+msgstr ""
+
+#: includes/function/session-notice.php:218 src/product/fw-setup-action.php:294
+msgid "Security check failed"
+msgstr ""
+
+#: includes/function/view-endpoint.php:535 src/product/fw-account-action.php:186 src/product/fw-errorlog-action.php:60 src/product/fw-errorlog-action.php:91 src/product/fw-errorlog-action.php:208 src/product/fw-settings-action.php:141
+msgid "Security check failed."
+msgstr ""
+
+#: includes/function/view-endpoint.php:281 includes/function/view-endpoint.php:422 includes/function/view-endpoint.php:475
+msgid "Security check failed. Please refresh the page and try again."
+msgstr ""
+
+#: includes/extend/error-log.php:89 includes/extend/error-log.php:250
+msgid "Security check failed. Please try again."
+msgstr ""
+
+#: src/product/fw-setup-action.php:20
+msgid "Security check failed: Invalid or expired nonce. Please refresh the page and try again."
+msgstr ""
+
+#: src/product/fw-account-action.php:61
+msgid "Security verification failed. Please try again."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:223
+msgid "See Premium"
+msgstr ""
+
+#: includes/admin/premium-tab.php:88
+msgid "See every entry sent, find failed ones and get an email when a submission fails."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-select-skin.js:316 assets/js/setup-fm.js:199 assets/js/setup-fm.js:228 includes/admin/setup-wizard.php:96 includes/admin/setup-wizard.php:121 includes/admin/setup-wizard.php:184
+msgid "Select"
+msgstr ""
+
+#: assets/js/setup-fm.js:253
+msgid "Select Freshsales field"
+msgstr ""
+
+#: assets/js/setup-fm.js:68 includes/admin/setup-wizard.php:120
+msgid "Select a connection"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:119 includes/admin/setup-wizard.php:259
+msgid "Select a file upload field"
+msgstr ""
+
+#: assets/js/setup-fm.js:65
+msgid "Select a form"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:92
+msgid "Select a form to integrate with Freshsales for data syncing."
+msgstr ""
+
+#: assets/js/setup-fm.js:71
+msgid "Select a module"
+msgstr ""
+
+#: includes/extend/error-log.php:406 includes/extend/setup.php:331
+msgid "Select all"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:89
+msgid "Select form"
+msgstr ""
+
+#: assets/js/setup-fm.js:218
+msgid "Select form field"
+msgstr ""
+
+#: includes/extend/setup.php:359
+msgid "Select row"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:114
+msgid "Select the Freshsales account to push data."
+msgstr ""
+
+#: includes/extend/error-log.php:115
+msgid "Select this log"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:276
+msgid "Selected logs deleted successfully"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:386
+msgid "Selected logs resynced successfully."
+msgstr ""
+
+#: includes/admin/premium-tab.php:46
+msgid "Send a fixed value, optionally with form-field tokens, instead of a single field."
+msgstr ""
+
+#: includes/admin/setup-tab.php:46
+msgid "Send every new form submission to Freshsales as a contact or an account. Set up your first integration in about two minutes."
+msgstr ""
+
+#: includes/admin/premium-tab.php:94
+msgid "Send failed entries to Freshsales again, one by one or in bulk, without re-submitting the form."
+msgstr ""
+
+#: includes/admin/premium-tab.php:34
+msgid "Send submissions to the Contacts or the Accounts module."
+msgstr ""
+
+#: includes/admin/settings-tab.php:134 includes/admin/settings-tab.php:162
+msgid "Send to"
+msgstr ""
+
+#: includes/extend/setup.php:30 includes/extend/setup.php:335
+msgid "Sends to"
+msgstr ""
+
+#: includes/admin/settings-tab.php:136 includes/admin/settings-tab.php:164
+msgid "Separate multiple email addresses with commas."
+msgstr ""
+
+#: includes/extend/auth.php:30
+msgid "Service"
+msgstr ""
+
+#: crm-integration-freshworks-any-form.php:140 includes/admin/admin.php:370 includes/admin/settings-tab.php:60
+msgid "Settings"
+msgstr ""
+
+#: src/product/fw-settings-action.php:149
+msgid "Settings not saved"
+msgstr ""
+
+#: includes/admin/settings-tab.php:23 src/product/fw-settings-action.php:121
+msgid "Settings saved successfully."
+msgstr ""
+
+#: includes/function/session-notice.php:148
+msgid "Settings → Connections"
+msgstr ""
+
+#: includes/function/session-notice.php:260
+msgid "Enter license key"
+msgstr ""
+
+#: includes/admin/admin.php:368 includes/admin/setup-tab.php:30
+msgid "Setup"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:491
+msgid "Showing %1$s–%2$s of %3$s connections"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:544
+msgid "Showing %1$s–%2$s of %3$s integrations"
+msgstr ""
+
+#. translators: 1: first row number, 2: last row number, 3: total number of logs
+#: includes/extend/error-log.php:457
+msgid "Showing %1$s–%2$s of %3$s logs"
+msgstr ""
+
+#: includes/extend/error-log.php:433 includes/extend/error-log.php:435
+msgid "Skipped by filter"
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:296
+msgid "Some of the selected logs could not be deleted. Please try again."
+msgstr ""
+
+#: assets/js/setup-fm.js:714 assets/js/setup-fm.js:764
+msgid "Some required fields are missing. Please fill in the fields highlighted in red and try saving again."
+msgstr ""
+
+#: includes/admin/premium-tab.php:39
+msgid "Standard & system fields"
+msgstr ""
+
+#: includes/admin/accounts-tab.php:28
+msgid "Start by clicking <b>Add Connection</b>. After connecting your Freshsales account, continue to the Setup tab to create integrations."
+msgstr ""
+
+#: assets/js/error-log.js:98 includes/extend/auth.php:32 includes/extend/error-log.php:36 includes/extend/error-log.php:408 includes/extend/setup.php:31 includes/extend/setup.php:336
+msgid "Status"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:48
+msgid "Step 1"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:56
+msgid "Step 2"
+msgstr ""
+
+#: includes/admin/setup-wizard.php:64
+msgid "Step 3"
+msgstr ""
+
+#: includes/admin/admin.php:437
+msgid "Submit a support request"
+msgstr ""
+
+#: includes/admin/setup-tab.php:76
+msgid "Submit your form once and check the new record in Freshsales. If it looks right, you are live. Anything that fails shows up in Logs."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-alerts.js:21 includes/extend/error-log.php:339 includes/extend/error-log.php:433 includes/extend/error-log.php:435
+msgid "Success"
+msgstr ""
+
+#: includes/admin/admin.php:467
+msgid "Suggest an idea or improvement"
+msgstr ""
+
+#: includes/admin/premium-tab.php:27
+msgid "Supported form plugins"
+msgstr ""
+
+#: assets/js/setup-fm.js:212
+msgid "System Fields"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:107
+msgid "System field: %s"
+msgstr ""
+
+#: includes/admin/admin.php:503 includes/function/view-endpoint.php:296
+msgid "Tab content not found."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:68 assets/js/integrazo_fwcrm_form-wizard-extra.js:486 includes/admin/premium-tab.php:75 includes/admin/setup-wizard.php:241
+msgid "Tags"
+msgstr ""
+
+#: includes/admin/setup-tab.php:57
+msgid "Takes a minute"
+msgstr ""
+
+#: includes/admin/admin.php:447
+msgid "Tell us what went wrong"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:786 includes/admin/setup-wizard.php:147 includes/extend/auth.php:93 includes/extend/auth.php:299
+msgid "Test connection"
+msgstr ""
+
+#: includes/admin/setup-tab.php:75
+msgid "Test it, then go live"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:399 src/product/fw-setup-action.php:147
+msgid "Test record added to Freshsales."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:151 includes/admin/setup-wizard.php:305
+msgid "Test run"
+msgstr ""
+
+#: includes/admin/setup-tab.php:73
+msgid "Test, then live"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:755
+msgid "Testing…"
+msgstr ""
+
+#: includes/admin/premium-tab.php:138
+msgid "Thank you for supporting the plugin. Every Pro feature below is unlocked on this site."
+msgstr ""
+
+#: src/product/fw-settings-action.php:216
+msgid "Thank you."
+msgstr ""
+
+#: includes/extend/setup.php:69
+msgid "The API key of this integration's Freshsales connection was rejected. New form entries are not sent to Freshsales until you enter a valid key in Settings → Connections."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:162
+msgid "The Freshsales fields are loaded from your account when you choose a module. If you added or changed a field in Freshsales and it does not show up here, click Refresh fields."
+msgstr ""
+
+#: includes/admin/setup-existing.php:36 src/product/fw-setup-action.php:220
+msgid "The Freshsales fields could not be loaded. Check the connection and try again."
+msgstr ""
+
+#: src/product/fw-crm.php:163
+msgid "The account URL is not valid. Use the address of your Freshsales account, for example https://yourcompany.myfreshworks.com."
+msgstr ""
+
+#: includes/admin/accounts-tab.php:149 includes/admin/setup-connection-modal.php:72
+msgid "The address of your Freshsales account, for example https://yourcompany.myfreshworks.com"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-settings.js:773
+msgid "The connection works."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:222
+msgid "The copy has the same form, connection, field mapping and filter conditions. Give it a name."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:183
+msgid "The fields could not be loaded yet. Check the connection above."
+msgstr ""
+
+#: includes/admin/premium-tab.php:141
+msgid "The free version has everything to get started. Upgrading unlocks premium and custom Freshsales fields, tags, attachments, the Add or update action and resync."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-setup.js:397 assets/js/integrazo_fwcrm_form-setup.js:411 assets/js/setup-fm.js:795
+msgid "The integration status could not be changed."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:462
+msgid "The logs could not be loaded."
+msgstr ""
+
+#: src/product/fw-account-action.php:255
+msgid "The name is too long (100 characters at most)."
+msgstr ""
+
+#: src/product/fw-setup-action.php:573
+msgid "The name is too long (255 characters at most)."
+msgstr ""
+
+#. translators: 1: plugin name, 2: link to the website
+#: src/product/fw-settings-action.php:197
+msgid "The plugin %1$s has been deactivated on your website %2$s."
+msgstr ""
+
+#: includes/admin/setup-tab.php:111 includes/admin/setup-tab.php:126
+msgid "The requested file does not exist. Please contact the administrator."
+msgstr ""
+
+#: includes/admin/settings-tab.php:141
+msgid "The subject line of the alert email."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:244
+msgid "The tag added to the record. Choose a form field or type a fixed tag."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:403
+msgid "The test failed."
+msgstr ""
+
+#: includes/admin/setup-wizard.php:295
+msgid "This action is part of the premium version."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:118
+msgid "This adds a real record to your Freshsales account (a contact or an account, depending on the module). Freshsales may notify its users or send emails for it. Use test values you control and delete the record afterwards if needed."
+msgstr ""
+
+#: includes/admin/settings-tab.php:106
+msgid "This can't be undone after uninstalling."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:147
+msgid "This entry was already sent to Freshsales."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard.js:153
+msgid "This field is part of the premium version. Remove it or upgrade to save."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:159
+msgid "This form has no file upload fields."
+msgstr ""
+
+#. translators: %s: comma-separated Pro features the integration uses
+#: src/db/fw-field-mapping.php:547
+msgid "This integration uses Pro features (%s), but your license has expired or been deactivated. Activate your license key to enable it."
+msgstr ""
+
+#: includes/admin/settings-tab.php:228
+msgid "This license is not active. Renew it or enter a new key to use premium features."
+msgstr ""
+
+#: includes/function/view-endpoint.php:302
+msgid "This view could not be loaded."
+msgstr ""
+
+#: assets/js/setup-fm.js:605
+msgid "To save, remove the premium features still in use: %s."
+msgstr ""
+
+#: includes/extend/error-log.php:366
+msgid "Today"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:166
+msgid "Type a sample value for each mapped field, then run the test. A real record is added to the Freshsales module \"%s\" and the response is shown below."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:167
+msgid "Type a sample value for each mapped field, then run the test. A real record is added to the selected Freshsales module and the response is shown below."
+msgstr ""
+
+#: src/product/fw-setup-action.php:218
+msgid "Unable to connect to the Freshworks CRM server. Please try again."
+msgstr ""
+
+#: includes/admin/accounts-tab.php:68 includes/admin/setup-tab.php:117 src/product/fw-setup-action.php:262
+msgid "Unauthorized request. Please try again."
+msgstr ""
+
+#: includes/extend/error-log.php:147
+msgid "Unknown"
+msgstr ""
+
+#: src/forms/form-name.php:23 src/forms/form-name.php:32 src/forms/form-name.php:42 src/forms/form-name.php:66 src/forms/form-name.php:94
+msgid "Unknown Form"
+msgstr ""
+
+#: src/forms/form-name.php:244
+msgid "Unknown Form Type"
+msgstr ""
+
+#: includes/function/view-endpoint.php:532
+msgid "Unknown action."
+msgstr ""
+
+#: includes/function/view-endpoint.php:291
+msgid "Unknown view."
+msgstr ""
+
+#: includes/admin/premium-tab.php:17 includes/admin/premium-tab.php:18 includes/admin/premium-tab.php:23 includes/admin/premium-tab.php:24
+msgid "Unlimited"
+msgstr ""
+
+#: includes/admin/premium-tab.php:58
+msgid "Update the record if it already exists (matched by email for contacts, by name for accounts) instead of adding a new one."
+msgstr ""
+
+#: assets/js/error-log.js:87
+msgid "Updated At"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-logs.js:260
+msgid "Upgrade now"
+msgstr ""
+
+#: includes/admin/premium-tab.php:144 includes/admin/settings-tab.php:275
+msgid "Upgrade to Premium"
+msgstr ""
+
+#: includes/admin/premium-tab.php:140
+msgid "Upgrade to Premium for More Power!"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-logs.js:259
+msgid "Upgrade to Pro to resync records to Freshsales, one at a time or in bulk."
+msgstr ""
+
+#: includes/extend/error-log.php:269 src/product/fw-errorlog-action.php:359
+msgid "Upgrade to Pro to use the bulk resync option."
+msgstr ""
+
+#: src/product/fw-errorlog-action.php:137
+msgid "Upgrade to Pro to use the resync option."
+msgstr ""
+
+#: includes/extend/auth.php:33
+msgid "Used by"
+msgstr ""
+
+#. translators: %s: plugin version number
+#: includes/admin/admin.php:473
+msgid "Version %s"
+msgstr ""
+
+#: includes/extend/error-log.php:204
+msgid "View"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-testrun.js:231 assets/js/integrazo_fwcrm_form-testrun.js:237 assets/js/integrazo_fwcrm_form-testrun.js:278
+msgid "View full response"
+msgstr ""
+
+#: includes/extend/setup.php:410
+msgid "View logs"
+msgstr ""
+
+#: includes/extend/setup.php:207
+msgid "Warning: Deleting this integration will also remove its logs. This action is irreversible. Do you want to continue?"
+msgstr ""
+
+#: includes/admin/settings-tab.php:125
+msgid "We will email you if a form entry fails to reach Freshsales. This can happen if the API key of your Freshsales connection was rejected or a required field is missing."
+msgstr ""
+
+#: src/product/fw-settings-action.php:202
+msgid "What this means:"
+msgstr ""
+
+#: src/product/fw-settings-action.php:208
+msgid "What you should do next:"
+msgstr ""
+
+#: includes/extend/error-log.php:40 includes/extend/error-log.php:412
+msgid "When"
+msgstr ""
+
+#: includes/admin/settings-tab.php:105
+msgid "When you delete this plugin, also delete all its data (connections, integrations and logs). Keep this off if you may install it again later, so nothing has to be set up twice."
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-alerts.js:23
+msgid "Working on it"
+msgstr ""
+
+#: includes/extend/error-log.php:367
+msgid "Yesterday"
+msgstr ""
+
+#: includes/admin/premium-tab.php:137
+msgid "You are on Premium"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-router.js:897
+msgid "You have unsaved changes in this integration. If you leave now they will be lost."
+msgstr ""
+
+#: includes/admin/settings-tab.php:227
+msgid "Your Premium license is active. All Premium features are unlocked on this site."
+msgstr ""
+
+#: includes/admin/settings-tab.php:237 includes/admin/settings-tab.php:282
+msgid "Your key"
+msgstr ""
+
+#: includes/function/session-notice.php:75
+msgid "Your license expires very soon"
+msgstr ""
+
+#: includes/function/session-notice.php:84
+msgid "Your license has expired"
+msgstr ""
+
+#: includes/function/session-notice.php:115
+msgid "Your license has expired or is invalid. Pro features have been disabled. Renew or re-activate your license."
+msgstr ""
+
+#: includes/function/session-notice.php:66
+msgid "Your license is expiring soon"
+msgstr ""
+
+#: includes/function/session-notice.php:114
+msgid "Your license is not active"
+msgstr ""
+
+#: includes/admin/admin.php:484
+msgid "by Integrazo"
+msgstr ""
+
+#. translators: %s: name of a custom field
+#: src/db/fw-field-mapping.php:526
+msgid "custom field: %s"
+msgstr ""
+
+#: assets/js/integrazo_fwcrm_form-wizard-extra.js:58
+msgid "field no longer in form"
+msgstr ""
+
+#: includes/admin/admin.php:414
+msgid "support@integrazo.com"
+msgstr ""
+
+#: includes/admin/settings-tab.php:163
+msgid "you@company.com"
+msgstr ""
+
+#: includes/admin/settings-tab.php:135
+msgid "you@company.com, team@company.com"
+msgstr ""
+
+#: includes/function/session-notice.php:144
+msgid "Your Freshsales API key was rejected"
+msgid_plural "Some of your Freshsales API keys were rejected"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: link to Settings → Connections
+#: includes/function/session-notice.php:149
+msgid "Freshsales no longer accepts an API key. New entries are not sent until you enter a valid key. Go to %s and click Edit."
+msgid_plural "Freshsales no longer accepts some of your API keys. New entries are not sent until you enter valid keys. Go to %s and click Edit."
+msgstr[0] ""
+msgstr[1] ""

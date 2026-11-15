@@ -120,6 +120,34 @@ if (!class_exists('integrazo_fwcrm_form_Account_Table')) {
             }
             return $updated; // Return the number of rows updated
         }
+        /**
+         * Changes only the name of a connection (the address and the API key are not read or written).
+         *
+         * @param int    $account_id   Connection id.
+         * @param string $account_name New name (already trimmed).
+         * @return bool True when the connection exists and now has that name.
+         */
+        public function rename_account($account_id, $account_name)
+        {
+            global $wpdb;
+
+            $account_id = intval($account_id);
+            if ($account_id < 1 || !$this->account_exists($account_id)) {
+                return false;
+            }
+
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $result = $wpdb->update(
+                $this->table_name,
+                ['account_name' => sanitize_text_field($account_name)],
+                ['account_id' => $account_id],
+                ['%s'],
+                ['%d']
+            );
+
+            return false !== $result; // 0 rows = the name was already that one
+        }
+
         // Function to get the API key by account ID
         public function get_api_key($account_id)
         {

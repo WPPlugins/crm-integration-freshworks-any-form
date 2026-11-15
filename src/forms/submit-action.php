@@ -9,6 +9,30 @@ if (!defined('ABSPATH')) {
 if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
     class integrazo_fwcrm_form_FormSubmit
     {
+        // Module execution order, same approach as the Zoho CRM plugin: parent objects first. Unknown modules run last (99).
+        private $module_priority = [
+            'sales_accounts' => 1,
+            'contacts' => 2,
+            'deals' => 3,
+        ];
+
+        private function sort_by_module_priority($field_mapping_list)
+        {
+            if (!is_array($field_mapping_list)) {
+                return $field_mapping_list;
+            }
+            usort($field_mapping_list, function ($a, $b) {
+                $priority_a = $this->module_priority[$a->module_name] ?? 99;
+                $priority_b = $this->module_priority[$b->module_name] ?? 99;
+                if ($priority_a !== $priority_b) {
+                    return $priority_a - $priority_b;
+                }
+                // Tie: integration_id ascending, so the order is stable on PHP 7 and 8.
+                return (int) $a->integration_id - (int) $b->integration_id;
+            });
+            return $field_mapping_list;
+        }
+
         public function __construct()
         {
             // Hook for Contact Form 7 submissions
@@ -63,6 +87,196 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
             return $data;
         }
 
+        /**
+         * Licence handling that belongs to every form submission: the independent licence re-check (when due, after the
+         * visitor's response) and, without a valid licence, the pause of integrations that use Pro features.
+         */
+        private function license_sweep($field_mapping_db)
+        {
+            integrazo_fwcrm_form_License_Check::maybe_run('submission');
+            if (!integrazo_fwcrm_form_is_valid_key()) {
+                $field_mapping_db->block_field_mapping();
+            }
+        }
+
+        /**
+         * Local files (inside the uploads directory) for a value mapped to "attachment": a path, a URL under the uploads
+         * URL, a list of them, a JSON array of URLs (Gravity Forms), a newline list (WPForms) or a comma list (Elementor).
+         * Nothing is ever fetched from a URL; anything that is not an existing file in uploads is dropped.
+         *
+         * @param mixed $value Value from the form handler.
+         * @return string[]
+         */
+        private function resolve_upload_paths($value)
+        {
+            $found = [];
+            if (is_array($value)) {
+                foreach ($value as $item) {
+                    $found = array_merge($found, $this->resolve_upload_paths($item));
+                }
+                return array_values(array_unique($found));
+            }
+            if (!is_string($value)) {
+                return [];
+            }
+            $value = trim($value);
+            // A Gravity Forms post image is "url|:|title|:|caption|:|description": the file is the part before the first |:|.
+            if (false !== strpos($value, '|:|')) {
+                $value = trim(explode('|:|', $value, 2)[0]);
+            }
+            if ('' === $value) {
+                return [];
+            }
+            if ('[' === $value[0]) {
+                $json = json_decode($value, true);
+                if (is_array($json)) {
+                    return $this->resolve_upload_paths($json);
+                }
+            }
+            $single = $this->resolve_one_upload($value);
+            if (null !== $single) {
+                return [$single];
+            }
+            foreach (preg_split('/\r\n|\r|\n|\s,\s|,/', $value) as $token) {
+                $path = $this->resolve_one_upload(trim($token));
+                if (null !== $path) {
+                    $found[] = $path;
+                }
+            }
+            return array_values(array_unique($found));
+        }
+
+        /**
+         * Local files of the upload fields of the submission being processed: field key => string[] of real paths inside
+         * the uploads directory. The form values themselves stay as the form plugin gave them (text mappings and the
+         * Logs show what they always showed); only the attachment mapping uses these paths.
+         */
+        private $upload_paths = [];
+
+        /**
+         * Local file paths of a WPForms file-upload field: value_raw[n]['value'] (modern field) or the newline-separated
+         * 'value' (classic field). Only files inside the uploads directory are returned; nothing is fetched from a URL.
+         *
+         * @param array $field One entry of the $fields array given to wpforms_process_complete.
+         * @return string[]
+         */
+        private function wpforms_upload_local_paths($field)
+        {
+            $urls = [];
+            if (!empty($field['value_raw']) && is_array($field['value_raw'])) {
+                foreach ($field['value_raw'] as $file) {
+                    if (is_array($file) && !empty($file['value'])) {
+                        $urls[] = (string) $file['value'];
+                    }
+                }
+            }
+            if (empty($urls) && !empty($field['value']) && is_string($field['value'])) {
+                $urls = preg_split('/\r\n|\r|\n/', $field['value']);
+            }
+            $paths = [];
+            foreach ($urls as $url) {
+                $path = $this->upload_url_to_local_path(trim((string) $url));
+                if (null !== $path) {
+                    $paths[] = $path;
+                }
+            }
+            return $paths;
+        }
+
+        /**
+         * Local paths of an Elementor Pro upload field. Prefers raw_value (the file paths Elementor stores, joined by
+         * " , "); falls back to converting the URLs in value. Only files inside the uploads directory are returned.
+         *
+         * @return string[]
+         */
+        private function elementor_upload_local_paths($field)
+        {
+            $paths = [];
+            $raw   = isset($field['raw_value']) ? $field['raw_value'] : '';
+            $raw   = is_array($raw) ? $raw : explode(',', (string) $raw);
+            foreach ($raw as $path) {
+                $path = integrazo_fwcrm_form_API::existing_upload_file(trim((string) $path));
+                if (null !== $path) {
+                    $paths[] = $path;
+                }
+            }
+            if (!empty($paths)) {
+                return $paths;
+            }
+            $value = isset($field['value']) ? $field['value'] : '';
+            $urls  = is_array($value) ? $value : explode(',', (string) $value);
+            foreach ($urls as $url) {
+                $path = $this->upload_url_to_local_path(trim((string) $url));
+                if (null !== $path) {
+                    $paths[] = $path;
+                }
+            }
+            return $paths;
+        }
+
+        /**
+         * Path of a Formidable Forms file (attachment id). Images keep using their original file; every other file type
+         * (PDF, documents...) uses the attached file.
+         *
+         * @return string|false
+         */
+        private function formidable_file_path($attachment_id)
+        {
+            $attachment_id = (int) $attachment_id;
+            if ($attachment_id <= 0) {
+                return false;
+            }
+            $path = wp_get_original_image_path($attachment_id);
+            if (!$path) {
+                $path = get_attached_file($attachment_id);
+            }
+            return $path ? $path : false;
+        }
+
+        /** One path or URL to the real file in the uploads directory, or null. */
+        private function resolve_one_upload($item)
+        {
+            if ('' === $item) {
+                return null;
+            }
+            $path = integrazo_fwcrm_form_API::existing_upload_file($item);
+            return null !== $path ? $path : $this->upload_url_to_local_path($item);
+        }
+
+        /** Maps a URL under the uploads base URL to the real file in the uploads directory, or null. */
+        private function upload_url_to_local_path($url)
+        {
+            $upload = wp_get_upload_dir();
+            if (!empty($upload['error']) || empty($upload['baseurl']) || empty($upload['basedir'])) {
+                return null;
+            }
+            // Ignore the scheme (http/https) and any query string or fragment.
+            $url      = preg_replace('/[?#].*$/', '', preg_replace('#^https?:#i', '', $url));
+            $base_url = rtrim(preg_replace('#^https?:#i', '', $upload['baseurl']), '/') . '/';
+            if (stripos($url, $base_url) !== 0) {
+                return null;
+            }
+            $relative = rawurldecode(substr($url, strlen($base_url)));
+            if ('' === $relative || strpos($relative, "\0") !== false) {
+                return null;
+            }
+            return integrazo_fwcrm_form_API::existing_upload_file(wp_normalize_path($upload['basedir']) . '/' . $relative);
+        }
+
+        /** The error code of an API reply: top-level "code", else the one inside create_error_response(), else null. */
+        private function error_code_of($response)
+        {
+            if (is_array($response)) {
+                if (isset($response['code']) && is_string($response['code'])) {
+                    return $response['code'];
+                }
+                if (isset($response['data'][0]['code']) && is_string($response['data'][0]['code'])) {
+                    return $response['data'][0]['code'];
+                }
+            }
+            return null;
+        }
+
         private function create_error_response($error_code, $api_response = null)
         {
             return [
@@ -77,15 +291,19 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
         }
 
         // Main processing function for form submissions
-        public function process_form_submission($data, $crm_data, $field_mapping_details)
+        public function process_form_submission($data, $crm_data, $field_mapping_details, $apply_filter = true)
         {
             try {
+                // Filters: a submission that does not match the integration's conditions is not sent (it is logged as skipped).
+                if ($apply_filter && !$this->is_test_run && !$this->passes_filter($data, $field_mapping_details)) {
+                    return ['skipped_by_filter' => true];
+                }
                 // Retrieve account details and access token
                 $integrazo_fwcrm_form_accountDBInstance = new integrazo_fwcrm_form_Account_Table();
                 $account_id = $field_mapping_details->account_id;
                 $account_details = $integrazo_fwcrm_form_accountDBInstance->get_single_account_data($account_id);
                 if ($account_details) {
-                    $instance = new integrazo_fwcrm_form_API($account_details["instance_url"], $account_details["api_key"]);
+                    $instance = new integrazo_fwcrm_form_API($account_details["instance_url"], $account_details["api_key"], $account_id);
 
                     // Perform the CRM action based on record_action setting
                     return $this->handle_crm_action($instance, $crm_data, $field_mapping_details);
@@ -110,10 +328,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 // Get the submission instance
                 $submission = WPCF7_Submission::get_instance();
                 if ($submission) {
-                    $session = integrazo_fwcrm_form_is_valid_key();
-                    if (!$session) {
-                        $integrazo_fwcrm_form_fieldMappingDBInstance->block_field_mapping();
-                    }
+                    $this->license_sweep($integrazo_fwcrm_form_fieldMappingDBInstance);
                     // Fetch field mappings from the database
                     $field_mapping_list = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
 
@@ -131,6 +346,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                     }
                     // Process each field mapping
                     if (!empty($field_mapping_list)) {
+                        $field_mapping_list = $this->sort_by_module_priority($field_mapping_list);
                         foreach ($field_mapping_list as $field_mapping_details) {
                             if ((int)$field_mapping_details->integration_status === 1) {
                                 // Map form data to CRM format
@@ -152,15 +368,13 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
         public function process_wpforms_submission($fields, $entry, $form_data, $entry_id)
         {
             $integrazo_fwcrm_form_fieldMappingDBInstance = new integrazo_fwcrm_form_FieldMapping();
+            $this->upload_paths = [];
 
             try {
                 // Retrieve form ID and mapping
                 $form_id = $form_data['id'] ?? null;
                 $form_group_id = 2; // Adjust as needed
-                $session = integrazo_fwcrm_form_is_valid_key();
-                if (!$session) {
-                    $integrazo_fwcrm_form_fieldMappingDBInstance->block_field_mapping();
-                }
+                $this->license_sweep($integrazo_fwcrm_form_fieldMappingDBInstance);
                 $field_mapping_list = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
 
                 // Prepare form data for CRM
@@ -169,11 +383,18 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                     // Ensure 'id' and 'value' keys exist
                     if (isset($field['id']) && isset($field['value'])) {
                         $form_data_to_map[$field['id']] = $field['value'];
+                        if ((isset($field['type']) ? $field['type'] : '') === 'file-upload') {
+                            $local_paths = $this->wpforms_upload_local_paths($field);
+                            if (!empty($local_paths)) {
+                                $this->upload_paths[$field['id']] = $local_paths;
+                            }
+                        }
                     }
                 }
 
                 // Process each field mapping
                 if (!empty($field_mapping_list)) {
+                    $field_mapping_list = $this->sort_by_module_priority($field_mapping_list);
                     foreach ($field_mapping_list as $field_mapping_details) {
                         if ((int) $field_mapping_details->integration_status === 1) {
                             // Map form data to CRM format
@@ -214,10 +435,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 // Retrieve form ID and mapping
                 $form_id = $form['id'] ?? null;
                 $form_group_id = 3; // Adjust as needed for Gravity Forms
-                $session = integrazo_fwcrm_form_is_valid_key();
-                if (!$session) {
-                    $integrazo_fwcrm_form_fieldMappingDBInstance->block_field_mapping();
-                }
+                $this->license_sweep($integrazo_fwcrm_form_fieldMappingDBInstance);
                 $field_mapping_list = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
 
                 // Check if mappings exist
@@ -254,6 +472,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                     }
 
                     // Process each field mapping
+                    $field_mapping_list = $this->sort_by_module_priority($field_mapping_list);
                     foreach ($field_mapping_list as $field_mapping_details) {
                         if ((int) $field_mapping_details->integration_status === 1) {
                             // Map form data to CRM format
@@ -302,10 +521,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
 
                 // Retrieve form group ID and mapping
                 $form_group_id = 5; // Adjust group ID for Formidable Forms
-                $session = integrazo_fwcrm_form_is_valid_key();
-                if (!$session) {
-                    $integrazo_fwcrm_form_fieldMappingDBInstance->block_field_mapping();
-                }
+                $this->license_sweep($integrazo_fwcrm_form_fieldMappingDBInstance);
                 $field_mapping_list = $integrazo_fwcrm_form_fieldMappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
 
                 // Get entry data
@@ -322,13 +538,13 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                             if ($field_object->type === 'file') {
                                 if (is_array($field_value)) {
                                     foreach ($field_value as $file) {
-                                        $file_path = wp_get_original_image_path($file);
+                                        $file_path = $this->formidable_file_path($file);
                                         if ($file_path) {
                                             $form_data[$field_id][] = $file_path; // Append file path to an array
                                         }
                                     }
-                                } elseif (is_string($field_value)) {
-                                    $file_path = wp_get_original_image_path($field_value);
+                                } elseif (is_string($field_value) || is_int($field_value)) {
+                                    $file_path = $this->formidable_file_path($field_value);
                                     if ($file_path) {
                                         $form_data[$field_id] = $file_path; // Assign single file path
                                     }
@@ -350,6 +566,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
 
                 // Process each field mapping
                 if (!empty($field_mapping_list)) {
+                    $field_mapping_list = $this->sort_by_module_priority($field_mapping_list);
                     foreach ($field_mapping_list as $field_mapping_details) {
                         if ((int) $field_mapping_details->integration_status === 1) {
                             // Map form data to CRM format
@@ -390,6 +607,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
         public function process_elementor_form_submission($record, $handler)
         {
             $integrazo_fwcrm_form_Field_MappingDBInstance = new integrazo_fwcrm_form_FieldMapping();
+            $this->upload_paths = [];
 
             try {
                 // --- Build combined form ID: {postId}_{widgetId}
@@ -401,11 +619,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 $form_id       = $form_post_id . '_' . $form_widget_id;
                 $form_group_id = 7; // Elementor Forms group
                 // --- License/session check
-                $session = integrazo_fwcrm_form_is_valid_key();
-                if (! $session) {
-                    // If session invalid, block and stop further processing
-                    $integrazo_fwcrm_form_Field_MappingDBInstance->block_field_mapping();
-                }
+                $this->license_sweep($integrazo_fwcrm_form_Field_MappingDBInstance);
 
                 // --- Get mapping rows for this form
                 $field_mapping_list = $integrazo_fwcrm_form_Field_MappingDBInstance->get_mapping_by_id($form_id, $form_group_id);
@@ -457,6 +671,11 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                             });
                         }
                         $form_data[$field_key] = array_values($paths);
+                        // raw_value holds Elementor's own file paths: preferred over the URLs for the attachment.
+                        $local_paths = $this->elementor_upload_local_paths($field);
+                        if (!empty($local_paths)) {
+                            $this->upload_paths[$field_key] = $local_paths;
+                        }
                     } else {
                         // Scalar value as string
                         if (is_array($value)) {
@@ -469,6 +688,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 }
 
                 // --- Process each active mapping
+                $field_mapping_list = $this->sort_by_module_priority($field_mapping_list);
                 foreach ($field_mapping_list as $field_mapping_details) {
                     if ((int) $field_mapping_details->integration_status !== 1) {
                         continue;
@@ -488,11 +708,44 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
         }
 
 
+        /**
+         * The wizard's "Test run": maps the sample values with the mapping as it is on screen and sends ONE real record the
+         * way a submission does. Nothing is written to the Logs.
+         *
+         * @param array  $form_data             Sample values (field => value).
+         * @param object $field_mapping_details Needs account_id, module_name, record_action and field_mapping (JSON text).
+         * @return array The same response shape as process_form_submission().
+         */
+        public function run_test($form_data, $field_mapping_details)
+        {
+            $this->is_test_run = true;
+            $crm_data = $this->map_form_data_to_crm((array) $form_data, $field_mapping_details, 'test_run');
+            $this->last_test_payload = $crm_data;
+            if (empty($crm_data)) {
+                return $this->create_error_response('NO_DATA');
+            }
+            return $this->process_form_submission((array) $form_data, $crm_data, $field_mapping_details);
+        }
+
+        /** True while run_test() runs: a test record ignores the filters. */
+        private $is_test_run = false;
+
+        /** What the last run_test() mapped and sent to Freshsales (shown in the Test run result). */
+        private $last_test_payload = [];
+
+        public function get_last_test_payload()
+        {
+            return $this->last_test_payload;
+        }
+
         // Include other existing methods here (e.g., process_form_submission, check_and_add_error_log, etc.)
 
         // Error logging function
         private function check_and_add_error_log($response, $form_data, $crm_data, $field_mapping_details)
         {
+            if (is_array($response) && !empty($response['skipped_by_filter'])) {
+                return; // already logged as skipped by the filter
+            }
             $integrazo_fwcrm_form_errorLogDBInstance = new integrazo_fwcrm_form_ErrorLog();
             $integrazo_fwcrm_form_api_Instance = new integrazo_fwcrm_form_API();
 
@@ -502,7 +755,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
 
             // Check if the response contains the expected module action and ID
             if (!isset($response[$module_action]) || !isset($response[$module_action]['id'])) {
-                $code = $response['code'] ?? 'API_RESPONSE_ISSUE';
+                $code = $this->error_code_of($response) ?? 'API_RESPONSE_ISSUE';
                 $crm_record_id = $response[$module_action]['id'] ?? '';
 
                 // Sanitize user-supplied data before persisting to the error log.
@@ -524,6 +777,17 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                     0, // Retry count is set to 0
                     $crm_record_id
                 );
+            } else {
+                // The record was sent: logged too (status SUCCESS), so the Logs show Success as well as Failed.
+                $integrazo_fwcrm_form_errorLogDBInstance->add_error_log(
+                    $field_mapping_details->integration_id,
+                    integrazo_fwcrm_form_ErrorLog::STATUS_SUCCESS,
+                    is_array($form_data) ? $this->sanitize_recursive($form_data) : $form_data,
+                    is_array($crm_data) ? $this->sanitize_recursive($crm_data) : $crm_data,
+                    is_array($response) ? $this->sanitize_recursive($response) : $response,
+                    0,
+                    sanitize_text_field((string) $response[$module_action]['id'])
+                );
             }
         }
 
@@ -538,7 +802,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
             $crm_data = [];
             try {
                 $account_details = $integrazo_fwcrm_form_accountDBInstance->get_single_account_data($field_mapping->account_id);
-                $instance = new integrazo_fwcrm_form_API($account_details["instance_url"], $account_details["api_key"]);
+                $instance = new integrazo_fwcrm_form_API($account_details["instance_url"], $account_details["api_key"], $field_mapping->account_id);
 
                 // Check if any data_type is dropdown or multi_select_dropdown
                 $requires_module_fields = false;
@@ -561,11 +825,13 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                                 foreach ($mapping_info as $attach_field_name) {
                                     $file_path = $data[$attach_field_name] ?? null;
 
-                                    if ($file_path !== null) {
-                                        if (is_array($file_path)) {
-                                            $final_attachment_path_list = array_merge($final_attachment_path_list, $file_path);
-                                        } elseif (is_string($file_path)) {
-                                            $final_attachment_path_list[] = $file_path;
+                                    if (!empty($this->upload_paths[$attach_field_name])) {
+                                        // Files the form handler already resolved to real paths inside the uploads directory.
+                                        $final_attachment_path_list = array_merge($final_attachment_path_list, $this->upload_paths[$attach_field_name]);
+                                    } elseif ($file_path !== null) {
+                                        if (is_array($file_path) || is_string($file_path)) {
+                                            // Local files inside the uploads directory only (a URL becomes its file; nothing is fetched).
+                                            $final_attachment_path_list = array_merge($final_attachment_path_list, $this->resolve_upload_paths($file_path));
                                         }
                                     }
                                 }
@@ -580,6 +846,30 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                         continue;
                     }
 
+                    if ($crm_key === 'note') {
+                        // Sent after the record exists, through the Notes API (handle_crm_action); ${field} placeholders are filled here.
+                        $note_text = is_array($mapping_info) ? trim($this->resolve_placeholders((string) ($mapping_info['field_value'] ?? ''), $data)) : '';
+                        if ($note_text !== '') {
+                            $crm_data['note_text'] = $note_text;
+                        }
+                        continue;
+                    }
+
+                    if ($crm_key === 'tags' && is_array($mapping_info) && !isset($mapping_info['field_type'])) {
+                        // Tags typed in the wizard: a list of strings, each may hold ${field} placeholders.
+                        $tag_list = [];
+                        foreach ($mapping_info as $tag_value) {
+                            $resolved_tag = trim($this->resolve_placeholders((string) $tag_value, $data));
+                            if ($resolved_tag !== '') {
+                                $tag_list[] = $resolved_tag;
+                            }
+                        }
+                        if (!empty($tag_list)) {
+                            $crm_data['tags'] = array_values(array_unique($tag_list));
+                        }
+                        continue;
+                    }
+
                     $field_type = $mapping_info['field_type'] ?? null;
                     $field_value = $mapping_info['field_value'] ?? null;
                     $data_type = $mapping_info['data_type'] ?? null;
@@ -587,13 +877,14 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                     $value = null;
 
                     if ($field_type === 'form field') {
-                        if (str_contains($field_value, "integrazo_fwcrm_form_")) {
+                        if (strpos((string) $field_value, "integrazo_fwcrm_form_") !== false) {
                             $value = $this->systemFieldsValue($field_value);
                         } else {
                             $value = $data[$field_value] ?? null;
                         }
                     } elseif ($field_type === 'custom field') {
-                        $value = $field_value;
+                        // A fixed text; ${field} placeholders are filled with the submitted values.
+                        $value = $this->resolve_placeholders((string) $field_value, $data);
                     }
 
                     if ($value !== null) {
@@ -710,7 +1001,12 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 $attachment_path_list = $crm_data["attachment"] ?? null;
                 if (!empty($attachment_path_list)) {
                     unset($crm_data["attachment"]);
+                    // Logs saved before 2.0.0 hold URLs: turn them into their files in uploads (idempotent for paths).
+                    $attachment_path_list = $this->resolve_upload_paths($attachment_path_list);
                 }
+                // The note goes through the Notes API once the record exists.
+                $note_text = isset($crm_data['note_text']) && is_string($crm_data['note_text']) ? $crm_data['note_text'] : '';
+                unset($crm_data['note_text']);
                 // Process record actions
                 if ($record_action === "add_ignore_existing") {
                     $response = $fw_crm_instance->add_module_record($module_name, $crm_data);
@@ -720,6 +1016,11 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 // Check if $response is null
                 if ($response === null) {
                     return $this->create_error_response('API_RESPONSE_EMPTY');
+                }
+                // A rejected key, the rate limit or a network problem: say so in the Logs instead of a generic code.
+                $known_code = $this->error_code_of($response);
+                if (in_array($known_code, ['INVALID_API_KEY', 'FORBIDDEN', 'RATE_LIMIT', 'NETWORK_ISSUE'], true)) {
+                    return $this->create_error_response($known_code, $response);
                 }
 
                 // Retrieve module action for the provided module name
@@ -739,9 +1040,31 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 }
                 // Handle attachments
                 if (!empty($attachment_path_list)) {
+                    // Every file is uploaded on its own; what happened to each one is kept in the response, so the Logs show a
+                    // file that did not arrive (the record itself was sent, so the entry is still a success).
+                    $attachment_report = [];
                     foreach ($attachment_path_list as $file_path) {
-                        $temp =  $fw_crm_instance->attach_file_to_fw($file_path, $crm_record_id, $module_name);
+                        $temp     = $fw_crm_instance->attach_file_to_fw($file_path, $crm_record_id, $module_name);
+                        $attached = is_array($temp) && !isset($temp['code']) && !isset($temp['errors']);
+                        $entry    = [
+                            'file'   => is_string($file_path) ? basename($file_path) : '',
+                            'status' => $attached ? 'attached' : 'failed',
+                        ];
+                        if (!$attached) {
+                            $entry['code'] = (is_array($temp) && isset($temp['code']) && is_string($temp['code'])) ? $temp['code'] : 'UPLOAD_FAILED';
+                        }
+                        $attachment_report[] = $entry;
                     }
+                    if (is_array($response)) {
+                        $response['attachments'] = $attachment_report;
+                    }
+                }
+
+                // The note: a failure is shown on the (successful) row; the record id stays, and a Success row is never resynced.
+                if ('' !== $note_text && is_array($response)) {
+                    $response['note'] = $fw_crm_instance->add_note($module_name, $crm_record_id, $note_text)
+                        ? ['status' => 'added']
+                        : ['status' => 'failed', 'code' => 'NOTE_FAILED'];
                 }
 
                 return $response;
@@ -749,6 +1072,207 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
                 return $this->create_error_response('INVALID_DATA');
             }
         }
+        /**
+         * Runs the integration's filter conditions on a submission. A submission the filter keeps out is not sent to Zoho,
+         * but it is written to the Logs (status "Skipped", code FILTER_NOT_MATCHED) so it is clear why nothing arrived.
+         *
+         * @return int 1 when the submission may be sent, 0 when the filter blocked it.
+         */
+        private function passes_filter($form_data, $field_mapping_details)
+        {
+            if (1 === $this->filter_criteria($form_data, $field_mapping_details->filter_criteria)) {
+                return 1;
+            }
+
+            try {
+                $conditions = json_decode((string) $field_mapping_details->filter_criteria, true);
+                $response   = [
+                    'data' => [
+                        [
+                            'status'  => 'skipped',
+                            'code'    => integrazo_fwcrm_form_ErrorLog::STATUS_FILTERED,
+                            'message' => __('Not sent to Freshsales: this form entry did not match the filter conditions of the integration.', 'crm-integration-freshworks-any-form'),
+                            'details' => ['filter_criteria' => is_array($conditions) ? $conditions : []],
+                        ],
+                    ],
+                ];
+                (new integrazo_fwcrm_form_ErrorLog())->add_error_log(
+                    $field_mapping_details->integration_id,
+                    integrazo_fwcrm_form_ErrorLog::STATUS_FILTERED,
+                    is_array($form_data) ? $form_data : [],
+                    [],
+                    $response
+                );
+            } catch (Throwable $e) {
+                // Logging must never break the form submission.
+            }
+            return 0;
+        }
+
+        // Used by resync for a logged entry the filter kept out: nothing was mapped for it then, so map it now.
+        public function map_logged_entry_to_crm($data, $field_mapping)
+        {
+            return $this->map_form_data_to_crm(is_array($data) ? $data : [], $field_mapping, 'resync');
+        }
+
+        public function filter_criteria($form_data, $conditions_raw)
+        {
+            if (!isset($conditions_raw) || empty($conditions_raw)) {
+                return 1; // No conditions to evaluate
+            }
+            // Decode conditions JSON into an array
+            $conditions = json_decode($conditions_raw, true);
+
+            $and_list = []; // To store AND groups
+            $or_list = []; // To store OR groups
+            $current_and_group = []; // Temporary AND group
+
+            // Step 1: Group conditions into AND and OR lists
+            foreach ($conditions as $condition) {
+                $logic = $condition['logic'] ?? null;
+
+                // Add condition to the current AND group
+                $current_and_group[] = $condition;
+
+                // Finalize the current group if logic is OR or null
+                if ($logic === 'OR' || $logic === null) {
+                    // Add the current AND group to the OR list
+                    $or_list[] = $current_and_group;
+                    $current_and_group = []; // Reset for the next group
+                }
+            }
+            // Ensure any remaining conditions are added as a group
+            if (!empty($current_and_group)) {
+                $or_list[] = $current_and_group;
+            }
+
+            // Step 2: Evaluate AND groups within each OR group
+            $or_results = []; // Store the results of OR groups
+
+            foreach ($or_list as $and_group) {
+                $and_result = true; // Initialize for AND evaluation
+
+                foreach ($and_group as $condition) {
+                    $field = $condition['field'] ?? null;
+                    $cond = $condition['condition'] ?? null;
+                    $value = $condition['value'] ?? null;
+
+                    // If the field is missing in form data, treat as false
+                    if (!isset($form_data[$field])) {
+                        $current_result = false;
+                    } else {
+                        $form_value = $form_data[$field];
+                        // Evaluate the condition
+                        switch ($cond) {
+                            case 'contains':
+                                $current_result = strpos($form_value, $value) !== false;
+                                break;
+
+                            case 'not_contains':
+                                $current_result = strpos($form_value, $value) === false;
+                                break;
+
+                            case 'starts_with':
+                                $current_result = strpos($form_value, $value) === 0;
+                                break;
+
+                            case 'ends_with':
+                                $current_result = substr($form_value, -strlen($value)) === $value;
+                                break;
+
+                            case 'equals':
+                                // Handle type-insensitive comparison
+                                if (is_numeric($form_value) && is_numeric($value)) {
+                                    $current_result = (float)$form_value == (float)$value; // Compare as numbers
+                                } else {
+                                    $current_result = $form_value == $value; // Loose comparison
+                                }
+                                break;
+
+                            case 'not_equals':
+                                // Handle type-insensitive comparison
+                                if (is_numeric($form_value) && is_numeric($value)) {
+                                    $current_result = (float)$form_value != (float)$value; // Compare as numbers
+                                } else {
+                                    $current_result = $form_value != $value; // Loose comparison
+                                }
+                                break;
+
+                            case 'greater_than':
+                                // Check if inputs are numeric, convert strings to numbers if necessary
+                                if (is_numeric($form_value) && is_numeric($value)) {
+                                    $current_result = (float)$form_value > (float)$value;
+                                } else {
+                                    $current_result = false; // Invalid comparison for non-numeric values
+                                }
+                                break;
+
+                            case 'less_than':
+                                // Check if inputs are numeric, convert strings to numbers if necessary
+                                if (is_numeric($form_value) && is_numeric($value)) {
+                                    $current_result = (float)$form_value < (float)$value;
+                                } else {
+                                    $current_result = false; // Invalid comparison for non-numeric values
+                                }
+                                break;
+
+                            case 'is_empty':
+                                $current_result = empty($form_value) && $form_value !== '0'; // Consider empty but not the string "0"
+                                break;
+
+                            case 'is_not_empty':
+                                $current_result = !empty($form_value) || $form_value === '0'; // Consider non-empty including the string "0"
+                                break;
+
+                            default:
+                                $current_result = false; // Unsupported condition
+                                break;
+                        }
+                    }
+
+                    // Combine results within the AND group
+                    $and_result = $and_result && $current_result;
+
+                    // If any condition fails, short-circuit the AND group
+                    if (!$and_result) {
+                        break;
+                    }
+                }
+
+                // Store the result of this AND group in the OR results
+                $or_results[] = $and_result;
+            }
+
+            // Step 3: Combine all OR group results
+            $final_result = false;
+            foreach ($or_results as $result) {
+                $final_result = $final_result || $result;
+
+                // If any OR group passes, short-circuit the evaluation
+                if ($final_result) {
+                    break;
+                }
+            }
+
+            return $final_result ? 1 : 0;
+        }
+
+        // Replaces ${field_name} placeholders in a template with the matching submitted value.
+        private function resolve_placeholders($template, $data)
+        {
+            $value = (string) $template;
+            if (preg_match_all('/\$\{(.*?)\}/', $value, $matches) && !empty($matches[1])) {
+                foreach ($matches[1] as $field_name) {
+                    if (isset($data[$field_name])) {
+                        $field_data  = $data[$field_name];
+                        $replacement = is_array($field_data) ? implode(', ', $field_data) : (string) $field_data;
+                        $value       = str_replace('${' . $field_name . '}', $replacement, $value);
+                    }
+                }
+            }
+            return $value;
+        }
+
         private function systemFieldsValue($field_value)
         {
             try {
@@ -836,7 +1360,7 @@ if (!class_exists('integrazo_fwcrm_form_FormSubmit')) {
 
                 $geo_data = [];
                 $url = "https://ip-api.com/json/{$ip}";
-                $response = wp_remote_get($url);
+                $response = wp_remote_get($url, ['timeout' => 5]);
 
                 if (!is_wp_error($response)) {
                     $data = json_decode(wp_remote_retrieve_body($response), true);

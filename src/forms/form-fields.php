@@ -490,7 +490,10 @@ if (!class_exists('integrazo_fwcrm_form_FormFields')) {
                 'select' => 'select',
                 'date' => 'date',
                 'number' => 'number',
+                'file' => 'file',
             ];
+            // Required tags carry a trailing * (file*, text*): the type is the same without it.
+            $cf7_type = rtrim((string) $cf7_type, '*');
             return $mapping[$cf7_type] ?? 'text';
         }
 
