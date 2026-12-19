@@ -51,7 +51,7 @@ if (!defined('ABSPATH')) {
                     <span class="integrazo_fwcrm_form-empty-icon" aria-hidden="true">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                     </span>
-                    <h2 class="integrazo_fwcrm_form-empty-title"><?php esc_html_e('No integrations yet', 'crm-integration-freshworks-any-form'); ?></h2>
+                    <h2 class="integrazo_fwcrm_form-empty-title"><?php esc_html_e('Connect your first form to Freshsales', 'crm-integration-freshworks-any-form'); ?></h2>
                     <p class="integrazo_fwcrm_form-empty-body"><?php esc_html_e('Send every new form submission to Freshsales as a contact or an account. Set up your first integration in about two minutes.', 'crm-integration-freshworks-any-form'); ?></p>
                     <button type="button" class="integrazo_fwcrm_form-btn-primary integrazo_fwcrm_form-setup-empty-add">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>

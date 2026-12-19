@@ -2,9 +2,9 @@
 Contributors: plugcrux, padmadev, integrazo
 Tags: freshsales, freshworks, contact form 7, wpforms, elementor forms
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,7 @@ Supported form plugins:
 - [Gravity Forms](https://www.gravityforms.com/)
 - [Formidable Forms](https://wordpress.org/plugins/formidable/)
 
-https://www.youtube.com/watch?v=y_aV8g73uW8
+https://www.youtube.com/watch?v=Ll0Df1duThs
 
 == Authentication ==
 
@@ -62,88 +62,44 @@ You can filter by status, integration, message and date, search, delete entries,
 - Connections - add, edit, rename, test and remove Freshsales connections.
 - Notifications - email alerts when a submission fails, and when the plugin is deactivated.
 - General - delete all plugin data when the plugin is uninstalled.
-- License - activate or deactivate a license key.
 
 == External services ==
 
-This plugin connects to the services below. Nothing is sent until you connect a Freshsales account; each service is used only for the purpose given.
+This plugin connects to Freshsales (Freshworks CRM), the service you choose to send your form entries to. Nothing is sent until you connect a Freshsales account.
 
-= 1. Freshworks CRM (Freshsales) =
+Freshsales API (your own account domain):
+You enter the domain of your Freshsales account for each connection, for example `https://yourcompany.myfreshworks.com` (or an older `yourcompany.freshsales.io` address). Each connection talks only to its own domain.
 
-What it is: the CRM your form entries are sent to.
+- What it is used for: checking your API key, reading the fields of the Contacts and Accounts modules so you can map them, and creating or updating records from your form entries.
+- When: when you save or test a connection; when you open the Add / Edit integration screen or press Refresh fields; when a form is submitted; and when you run a Test run or resync a log entry.
+- Data sent: your API key (only in the request header); the form values you mapped to Freshsales fields, tags, and files from the form's upload fields that you chose to attach; and a search request for an existing record when an integration looks for one.
+- Terms of service: https://www.freshworks.com/terms/
+- Privacy policy: https://www.freshworks.com/privacy/
 
-Where: the Freshsales account domain you enter for each connection (for example https://yourcompany.myfreshworks.com, or an older yourcompany.freshsales.io address). Each connection talks only to its own domain.
+The plugin makes no other external request.
 
-What is sent, and when:
+== Privacy ==
 
-- When you save or test a connection, and when you open the Add / Edit integration screen: your API key (in the request header) and a request for the fields of the Contacts or Accounts module.
-- When a form is submitted (and when you resync a log entry or run a Test run): the form values you mapped to Freshsales fields, tags, and any files from the form's upload fields that you chose to attach.
-- While an integration maps an account name: a search request for an existing account with that name.
-
-Freshworks Terms of Service: https://www.freshworks.com/terms/
-Freshworks Privacy Policy: https://www.freshworks.com/privacy/
-
-= 2. Integrazo license service (Pro license key) =
-
-What it is: the service that validates Pro license keys. It is a custom API hosted on Zoho Creator (www.zohoapis.in). It is used only if you enter a Pro license key (to activate, deactivate or validate it).
-
-Service provider: Integrazo, https://integrazo.com
-Terms of Service: https://integrazo.com/policies/terms-of-service
-Privacy Policy: https://integrazo.com/policies/privacy-policy
-
-= 3. ip-api.com (visitor location, optional) =
-
-What it is: a geolocation service. It is used only if an integration maps the "City", "State" or "Country" system fields to a Freshsales field.
-
-What is sent, and when: the IP address of the visitor who submits that form, at the time of the submission. The city, region and country that come back are sent to Freshsales with the record.
-
-Terms of Service and Privacy Policy: https://ip-api.com/docs/legal
-
-= 4. Deactivation feedback form (Zoho Creator) =
-
-What it is: a short feedback form shown in a pop-up when you click Deactivate on the Plugins screen. It is a Zoho Creator form (creatorapp.zohopublic.in) loaded in a frame, and only after you click Deactivate. Nothing is sent unless you fill in and submit the form; you can skip it with the Deactivate button.
-
-What is sent, if you submit the form: your answers, and the plugin name (crm-integration-freshworks-any-form).
-
-== Privacy and Data Handling ==
-
-- Form submission data is sent from your WordPress site to Freshsales through its API, using the account domain and API key you entered.
-- Your API key is stored in your WordPress database and is not shown again after saving.
-- See "External services" above for every other service the plugin can contact and what is sent.
-- No form submission data is sent to Integrazo.
-
-== Free and Paid Features ==
-
-The plugin is available in a free version with optional paid features.
-
-Free version includes:
-
-- Unlimited Freshsales connections
-- Unlimited form integrations for Contact Form 7, WPForms, Elementor Forms, Gravity Forms and Formidable Forms
-- Contacts and Accounts modules
-- Standard fields, custom values and system fields (page URL, entry time, UTM values, location)
-- "Always add as a new record" action
-- Test run, Logs and email alerts for failed entries
-
-Paid version adds:
-
-- "Add or update" action (updates the record if it already exists)
-- Premium Freshsales fields
-- Freshsales custom fields
-- Tags
-- File attachments
-- Resync of failed entries from the Logs
-
-Upgrade now: https://integrazo.com/products/freshworks-crm-integration-with-any-form
+- We do not collect any data from your site or your visitors.
+- Form submission data is sent only to Freshsales, using the domain and API key you entered.
 
 == Features Overview ==
 
 - Connect Freshsales to supported form plugins
 - Several Freshsales connections, each with its own domain and API key
-- Map form fields to Freshsales fields, including custom fields, tags and attachments
+- Unlimited form integrations for Contact Form 7, WPForms, Elementor Forms, Gravity Forms and Formidable Forms
+- Contacts and Accounts modules
+- Map form fields to Freshsales fields, including Freshsales standard fields, custom fields, custom values and system fields (page URL, entry time, UTM values)
+- Tags and file attachments
+- "Always add as a new record" and "Add or update" actions (updates the record if it already exists)
 - Real-time sending of form submissions to Freshsales
+- Test run
 - Logs with status, request and response details
 - Resync of failed entries
+- Rename, duplicate (the copy starts paused) and bulk actions for integrations, and rename for connections
+- Logs with All, Success and Failed views, in your site's timezone
+- Masked API key and an "Invalid API key" alert when Freshsales stops accepting a key
+- Filters: send an entry only when your conditions on form fields match
 - Optional email alerts for failed entries and for plugin deactivation
 
 == Installation ==
@@ -174,6 +130,10 @@ Manual installation
 
 Contact Form 7, WPForms, Elementor Forms, Gravity Forms and Formidable Forms.
 
+= Is this plugin like Zapier, Uncanny Automator or Bit Integrations? =
+
+Those are general-purpose automation tools that connect many different apps. This plugin does one job: it sends your form entries to Freshsales. It connects your form directly to your Freshsales account with its API key and domain, with no separate connector service in between, and it is built only for Freshsales (Contacts and Accounts). The names above are trademarks of their owners; this plugin is independent and not affiliated with them.
+
 = Where do I find my API key and account domain? =
 
 In Freshsales, open your profile > Settings > API Settings. The domain is the address you use to open Freshsales, for example https://yourcompany.myfreshworks.com.
@@ -184,29 +144,33 @@ Contacts and Accounts.
 
 = Can I map custom fields in Freshsales? =
 
-Yes. Custom fields of the chosen module are listed in the field mapping (paid feature).
+Yes. Custom fields of the chosen module are listed in the field mapping.
 
 = What happens if a submission cannot be sent to Freshsales? =
 
-It is recorded in the Logs with the answer from Freshsales. You can resync it later (paid feature). If Freshsales no longer accepts your API key, the connection is marked "Invalid API key" until you enter a valid one.
+It is recorded in the Logs with the answer from Freshsales. You can resync it later. If Freshsales no longer accepts your API key, the connection is marked "Invalid API key" until you enter a valid one.
 
 = Why was the same contact added twice? =
 
-With "Always add as a new record" every submission is sent as a new record. Use "Add or update" (paid feature) to update an existing record instead. Freshsales may need about a minute before a record it just created can be found again.
-
-= Do I need a Freshsales account? =
-
-Yes, you need an active Freshsales account to send data from your WordPress site.
-
-= Is data transfer secure? =
-
-Requests go to your Freshsales domain over HTTPS using your API key. Use HTTPS on your own site as well.
+With "Always add as a new record" every submission is sent as a new record. Use "Add or update" to update an existing record instead. Freshsales may need about a minute before a record it just created can be found again.
 
 = Are file attachments sent from my form? =
 
-Yes (paid feature). Only files that the form stores in the WordPress uploads folder are attached.
+Yes. Only files that the form stores in the WordPress uploads folder are attached.
+
+= What happens to my data when I delete the plugin? =
+
+By default nothing is removed. If you want connections, integrations and logs deleted with the plugin, turn on "Delete all plugin data on uninstall" under Settings > General before you delete the plugin.
+
+= Do I need Elementor Pro for Elementor forms? =
+
+Yes, the Form widget belongs to Elementor Pro.
 
 == Changelog ==
+
+= 2.0.1 =
+* Checked: Tested with WordPress 7.2.
+* Improved: General improvements and minor refinements.
 
 = 2.0.0 =
 * New: Redesigned admin with Setup, Logs and Settings screens that update without reloading the page.
@@ -214,7 +178,7 @@ Yes (paid feature). Only files that the form stores in the WordPress uploads fol
 * New: Additional details for tags and file attachments, including several attachment fields.
 * New: Connections tab with Test connection, an "Invalid API key" alert and a masked API key.
 * New: Success entries are recorded in the Logs, with All, Success and Failed views.
-* New: Rename, duplicate (the copy starts paused) and bulk actions for integrations and connections.
+* New: Rename, duplicate (the copy starts paused) and bulk actions for integrations, and rename for connections.
 * New: Optional email alert when the plugin is deactivated.
 * Improved: No limit on the number of connections and integrations.
 * Improved: Your existing connections, integrations, mappings and logs work as before.
@@ -237,8 +201,6 @@ Yes (paid feature). Only files that the form stores in the WordPress uploads fol
 
 = 1.0.15 =
 * Security: Added ABSPATH check to prevent direct file access across missing files.
-* Fixed: License expiry notice now displays correctly for all expired licenses,
-  regardless of how long ago the license expired.
 
 = 1.0.14 =
 * Fixed: Settings link in Plugins page now uses admin_url() for improved compatibility.
@@ -252,7 +214,7 @@ Yes (paid feature). Only files that the form stores in the WordPress uploads fol
 
 = 1.0.12 =
 * Changed: Replaced transient-based account authentication storage with WordPress options for improved reliability.
-* Improved: Account authentication flow stability during Zoho OAuth redirects.
+* Improved: Account authentication flow stability during redirects.
 * Improved: Better handling of authentication errors and session recovery.
 * Improved: Data sanitization and validation in the Accounts and Setup pages.
 * Fixed: Edge cases where account data could be lost during browser refresh or delayed redirects.
@@ -275,11 +237,11 @@ Yes (paid feature). Only files that the form stores in the WordPress uploads fol
 * Checked: Plugin tested with latest WordPress 6.8 and works fine 
 
 = 1.0.7 =  
-**Fixed:** Elementor Forms field-loading issue
+* Fixed: Elementor Forms field-loading issue
 
 = 1.0.6 =  
-**Added:** Improved validation and sanitization  
-**Fixed:** Fixed issue causing a blank page when selecting a list
+* Added: Improved validation and sanitization  
+* Fixed: Fixed issue causing a blank page when selecting a list
 
 = 1.0.5 =
 * Added: Compatibility with WordPress 6.8  
@@ -309,6 +271,11 @@ Yes (paid feature). Only files that the form stores in the WordPress uploads fol
   - Support for Contact Form 7, Gravity Forms, WPForms, Elementor Forms, and Formidable Forms  
   - Error logging and resync features  
   - Email notifications for integration failures
+
+== Upgrade Notice ==
+
+= 2.0.1 =
+Tested with WordPress 7.2. No changes to your connections, integrations or logs.
 
 == Support ==
 

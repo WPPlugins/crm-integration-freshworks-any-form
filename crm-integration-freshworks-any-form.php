@@ -4,7 +4,7 @@
  * Plugin Name: Integration for Freshsales CRM
  * Plugin URI: https://integrazo.com/products/freshworks-crm-integration-with-any-form
  * Description: Connect Contact Form 7, WPForms, Elementor Forms, Gravity Forms, and more form submissions with Freshsales CRM.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Integrazo
  * Author URI: https://integrazo.com/
  * License: GPLv2 or later
@@ -13,7 +13,7 @@
  * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  */
 
 // Exit if accessed directly.
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants.
-define('INTEGRAZO_FWCRM_FORM_VERSION', '2.0.0');
+define('INTEGRAZO_FWCRM_FORM_VERSION', '2.0.1');
 define('INTEGRAZO_FWCRM_FORM_PLUGIN_FILE', __FILE__);
 define('INTEGRAZO_FWCRM_FORM_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('INTEGRAZO_FWCRM_FORM_PLUGIN_URL', plugin_dir_url(__FILE__));
